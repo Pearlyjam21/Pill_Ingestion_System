@@ -1,0 +1,246 @@
+"""Offline evaluation of the MedAiCarePlus live pill-intake pipeline on labelled video clips.
+
+Runs the system's own code, unmodified, from /src (C:\\medcareai\\MedAiCarePlus mounted read-only):
+  video frame -> LandmarkService VisionEngine (ONNX face/hand/pose, as for Reachy frames)
+  -> LandmarkPayload validation -> MonitorRegistry.landmarks (observe mode)
+  -> select_owned_observations -> IntakeDetectionService.process_frame -> apply_policy.
+
+The only stand-in is identity: the live system verifies the enrolled patient with OpenVINO face recognition.
+Here, each frame, the largest MediaPipe face is treated as the verified patient (the foreground person in
+every clip), and a frame with 4+ faces fails identity, as vision() does ("ambiguous").
+
+Usage (inside the medcareai2-app image):
+  python -I -B run_intake_eval.py --data /data --out /work/out/run1 --fps 15 --width 640 --workers 8
+"""
+
+import argparse
+import asyncio
+import json
+import os
+import sys
+import time
+import uuid
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+sys.path.insert(0, "/src")
+os.environ.setdefault("INTAKE_V1_COLLECT", "0")             # as in the live container
+os.environ.setdefault("LANDMARK_MODEL_DIR", "/src/models/landmarks")
+
+BAND_RANK = {"none": 0, "uncertain": 1, "confirmed": 2}
+
+
+def label_of(name: str) -> str:
+    stem = Path(name).stem
+    if stem.startswith("t_"):
+        return "took"
+    if stem.startswith("f_"):
+        return "not_taken"
+    if stem == "1_a2":          # assumed to be t_a2 (t_a2 is missing from the t_a1..t_a4 sequence)
+        return "took"
+    return "unknown"
+
+
+def why_not_owned(ms, faces, poses, hands, target_box):
+    """Diagnostic label only: mirrors the early-exit checks of monitor_service.select_owned_observations."""
+    if target_box is None:
+        return "identity_failed"
+    if len(faces) >= 4:
+        return "crowd_4plus_faces"
+    if len(poses) >= 4:
+        return "crowd_4plus_poses"
+    if len(hands) >= 8:
+        return "crowd_8plus_hands"
+    fm = sorted(((ms.overlap(f["box"], target_box), i) for i, f in enumerate(faces)), reverse=True)
+    if not fm or fm[0][0] < .20 or (len(fm) > 1 and fm[0][0] - fm[1][0] < .12):
+        return "face_ambiguous"
+    face = faces[fm[0][1]]
+    x, y, w, h = face["box"]
+    center = (x + w / 2, y + h / 2)
+    pm = sorted((ms.point_distance(p["nose"], center), i) for i, p in enumerate(poses)
+                if p.get("nose") and x - .04 <= p["nose"][0] <= x + w + .04 and y - .04 <= p["nose"][1] <= y + h + .04)
+    if not pm:
+        return "no_body_for_face"
+    if len(pm) > 1 and pm[1][0] - pm[0][0] < .03:
+        return "two_bodies_for_face"
+    return "hand_owner_ambiguous_or_shoulders"
+
+
+def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -> dict:
+    import av
+    from PIL import Image
+
+    from app.routers.api_monitor import LandmarkPayload
+    from app.services import monitor_service as ms
+    from app.services.landmark_service import LandmarkService
+
+    svc = LandmarkService.get_instance()
+    if svc.models is None:
+        raise RuntimeError(f"landmark models unavailable: {svc.error}")
+    engine = svc.new_engine()
+
+    events, resets = [], []
+    current = {"t": None, "seq": None}
+    real_apply_policy = ms.apply_policy
+
+    def observing_apply_policy(result, **kw):
+        out = real_apply_policy(result, **kw)
+        if result.get("reset_reason"):
+            resets.append({"t": current["t"], "frame_seq": current["seq"], "reason": result["reset_reason"],
+                           "stage": result.get("stage")})
+        if BAND_RANK.get(str(result.get("decision") or "none"), 0) > 0:
+            pol = out.get("policy") or {}
+            events.append({
+                "t": current["t"], "frame_seq": current["seq"],
+                "detector_decision": result.get("decision"), "detector_reason": result.get("decision_reason"),
+                "decision": out.get("decision"), "policy_reason": out.get("decision_reason"),
+                "event_confidence": round(float(result.get("event_confidence") or 0), 4),
+                "event_style": result.get("event_style"), "completion_reason": result.get("completion_reason"),
+                "safety_contradiction": result.get("safety_contradiction"),
+                "delivery_evidence": result.get("delivery_evidence"),
+                "peak_mouth_occlusion": result.get("peak_mouth_occlusion"),
+                "tongue_support": result.get("tongue_support"),
+                "event_id": pol.get("event_id"),
+            })
+        return out
+
+    ms.apply_policy = observing_apply_policy   # observation only: returns exactly what the real policy returns
+
+    # Counterfactual (only when grace > 0): the system resets the detector on the FIRST frame whose hands/body
+    # can't be tied to the patient during an active stage. With grace > 0 that reset is deferred until ownership
+    # has been missing for `grace` seconds of video time. grace == 0 leaves the system's behaviour untouched.
+    real_reset = ms._new_detector_session
+    pending = {"reset": False, "gap_since": None}
+
+    async def deferred_reset(state_):
+        pending["reset"] = True
+
+    if grace > 0:
+        ms._new_detector_session = deferred_reset
+
+    trace = []
+    counters = {"frames": 0, "no_face": 0, "crowd_4plus_faces": 0, "verified": 0, "owned": 0, "owned_hand": 0}
+
+    async def main():
+        registry = ms.MonitorRegistry()
+        state = ms.MonitorSession(session_id=str(uuid.uuid4()), generation=str(uuid.uuid4()), u_id=1,
+                                  intk_id=None, face_label="patient", display_name="patient",
+                                  mode="observe", client_type="browser")
+        container = av.open(path)
+        stream = container.streams.video[0]
+        t0, next_t, seq = None, 0.0, 0
+        started = time.time()
+        for frame in container.decode(stream):
+            if frame.time is None:
+                continue
+            t = float(frame.time)
+            if t0 is None:
+                t0 = t
+            rel_t = t - t0
+            if rel_t + 1e-6 < next_t:
+                continue
+            next_t += 1.0 / fps
+            img = frame.to_image()
+            if width and img.width > width:
+                img = img.resize((width, round(img.height * width / img.width)), Image.Resampling.BILINEAR)
+            seq += 1
+            current["t"], current["seq"] = round(rel_t, 3), seq
+            # Capture clock offset so no timestamp is 0.
+            packet = engine.process(img, seq, (1000.0 + rel_t) * 1000.0)
+            faces = packet["faces"]
+            counters["frames"] += 1
+            # Identity stand-in (see module docstring).
+            now = time.monotonic()
+            if faces and len(faces) < 4:
+                big = max(faces, key=lambda f: f["box"][2] * f["box"][3])
+                state.target_box, state.identity_hits, state.verified_at = big["box"], 2, now
+                state.identity_status = "verified"
+                counters["verified"] += 1
+            else:
+                state.target_box, state.identity_hits = None, 0
+                counters["no_face" if not faces else "crowd_4plus_faces"] += 1
+            owned = ms.select_owned_observations(faces, packet["poses"], packet["hands"], state.target_box) \
+                if state.target_box is not None else None
+            why = None
+            if owned:
+                counters["owned"] += 1
+                if owned["hands"]:
+                    counters["owned_hand"] += 1
+            else:
+                why = why_not_owned(ms, faces, packet["poses"], packet["hands"], state.target_box)
+                counters["unowned:" + why] = counters.get("unowned:" + why, 0) + 1
+            if grace > 0:
+                if owned:
+                    pending["reset"], pending["gap_since"] = False, None
+                else:
+                    if pending["gap_since"] is None:
+                        pending["gap_since"] = rel_t
+                    if pending["reset"] and rel_t - pending["gap_since"] >= grace:
+                        await real_reset(state)
+                        pending["reset"] = False
+                        resets.append({"t": round(rel_t, 3), "frame_seq": seq, "reason": "ownership_lost_past_grace"})
+            payload = LandmarkPayload(session_id=state.session_id, generation=state.generation, **packet)
+            pub = await registry.landmarks(state, payload.model_dump())
+            det = pub.get("detector") or {}
+            trace.append({"t": round(rel_t, 3), "seq": seq, "faces": len(faces), "hands": len(packet["hands"]),
+                          "poses": len(packet["poses"]), "owned": bool(owned), "why_not": why,
+                          "owned_hands": len(owned["hands"]) if owned else 0,
+                          "stage": det.get("stage"), "decision": det.get("decision"),
+                          "conf": det.get("event_confidence"), "mouth_open": det.get("mouth_open"),
+                          "hand_near_mouth": det.get("hand_near_mouth")})
+        container.close()
+        return state, time.time() - started
+
+    state, elapsed = asyncio.run(main())
+    best = max((e["decision"] for e in events), key=lambda b: BAND_RANK.get(b, 0), default="none")
+    best_detector = max((e["detector_decision"] for e in events), key=lambda b: BAND_RANK.get(b, 0), default="none")
+    stages = sorted({row["stage"] for row in trace if row["stage"]})
+    return {
+        "video": rel, "label": label_of(rel), "fps": fps, "width": width, "grace": grace,
+        "verdict": best, "detector_verdict": best_detector,
+        "events": events, "resets": resets, "counters": counters, "stages_seen": stages,
+        "landmark_fps": state.landmark_fps, "degraded_at_end": state.degraded,
+        "extra_events": state.extra_events, "seconds": round(elapsed, 1), "trace": trace,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--fps", type=float, default=15.0)
+    ap.add_argument("--width", type=int, default=640)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--grace", type=float, default=0.0)
+    ap.add_argument("--only", default="")
+    args = ap.parse_args()
+
+    data, out = Path(args.data), Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    videos = sorted(p for p in data.rglob("*.mp4"))
+    if args.only:
+        videos = [p for p in videos if args.only in str(p)]
+    results = []
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        futures = {pool.submit(run_video, str(p), str(p.relative_to(data)).replace("\\", "/"), args.fps,
+                               args.width, args.grace): p for p in videos}
+        for fut in as_completed(futures):
+            p = futures[fut]
+            try:
+                res = fut.result()
+            except Exception as exc:  # report, never hide, a failed clip
+                res = {"video": str(p.relative_to(data)), "label": label_of(p.name), "error": repr(exc)}
+            results.append(res)
+            name = res["video"].replace("/", "__")
+            (out / f"{name}.json").write_text(json.dumps(res, indent=1))
+            ev = res.get("events", [])
+            print(f"{res['video']:<22} label={res['label']:<9} verdict={res.get('verdict', 'ERROR'):<9} "
+                  f"events={len(ev)} " + ("; ".join(f"{e['decision']}@{e['t']}s c={e['event_confidence']} "
+                                                    f"({e['detector_decision']}/{e['detector_reason']})" for e in ev))
+                  + (f" ERROR {res['error']}" if "error" in res else ""), flush=True)
+    summary = [{k: v for k, v in r.items() if k != "trace"} for r in sorted(results, key=lambda r: r["video"])]
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+
+
+if __name__ == "__main__":
+    main()

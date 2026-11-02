@@ -1,0 +1,104 @@
+# Pill-intake system test: MedAiCarePlus on the `pillintakeai` clips
+
+Date: 2026-11-03. System tested: `C:\medcareai\MedAiCarePlus` (commit `983a6ba`). Its intake code is byte-identical to the
+running `medcareai2-app-1` container (SHA-256 checked for `intake_detection.py`, `intake_temporal.py`,
+`intake_detection_style.py`, `monitor_service.py`, `intake_v1/policy.py`, `intake_v1/config.py` and `landmarks/*`).
+The GitHub repo `Pearlyjam21/Pill_Ingestion_Classification` is an older snapshot of the same project. Its
+`ACCURACY_COMPARISON_REPORT.md` states that the new system "has never been formally evaluated on the test video suite",
+so this is the first measured result.
+
+## Result
+
+**As deployed, the system is safe but nearly blind on this dataset.** Of the 20 clips where the pill was taken, it
+auto-logged 2 and prompted on 1. Of the 13 clips where it was not taken, it never auto-logged and prompted once (a cough
+behind a hand).
+
+| Clips | Auto-logged (`confirmed`) | Prompt (`uncertain`) | Nothing |
+|---|---|---|---|
+| Took the pill (20) | 2: `t_g4`, `t_canva4` | 1: `t_a4` | 17 |
+| Did not take it (13) | 0 | 1: `f_canva1` | 12 |
+| Real recordings only: took (11) / not taken (9) | 1 / 0 | 1 / 0 | 9 / 9 |
+| Synthetic (Canva, Google): took (9) / not taken (4) | 1 / 0 | 0 / 1 | 8 / 3 |
+
+All four detections fire at the actual hand-to-mouth moment (checked on frames: `results/frames/events4.jpg`).
+
+## Why it misses (the 17 missed intakes)
+
+1. **9 clips: the detector saw the pill reach the mouth, then the monitor threw the event away.**
+   This happened in `1_a2`, `t_a3`, `t_g2`, `t_g3`, `t_w1`, `t_w2`, `t_w3`, `t_canva3` and `t_canva8`.
+   `MonitorRegistry.landmarks` (`app/services/monitor_service.py:571-577`) resets the detector on the *first* frame
+   where `select_owned_observations` can't tie a hand and body to the patient's face during an active stage.
+   This happens at exactly the moment a hand crosses the face. The trigger is a hand/wrist association that is
+   ambiguous for one frame, no body matched to the face, or 4+ bodies detected. The temporal pipeline already
+   tolerates missing hands (0.55 s occlusion grace, 0.65 s track grace), but the monitor's reset pre-empts that
+   tolerance. A typical trace: approach, then at-mouth for 0.5–2.6 s, then 1–2 unowned frames, then recalibration,
+   and the event is lost.
+2. **6 synthetic clips: the patient was effectively never scored.**
+   - In `t_canva2`, `t_canva7`, `t_google1` (and the negatives `f_canva2`, `f_canva3`), no face was found in 50–86% of
+     frames. These faces are small, dimly lit, or cut off at the frame edge.
+   - In `t_canva5` and `t_canva6`, no body pose matched the face.
+   - In `t_canva1`, 4 bodies were detected during the pill. `select_owned_observations` refuses frames with 4 or more
+     poses or faces, so a scene with an audience is fail-closed.
+3. **1 clip (`t_g1`): the hand never got tied to the patient's body.** The patient was owned in 79% of frames, but a
+   hand was attached in only 7%.
+4. **1 clip (`t_a1`): the detector itself rejected the event** as `closed_mouth_sequence_rejected`.
+
+When the detector does complete an event, it is strict. Every event scored either 0.82 (a "coherent delivery",
+auto-logged) or 0.48 (an "ambiguous or occluded sequence", a prompt). Only clear pinch-grip deliveries with a visible
+withdrawal reached 0.82.
+
+## Sensitivity and counterfactual runs
+
+| Run | Took: auto-logged | Took: any alert | Not taken: auto-logged | Not taken: any alert |
+|---|---|---|---|---|
+| **Baseline**: 15 fps (the browser's landmark rate), 640 px | 2/20 | 3/20 | 0/13 | 1/13 |
+| Baseline repeated | identical, clip for clip (deterministic) | | | |
+| 1280 px | 1/20 | 3/20 | 0/13 | 2/13 |
+| Native frame rate (24–30 fps) | 1/20 | 5/20 | 0/13 | 3/13 |
+| *Experiment:* reset only after 0.55 s without ownership | 4/20 | 11/20 | **1/13** (`f_w1`) | 4/13 |
+| *Experiment:* reset only after 0.85 s without ownership | same as 0.55 s | | | |
+| *Estimate:* 0.55 s grace, and an event spanning an ownership gap can only prompt | 2/20 | 11/20 | 0/13 | 4/13 |
+
+- The low recall is not an artifact of resolution or frame rate. Individual borderline clips do flip between runs
+  (`t_canva4` loses its auto-log at 1280 px), so single-clip outcomes are fragile.
+- The grace window recovers 8 of the 9 events killed by the reset. However, `f_w1` then auto-logs a phone being moved
+  across the mouth (`results/frames/ev_f_w1.jpg`): the immediate reset was also accidentally filtering false events.
+- The last row is computed offline from the 0.55 s traces, not from a run of modified code. It keeps zero false
+  auto-logs on this set while raising prompts on real intakes from 1 to 9, at the cost of 3 more false prompts.
+
+## Recommendation
+
+Replace the immediate ownership reset with a short grace window (about 0.5 s). Cap any event that spanned an ownership
+gap at `uncertain`, so it can prompt but never auto-log. On these 33 clips that moves "any alert" recall from 3/20 to
+11/20 and keeps false auto-logs at 0. It is still a change to the system's safety behavior, built from 33 clips, so
+it should be validated on more footage before shipping. Nothing in MedAiCarePlus was changed by this test.
+
+## Caveats
+
+- **Identity is a stand-in.** The live system verifies the enrolled patient with OpenVINO face recognition (at most
+  2 Hz). Here the largest face in each frame was treated as the verified patient, and a frame with 4+ faces failed
+  identity, as `vision()` does. Real recognition can also drop out while a hand covers the face, so live results may
+  be worse, not better.
+- **Landmarks come from the server's ONNX port** of the MediaPipe graphs (the Reachy robot path,
+  `services/landmarks/engine.py`). The browser runs MediaPipe WASM: the same models, but not byte-identical output.
+- **The dataset is small**: 33 clips with one gesture each. `real/1_a2.mp4` was scored as a positive. It is assumed to
+  be the missing `t_a2`, and its frames show a pill going to the mouth.
+- Mode was `observe` (every event reported). In `dose` mode the first event becomes the candidate and pauses
+  detection. Corpus logging was off (`INTAKE_V1_COLLECT=0`), as in the live container. The policy used the live
+  defaults: mode `assisted`, auto-confirm at 0.75 or above, prompt at 0.30 or above.
+
+## Files and how to rerun
+
+- `harness/run_intake_eval.py`: the evaluation harness. It runs the system's own code from a read-only mount and
+  adds only the identity stand-in and an observing wrapper on `apply_policy`. `--grace` enables the counterfactual.
+- `harness/score.py`: computes the confusion counts.
+- `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces are in
+  `results/run15/` (the baseline) and `results/D_grace055/`.
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -v "C:/medcareai/MedAiCarePlus:/src:ro" \
+  -v "C:/Users/Pearl/Downloads/pillintakeai:/data:ro" -v "C:/pilldetector:/work" -w /work \
+  --entrypoint python medcareai2-app -I -B /work/harness/run_intake_eval.py \
+  --data /data --out /work/results/new_run --fps 15 --width 640 --workers 8
+python harness/score.py results/run15 results/new_run
+```
