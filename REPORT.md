@@ -66,12 +66,39 @@ withdrawal reached 0.82.
 - The last row is computed offline from the 0.55 s traces, not from a run of modified code. It keeps zero false
   auto-logs on this set while raising prompts on real intakes from 1 to 9, at the cost of 3 more false prompts.
 
-## Recommendation
+## The change, made on branch `intake-ownership-grace` (3 Nov 2026)
 
-Replace the immediate ownership reset with a short grace window (about 0.5 s). Cap any event that spanned an ownership
-gap at `uncertain`, so it can prompt but never auto-log. On these 33 clips that moves "any alert" recall from 3/20 to
-11/20 and keeps false auto-logs at 0. It is still a change to the system's safety behavior, built from 33 clips, so
-it should be validated on more footage before shipping. Nothing in MedAiCarePlus was changed by this test.
+Implemented in MedAiCarePlus (not merged, not deployed):
+
+- `app/services/monitor_service.py`: `OWNERSHIP_GRACE_SECONDS = 0.5`. A gap in the patient's hand ownership during
+  an active detector stage no longer resets the detector on its first frame; the reset happens once the gap has
+  lasted 0.5 s on the packets' capture clock. The detector never sees the gap's frames. An owned frame ends the gap
+  and the event goes on, flagged `event_ownership_gap`.
+- `app/intake_v1/policy.py`: a new `ownership_gap` input. An event that crossed a gap is capped at `uncertain` in
+  every mode (`ownership_gap_needs_confirmation`; `ownership_gap_blocks_auto_confirm` in autonomous mode), so it can
+  prompt but never auto-log. The policy still never upgrades a band.
+- Tests: `tests/test_intake_policy.py` (new) and three cases in `tests/test_candidate_rearm.py` (a short gap keeps
+  the event and blocks the auto-commit; a long gap resets once with its stage; the identity gate now waits the grace).
+- `docs/MODELS.md` section 6 updated.
+
+Measured with the same harness, no `--grace` flag (`results/F_branch`):
+
+| Run | Took: auto-logged | Took: any alert | Not taken: auto-logged | Not taken: any alert |
+|---|---|---|---|---|
+| Deployed code (baseline) | 2/20 | 3/20 | 0/13 | 1/13 |
+| **Branch** | 2/20 | **9/20** | 0/13 | 2/13 |
+| Real recordings only: baseline → branch | 1/11 → 1/11 | 2/11 → 6/11 | 0/9 → 0/9 | 0/9 → 1/9 |
+
+The 6 newly alerted intakes are `1_a2`, `t_a3`, `t_g2`, `t_w3`, `t_canva3`, `t_canva8`; `t_w3` and `t_canva3` were
+rated `confirmed` by the detector and capped to a prompt by the new rule. The one new false prompt is `f_w1` (a phone
+moved across the mouth), which the plain grace experiment had auto-logged. The branch alerts on fewer clips than the
+0.55 s experiment (9 vs 11) because the grace is 0.5 s and the detector session is now really reset at the end of a
+long gap, where the experiment only deferred it.
+
+Still missed: `t_a1` (closed mouth), `t_g1` (hand never tied to the body), `t_w1`, `t_w2` (gaps longer than 0.5 s),
+and the 6 synthetic clips where the face or body is not found at all. Those need more footage, not threshold tuning.
+
+The change alters safety behaviour and was built from 33 clips; validate on more recordings before merging.
 
 ## Caveats
 
