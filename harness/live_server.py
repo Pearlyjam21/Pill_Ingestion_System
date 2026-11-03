@@ -101,6 +101,7 @@ class Live:
         self.events = 0
         self.cooldown_since = None
         self.saved_event = None
+        self.contact_saved = False
 
     async def step(self, image, capture_time: float, want_grid: bool = True):
         """One frame through the pipeline; returns the six-panel grid (BGR) and the frame's timing."""
@@ -151,6 +152,13 @@ class Live:
                                               f"after each one)"]),
         ]
         grid = np.vstack([np.hstack(grid_panels[:3]), np.hstack(grid_panels[3:])])
+        if det.get("stage") == "AT_MOUTH" and not self.contact_saved:
+            # The first contact frame of each event: how the hand looked at the mouth.
+            self.contact_saved = True
+            os.makedirs(EVENT_DIR, exist_ok=True)
+            cv2.imwrite(os.path.join(EVENT_DIR, f"contact_{time.strftime('%H%M%S')}.jpg"), grid, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        elif det.get("stage") in ("READY", "CALIBRATING"):
+            self.contact_saved = False
         event = self.latest["event"]
         if event is not None and event is not self.saved_event:
             # One frame per event, with its evidence, so a live session can be looked at afterwards.
