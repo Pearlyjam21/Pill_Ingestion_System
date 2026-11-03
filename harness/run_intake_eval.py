@@ -100,6 +100,9 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                 "delivery_evidence": result.get("delivery_evidence"),
                 "peak_mouth_occlusion": result.get("peak_mouth_occlusion"),
                 "tongue_support": result.get("tongue_support"),
+                "depth_samples": result.get("depth_samples"),
+                "depth_front_median": result.get("depth_front_median"),
+                "depth_no_contact": result.get("depth_no_contact"),
                 "event_id": pol.get("event_id"),
             })
         return out
@@ -161,6 +164,11 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                 counters["no_face" if not faces else "crowd_4plus_faces"] += 1
             owned = ms.select_owned_observations(faces, packet["poses"], packet["hands"], state.target_box) \
                 if state.target_box is not None else None
+            depth_entries = packet.get("hand_depth")
+            if depth_entries is not None:
+                counters["depth_frames"] = counters.get("depth_frames", 0) + 1
+            owned_depth = ([depth_entries[i] if i < len(depth_entries) else None for i in owned["hand_indices"]]
+                           if owned and depth_entries is not None else None)
             why = None
             if owned:
                 counters["owned"] += 1
@@ -187,7 +195,8 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                           "owned_hands": len(owned["hands"]) if owned else 0,
                           "stage": det.get("stage"), "decision": det.get("decision"),
                           "conf": det.get("event_confidence"), "mouth_open": det.get("mouth_open"),
-                          "hand_near_mouth": det.get("hand_near_mouth")})
+                          "hand_near_mouth": det.get("hand_near_mouth"),
+                          "depth": depth_entries is not None, "hd": owned_depth})
         container.close()
         return state, time.time() - started
 
@@ -213,7 +222,17 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--grace", type=float, default=0.0)
     ap.add_argument("--only", default="")
+    ap.add_argument("--depth", default="", help="depth model file (ONNX); off when empty")
+    ap.add_argument("--depth-size", type=int, default=0, help="DEPTH_INPUT_SIZE override (long side, px)")
+    ap.add_argument("--depth-every", type=int, default=0, help="DEPTH_EVERY override (every Nth frame)")
     args = ap.parse_args()
+    # Hand depth is off unless asked for: the server's default model path (/src/models/depth/...) is in the mount,
+    # so the environment has to point elsewhere for a run without it. Set before the worker processes fork.
+    os.environ["DEPTH_MODEL_PATH"] = args.depth or "/nonexistent/depth.onnx"
+    if args.depth_size:
+        os.environ["DEPTH_INPUT_SIZE"] = str(args.depth_size)
+    if args.depth_every:
+        os.environ["DEPTH_EVERY"] = str(args.depth_every)
 
     data, out = Path(args.data), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -238,7 +257,10 @@ def main():
                   f"events={len(ev)} " + ("; ".join(f"{e['decision']}@{e['t']}s c={e['event_confidence']} "
                                                     f"({e['detector_decision']}/{e['detector_reason']})" for e in ev))
                   + (f" ERROR {res['error']}" if "error" in res else ""), flush=True)
-    summary = [{k: v for k, v in r.items() if k != "trace"} for r in sorted(results, key=lambda r: r["video"])]
+    depth = {"model": args.depth or None, "size": os.environ.get("DEPTH_INPUT_SIZE"),
+             "every": os.environ.get("DEPTH_EVERY")}
+    summary = [{**{k: v for k, v in r.items() if k != "trace"}, "depth": depth}
+               for r in sorted(results, key=lambda r: r["video"])]
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
 
 

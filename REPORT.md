@@ -100,6 +100,60 @@ and the 6 synthetic clips where the face or body is not found at all. Those need
 
 The change alters safety behaviour and was built from 33 clips; validate on more recordings before merging.
 
+## Camera depth, made on branch `intake-depth` (3 Nov 2026): measured, no gain
+
+The next request was "camera depth perception": a model that predicts distance from the one camera, as a lidar
+would. Implemented in MedAiCarePlus on branch `intake-depth` (commit `8ec9fab`, on top of the grace branch; not
+merged, not deployed):
+
+- **Model:** Depth Anything V2 Small (`onnx-community/depth-anything-v2-small`, fp32 ONNX, Apache-2.0, 99 MB; not
+  committed, `models/depth/README.md` has the download and SHA-256, which `LandmarkService` checks). Per pixel it
+  predicts relative inverse depth: larger is nearer, with an unknown scale and offset per frame.
+- **The reading** (`app/services/landmarks/depth.py`): per hand, `front` = (disparity on the finger − disparity of
+  the face) / disparity of the face. The face reference is the median of the face box with every hand's box cut
+  out, so a hand over the mouth never becomes its own reference; the finger is sampled a little back from the
+  fingertip nearest the mouth. About 0 at the lips, about 0.3 for a hand 20 cm in front of a face 80 cm away,
+  negative behind the face. The engine runs the model beside the landmark trackers on the frames after one with a
+  hand near a face, every `DEPTH_EVERY` (3) frames, at `DEPTH_INPUT_SIZE` (266 px): about 170 ms per depth frame
+  in the container, 340 ms at 364 px, 730 ms at 518 px, so it can't run on every frame live.
+- **The rule:** the temporal pipeline counts the contact-zone readings at or above `depth_front_threshold`; with
+  at least 2 readings of which 60 % or more say "in front", the event is `depth_no_contact`, and the policy caps
+  it at `uncertain` (a prompt, never an auto-log) in every mode. Without the model file nothing changes. Covered
+  by 19 new tests (`tests/test_hand_depth.py`, one in `tests/test_candidate_rearm.py`).
+
+Measured with the harness (`--depth`), the detector's own readings kept in the traces:
+
+| Run | Depth settings | Took: auto-logged / any alert | Not taken: auto-logged / any alert |
+|---|---|---|---|
+| Grace branch, no depth (`F_branch`) | – | 2/20, 9/20 | 0/13, 2/13 |
+| `G_depth364`: 364 px, every near-face frame, threshold 0.25 | depth on 56 % of frames | **0/20**, 9/20 | 0/13, 2/13 |
+| `I_depth364_t08`: the same at the shipped threshold 0.8 | depth on 56 % of frames | 2/20, 9/20 | 0/13, 2/13 |
+| `H_depth_live`: 266 px, every 3rd frame (the live defaults), 0.8 | depth on 18 % of frames | 2/20, 9/20 | 0/13, 2/13 |
+
+What the model read, as the median `front` over each event's contact frames (`I_depth364_t08`;
+`harness/depth_analysis.py` prints every clip):
+
+| Events | Clips | Reading |
+|---|---|---|
+| Real intakes (9 events) | `1_a2`, `t_a3`, `t_a4`, `t_g2`, `t_g4`, `t_w3`, `t_canva3`, `t_canva4`, `t_canva8` | 0.13 to 0.48 (`t_g4` 0.48 and `t_canva4` 0.28 are the two auto-logs) |
+| A cough behind the hand | `f_canva1` | 0.16 |
+| A phone held to the cheek | `f_w1` | −0.07 |
+
+- The reading behaves like a depth sensor. In `t_g4` the hand reads 0.6 while approaching and 0.2 once at the
+  lips, and the hands of the two people behind the patient read −0.6 to −0.7 (`results/frames/depth_t_g4.jpg`;
+  also `depth_f_w1.jpg` and `depth_t_canva3.jpg`, rendered by `harness/depth_frame.py`).
+- It cannot separate these false alarms from real intakes, because both false alarms are hands *on* the face:
+  the cough has the hand on the mouth and the phone call has the hand on the cheek, at the face's depth. Depth
+  only tells a hand *in front of* the face apart, and no clip has such a false alarm. Real intakes even read
+  higher, because the fingers carrying the pill are in front of the lips during the first contact frames, and
+  the phone camera is close (40 to 60 cm), where a few centimetres are a large fraction of the distance.
+- So any threshold that catches the false alarms vetoes real intakes first: 0.25 removed both real auto-logs and
+  no false alarm. The shipped 0.8 cannot veto a real contact and changes no verdict on these clips.
+- Recommendation: leave the model file out of the deployment (hand depth stays off, no CPU cost) until there is
+  footage of the one case it addresses, a hand passing between the camera and the face without touching it. The
+  remaining misses (faces and bodies not found, a hand not tied to the body, ownership gaps longer than 0.5 s)
+  are not depth problems.
+
 ## Caveats
 
 - **Identity is a stand-in.** The live system verifies the enrolled patient with OpenVINO face recognition (at most
@@ -119,13 +173,21 @@ The change alters safety behaviour and was built from 33 clips; validate on more
 - `harness/run_intake_eval.py`: the evaluation harness. It runs the system's own code from a read-only mount and
   adds only the identity stand-in and an observing wrapper on `apply_policy`. `--grace` enables the counterfactual.
 - `harness/score.py`: computes the confusion counts.
-- `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces are in
-  `results/run15/` (the baseline) and `results/D_grace055/`.
+- `harness/depth_analysis.py`: the depth readings of every clip's contact frames, under four normalisations, and
+  how many clips each threshold would flag. `harness/depth_frame.py`: one frame with its depth map and sample points.
+- `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces (with
+  the depth readings in the depth runs) are in the per-clip JSON files of `run15`, `D_grace055`, `F_branch`,
+  `G_depth364`, `H_depth_live` and `I_depth364_t08`.
+- The depth model is expected at `C:\medcareai\MedAiCarePlus\models\depth\depth_anything_v2_small.onnx`
+  (a copy is in `C:\pilldetector\models\depth\`, ignored by git).
 
 ```bash
 MSYS_NO_PATHCONV=1 docker run --rm -v "C:/medcareai/MedAiCarePlus:/src:ro" \
   -v "C:/Users/Pearl/Downloads/pillintakeai:/data:ro" -v "C:/pilldetector:/work" -w /work \
   --entrypoint python medcareai2-app -I -B /work/harness/run_intake_eval.py \
   --data /data --out /work/results/new_run --fps 15 --width 640 --workers 8
+# with the depth model (add --depth-size 364 --depth-every 1 for a reading on every near-face frame):
+#   ... --depth /src/models/depth/depth_anything_v2_small.onnx
 python harness/score.py results/run15 results/new_run
+python harness/depth_analysis.py results/I_depth364_t08
 ```

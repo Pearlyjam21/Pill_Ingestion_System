@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# downloaded depth model (99 MB fp32 + 50 MB fp16): see REPORT.md, Files and how to rerun
+models/
