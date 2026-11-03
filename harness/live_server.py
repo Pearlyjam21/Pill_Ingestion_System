@@ -41,6 +41,11 @@ from app.services.landmark_service import LandmarkService  # noqa: E402
 
 W, H = panels.W, panels.H
 RANK = {"none": 0, "uncertain": 1, "confirmed": 2}
+# The temporal pipeline latches in COOLDOWN after it emits a candidate (one physical dose attempt per detector
+# session); the real server starts a fresh detector session when the candidate is used or expires unread. This
+# viewer has no candidate flow, so it re-arms itself this long after an event, to keep showing what the next
+# gesture would do. Viewer only: the server's behaviour is unchanged.
+REARM_SECONDS = 2.0
 
 
 class Cached:
@@ -92,6 +97,8 @@ class Live:
         self.latest = {"event": None, "verdict": "none"}
         self.seq = 0
         self.t0 = None
+        self.events = 0
+        self.cooldown_since = None
 
     async def step(self, image, capture_time: float, want_grid: bool = True):
         """One frame through the pipeline; returns the six-panel grid (BGR) and the frame's timing."""
@@ -113,6 +120,15 @@ class Live:
                                                   memory=state.ownership, timestamp=1000.0 + rel_t, explain=True)
         pub = await self.registry.landmarks(state, packet)
         det = pub.get("detector") or {}
+        if det.get("stage") == "COOLDOWN":
+            if self.cooldown_since is None:
+                self.cooldown_since = rel_t
+                self.events += 1
+            elif rel_t - self.cooldown_since >= REARM_SECONDS:
+                await ms._new_detector_session(state)       # the next gesture is scored afresh
+                self.cooldown_since = None
+        else:
+            self.cooldown_since = None
         inference = time.monotonic() - started
         if not want_grid:
             return None, inference, rel_t
@@ -131,6 +147,9 @@ class Live:
         grid = np.vstack([np.hstack(grid_panels[:3]), np.hstack(grid_panels[3:])])
         cv2.putText(grid, f"inference {inference * 1000:.0f} ms", (3 * W - 170, 2 * H - 10), panels.FONT, 0.5,
                     panels.YELLOW, 1, cv2.LINE_AA)
+        cv2.putText(grid, f"events so far: {self.events}   (the viewer re-arms the detector {REARM_SECONDS:.0f} s after "
+                    f"each event; the real server re-arms when the candidate is used or expires)",
+                    (2 * W + 10, 2 * H - 34), panels.FONT, 0.42, panels.GREY, 1, cv2.LINE_AA)
         return grid, inference, rel_t
 
 
