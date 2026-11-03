@@ -142,14 +142,12 @@ class Live:
             if self.depth.result is not None else _waiting(frame, "3  Depth: waiting for a hand near a face"),
             panels.panel_objects(frame, packet, owned, self.service, found=self.objects.result or [], note=objects_note),
             panels.panel_detector(frame, packet, owned, det, self.detector),
-            panels.panel_decision(det, self.latest["event"], state, rel_t, self.latest["verdict"], "live camera"),
+            panels.panel_decision(det, self.latest["event"], state, rel_t, self.latest["verdict"],
+                                  f"live, inference {inference * 1000:.0f} ms",
+                                  extra_rows=[f"events so far: {self.events} (the viewer re-arms {REARM_SECONDS:.0f} s "
+                                              f"after each one)"]),
         ]
         grid = np.vstack([np.hstack(grid_panels[:3]), np.hstack(grid_panels[3:])])
-        cv2.putText(grid, f"inference {inference * 1000:.0f} ms", (3 * W - 170, 2 * H - 10), panels.FONT, 0.5,
-                    panels.YELLOW, 1, cv2.LINE_AA)
-        cv2.putText(grid, f"events so far: {self.events}   (the viewer re-arms the detector {REARM_SECONDS:.0f} s after "
-                    f"each event; the real server re-arms when the candidate is used or expires)",
-                    (2 * W + 10, 2 * H - 34), panels.FONT, 0.42, panels.GREY, 1, cv2.LINE_AA)
         return grid, inference, rel_t
 
 

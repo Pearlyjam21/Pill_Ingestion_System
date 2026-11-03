@@ -201,7 +201,7 @@ def panel_detector(frame, packet, owned, det, detector):
     return canvas
 
 
-def panel_decision(det, event, state, rel_t, verdict, clip=""):
+def panel_decision(det, event, state, rel_t, verdict, clip="", extra_rows=None):
     canvas = np.full((H, W, 3), 25, dtype=np.uint8)
     rows = [f"t = {rel_t:.2f} s    stage {det.get('stage') or '-'}    confidence {det.get('event_confidence') or 0:.2f}", ""]
     if event is None:
@@ -217,10 +217,25 @@ def panel_decision(det, event, state, rel_t, verdict, clip=""):
                  f"       depth no-contact: {'yes' if result.get('depth_no_contact') else 'no'}"
                  + (f" (front median {result['depth_front_median']:+.2f})" if result.get('depth_front_median') is not None else " (no reading)"),
                  f"       object in hand: {result.get('object_in_hand') or 'none'}"]
-    rows += ["", f"clip verdict so far: {verdict.upper()}",
+    rows += [""] + list(extra_rows or []) + [f"clip verdict so far: {verdict.upper()}",
              f"(grace {ms.OWNERSHIP_GRACE_SECONDS} s, carry {ms.OWNERSHIP_CARRY_SECONDS} s, depth threshold 0.8, "
              f"object veto {os.environ.get('INTAKE_OBJECT_VETO', 'prompt')})"]
-    lines(canvas, rows, origin=(10, 48), colour=WHITE, scale=0.5, step=21)
+    lines(canvas, rows, origin=(10, 40), colour=WHITE, scale=0.46, step=17)
+    # The headline, bottom right: the last event's confidence and what it means for the record. 'eaten' only when
+    # the policy auto-logs; an uncertain event is 'not eaten' with a note, since the system then asks the patient.
+    if event is None:
+        score, band = float(det.get("event_confidence") or 0.0), "none"
+    else:
+        score, band = float(event[0].get("event_confidence") or 0.0), event[1].get("decision", "none")
+    label = "eaten" if band == "confirmed" else "not eaten"
+    colour = GREEN if band == "confirmed" else YELLOW if band == "uncertain" else RED
+    text = f"{score:.2f}  {label}"
+    (text_w, text_h), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_DUPLEX, 1.3, 3)
+    cv2.putText(canvas, text, (W - text_w - 14, H - 14), cv2.FONT_HERSHEY_DUPLEX, 1.3, colour, 3, cv2.LINE_AA)
+    if band == "uncertain":
+        note = "unsure: the system asks the patient"
+        (note_w, _), _ = cv2.getTextSize(note, FONT, 0.5, 1)
+        cv2.putText(canvas, note, (W - note_w - 14, H - 14 - text_h - 10), FONT, 0.5, YELLOW, 1, cv2.LINE_AA)
     title(canvas, f"6  Decision: detector -> policy, and the caps    {clip}  t = {rel_t:.2f} s")
     return canvas
 
