@@ -154,6 +154,60 @@ What the model read, as the median `front` over each event's contact frames (`I_
   remaining misses (faces and bodies not found, a hand not tied to the body, ownership gaps longer than 0.5 s)
   are not depth problems.
 
+## What the hand holds, made on branch `intake-objects` (3 Nov 2026): the phone call becomes a prompt or nothing
+
+Asked next: an RGB object detector, so a phone at the face is not treated as an intake. Implemented in MedAiCarePlus
+on branch `intake-objects` (commit `99ac403`, on top of the depth branch; not merged, not deployed):
+
+- **Model:** YOLOX from Megvii's release 0.1.1rc0 (Apache-2.0), COCO-trained: `yolox_s.onnx` (640 px, 36 MB) by
+  default, `yolox_tiny.onnx` (416 px) accepted too; not committed, `models/objects/README.md` has the downloads and
+  the SHA-256 the loader checks. A COCO detector has no pill class and a pill is a few pixels, so it can only ever
+  remove alerts: it knows the things that are not a pill (phone, remote, toothbrush, cup, bottle, glass, bowl,
+  cutlery, scissors, hair drier, book, the `WATCHED` set).
+- **The reading** (`app/services/landmarks/objects.py`): the YOLOX ONNX demo's pre- and post-processing (letterbox
+  with 114, BGR 0-255, cell offsets and strides, objectness × class, class-agnostic NMS at 0.45), threshold 0.5, and
+  `held_objects`: each hand's box (grown 25 %) against each object's box, an overlap of 30 % of the smaller box
+  counts. The engine runs it like the depth model: beside the trackers, on the frames after one with a hand near a
+  face, every `OBJECT_EVERY` (3) frames, on the whole frame. Cost in the container (4 threads): yolox_s about 170 ms,
+  tiny about 50 ms, nano about 20 ms.
+- **The rule:** the temporal pipeline reports the label seen in at least half of the checked contact-zone
+  observations (`object_in_hand`, at least 2 of them). The policy treats `cell phone`, `remote` and `toothbrush`
+  (`INTAKE_OBJECT_VETO_LABELS`) as a veto: with `INTAKE_OBJECT_VETO=prompt` (the default) the event may prompt, never
+  auto-log; with `drop` it is no event, in every mode. A cup or a bottle is deliberately not a veto, since pills are
+  taken with water. Without the model file nothing changes. 15 new tests (`tests/test_hand_objects.py`, one in
+  `tests/test_candidate_rearm.py`).
+
+Which model sees the phone (single frames of `f_w1`, probe before the integration):
+
+| Model | Input | Time | "cell phone" at the ear |
+|---|---|---|---|
+| yolox_s | 640 | 170 ms | 0.68 and 0.80 |
+| yolox_tiny | 416 | 50 ms | 0.46 in one frame, missed in the other |
+| yolox_nano | 416 | 20 ms | 0.25 and 0.35, and a false phone (0.19) on a pill hand in `t_canva3` |
+
+Measured with the harness (`--objects`), live cadence (every 3rd near-face frame, 809 of 4402 frames checked):
+
+| Run | Took: auto-logged / any alert | Not taken: auto-logged / any alert | Verdicts changed |
+|---|---|---|---|
+| Grace branch, no detector (`F_branch`) | 2/20, 9/20 | 0/13, 2/13 | – |
+| `J_objects_live`: yolox_s, prompt veto (the default) | 2/20, 9/20 | 0/13, 2/13 | none (`f_w1` stays a prompt, now also for the phone) |
+| `K_objects_drop`: yolox_s, drop veto | 2/20, 9/20 | 0/13, **1/13** | `f_w1` → no event |
+| `L_objects_tiny_drop`: yolox_tiny, drop veto | 2/20, 9/20 | 0/13, 2/13 | none: tiny never scored the phone at 0.5 on the contact frames |
+
+- The phone call (`f_w1`) is the only event in the 33 clips with an object in the hand: `cell phone` on 2 of 2
+  checked contact frames (`results/frames/objects_f_w1.jpg`, rendered by `harness/objects_frame.py`). The cough
+  (`f_canva1`) has nothing in the hand and stays a prompt. No real intake had any WATCHED object in the delivering
+  hand, so the veto cost nothing here.
+- Accuracy, counting any alert as a detection: 61 % → 64 % (21 of 33) with the drop veto; on the real recordings
+  70 % → 75 % (15 of 20). With an honest patient answering the prompts, the accuracy stays 67 % (75 % real), since a
+  prompt answered "no" was already the right outcome. All 11 errors are still missed intakes.
+- Which veto to ship is a product choice. `drop` removes a needless question; `prompt` keeps a question that costs
+  nothing. The risk of `drop` is a false `cell phone` on something phone-shaped in the delivering hand (a blister
+  pack, a pill box), which would silence a real intake: no clip here has one, so that risk is unmeasured. Starting
+  with `prompt` and reading the `object_in_hand` evidence on real doses before switching is the cautious path.
+- The tiny model is not good enough for this at threshold 0.5; the small one costs 170 ms per checked frame, the same
+  as the depth model, so the live path runs it every 3rd near-face frame.
+
 ## Caveats
 
 - **Identity is a stand-in.** The live system verifies the enrolled patient with OpenVINO face recognition (at most
@@ -174,12 +228,15 @@ What the model read, as the median `front` over each event's contact frames (`I_
   adds only the identity stand-in and an observing wrapper on `apply_policy`. `--grace` enables the counterfactual.
 - `harness/score.py`: computes the confusion counts.
 - `harness/depth_analysis.py`: the depth readings of every clip's contact frames, under four normalisations, and
-  how many clips each threshold would flag. `harness/depth_frame.py`: one frame with its depth map and sample points.
+  how many clips each threshold would flag. `harness/depth_frame.py`: one frame with its depth map and sample
+  points. `harness/objects_frame.py`: one frame with the detected objects and which hand holds what.
 - `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces (with
-  the depth readings in the depth runs) are in the per-clip JSON files of `run15`, `D_grace055`, `F_branch`,
-  `G_depth364`, `H_depth_live` and `I_depth364_t08`.
-- The depth model is expected at `C:\medcareai\MedAiCarePlus\models\depth\depth_anything_v2_small.onnx`
-  (a copy is in `C:\pilldetector\models\depth\`, ignored by git).
+  the depth and object readings in those runs) are in the per-clip JSON files of `run15`, `D_grace055`,
+  `F_branch`, `G_depth364`, `H_depth_live`, `I_depth364_t08`, `J_objects_live`, `K_objects_drop` and
+  `L_objects_tiny_drop`.
+- The depth model is expected at `C:\medcareai\MedAiCarePlus\models\depth\depth_anything_v2_small.onnx` and the
+  object detector at `C:\medcareai\MedAiCarePlus\models\objects\yolox_s.onnx` (copies are in
+  `C:\pilldetector\models\`, ignored by git).
 
 ```bash
 MSYS_NO_PATHCONV=1 docker run --rm -v "C:/medcareai/MedAiCarePlus:/src:ro" \
@@ -188,6 +245,8 @@ MSYS_NO_PATHCONV=1 docker run --rm -v "C:/medcareai/MedAiCarePlus:/src:ro" \
   --data /data --out /work/results/new_run --fps 15 --width 640 --workers 8
 # with the depth model (add --depth-size 364 --depth-every 1 for a reading on every near-face frame):
 #   ... --depth /src/models/depth/depth_anything_v2_small.onnx
+# with the object detector (--object-veto drop for the no-event rule; --objects-every 1 for every near-face frame):
+#   ... --objects /src/models/objects/yolox_s.onnx
 python harness/score.py results/run15 results/new_run
 python harness/depth_analysis.py results/I_depth364_t08
 ```

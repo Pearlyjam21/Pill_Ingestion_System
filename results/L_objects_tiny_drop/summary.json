@@ -1,0 +1,1926 @@
+[
+ {
+  "video": "f_canva1.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "uncertain",
+  "events": [
+   {
+    "t": 5.542,
+    "frame_seq": 84,
+    "detector_decision": "uncertain",
+    "detector_reason": "completed_ambiguous_or_occluded_sequence",
+    "decision": "uncertain",
+    "policy_reason": "safety_contradiction_needs_confirmation",
+    "event_confidence": 0.48,
+    "event_style": "palm_cover",
+    "completion_reason": "visible_exit_after_contact",
+    "safety_contradiction": true,
+    "delivery_evidence": false,
+    "peak_mouth_occlusion": 1.0,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 18,
+    "event_id": "116fbaeb-041c-52e1-9865-3c599217fa6a"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 9,
+   "crowd_4plus_faces": 0,
+   "verified": 111,
+   "owned": 111,
+   "owned_hand": 78,
+   "unowned:identity_failed": 9,
+   "object_frames": 25
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "116fbaeb-041c-52e1-9865-3c599217fa6a",
+    "decision": "uncertain",
+    "confidence": 0.48,
+    "frame_seq": 84,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 18.0
+     },
+     "event_style": "palm_cover"
+    }
+   }
+  ],
+  "seconds": 27.8,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "f_canva2.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 87,
+   "crowd_4plus_faces": 0,
+   "verified": 33,
+   "owned": 3,
+   "owned_hand": 0,
+   "unowned:identity_failed": 87,
+   "unowned:no_body_for_face": 30
+  },
+  "stages_seen": [
+   "CALIBRATING",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 24.6,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "f_canva3.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 77,
+   "crowd_4plus_faces": 0,
+   "verified": 43,
+   "owned": 4,
+   "owned_hand": 4,
+   "unowned:identity_failed": 77,
+   "unowned:no_body_for_face": 39,
+   "object_frames": 13
+  },
+  "stages_seen": [
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 20.4,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "f_canva4.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [
+   {
+    "t": 5.292,
+    "frame_seq": 80,
+    "reason": "closed_mouth_sequence_rejected",
+    "stage": "COMPLETE_CANDIDATE"
+   }
+  ],
+  "counters": {
+   "frames": 120,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 120,
+   "owned": 59,
+   "owned_hand": 46,
+   "unowned:crowd_4plus_poses": 20,
+   "object_frames": 19,
+   "unowned:hand_owner_ambiguous_or_shoulders": 41
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 28.9,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/1_a2.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "uncertain",
+  "events": [
+   {
+    "t": 4.096,
+    "frame_seq": 62,
+    "detector_decision": "uncertain",
+    "detector_reason": "completed_ambiguous_or_occluded_sequence",
+    "decision": "uncertain",
+    "policy_reason": "safety_contradiction_needs_confirmation",
+    "event_confidence": 0.48,
+    "event_style": "unknown",
+    "completion_reason": "hand_lost_after_contact",
+    "safety_contradiction": true,
+    "delivery_evidence": false,
+    "peak_mouth_occlusion": 0.55,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 2,
+    "event_id": "d0bbc52a-9192-512a-a2e8-8227161bc856"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 101,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 101,
+   "owned": 87,
+   "owned_hand": 10,
+   "object_frames": 12,
+   "unowned:two_bodies_for_face": 6,
+   "unowned:crowd_4plus_poses": 8
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "d0bbc52a-9192-512a-a2e8-8227161bc856",
+    "decision": "uncertain",
+    "confidence": 0.48,
+    "frame_seq": 62,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 2.0
+     },
+     "event_style": "unknown"
+    }
+   }
+  ],
+  "seconds": 33.8,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_a1.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 148,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 148,
+   "owned": 113,
+   "owned_hand": 72,
+   "unowned:hand_owner_ambiguous_or_shoulders": 33,
+   "object_frames": 31,
+   "unowned:crowd_4plus_poses": 2
+  },
+  "stages_seen": [
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 55.2,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_a2.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [
+   {
+    "t": 3.824,
+    "frame_seq": 58,
+    "reason": "closed_mouth_sequence_rejected",
+    "stage": "COMPLETE_CANDIDATE"
+   }
+  ],
+  "counters": {
+   "frames": 87,
+   "no_face": 4,
+   "crowd_4plus_faces": 0,
+   "verified": 83,
+   "owned": 66,
+   "owned_hand": 25,
+   "unowned:hand_owner_ambiguous_or_shoulders": 2,
+   "object_frames": 8,
+   "unowned:identity_failed": 4,
+   "unowned:two_bodies_for_face": 15
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.1,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 30.0,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_a3.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 101,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 101,
+   "owned": 80,
+   "owned_hand": 30,
+   "object_frames": 27,
+   "unowned:hand_owner_ambiguous_or_shoulders": 3,
+   "unowned:crowd_4plus_poses": 2,
+   "unowned:no_body_for_face": 16
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 34.5,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_g1.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 239,
+   "no_face": 21,
+   "crowd_4plus_faces": 0,
+   "verified": 218,
+   "owned": 144,
+   "owned_hand": 113,
+   "unowned:identity_failed": 21,
+   "unowned:hand_owner_ambiguous_or_shoulders": 18,
+   "unowned:two_bodies_for_face": 2,
+   "object_frames": 56,
+   "unowned:crowd_4plus_poses": 26,
+   "unowned:no_body_for_face": 28
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 87.6,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_g2.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 145,
+   "no_face": 32,
+   "crowd_4plus_faces": 0,
+   "verified": 113,
+   "owned": 92,
+   "owned_hand": 22,
+   "unowned:hand_owner_ambiguous_or_shoulders": 13,
+   "object_frames": 13,
+   "unowned:identity_failed": 32,
+   "unowned:no_body_for_face": 8
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 50.1,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_g3.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 116,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 116,
+   "owned": 40,
+   "owned_hand": 16,
+   "unowned:hand_owner_ambiguous_or_shoulders": 66,
+   "object_frames": 23,
+   "unowned:crowd_4plus_poses": 10
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 41.8,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_w1.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "confirmed",
+  "events": [
+   {
+    "t": 10.272,
+    "frame_seq": 155,
+    "detector_decision": "confirmed",
+    "detector_reason": "coherent_delivery_sequence",
+    "decision": "uncertain",
+    "policy_reason": "ownership_gap_needs_confirmation",
+    "event_confidence": 0.82,
+    "event_style": "unknown",
+    "completion_reason": "visible_exit_after_contact",
+    "safety_contradiction": false,
+    "delivery_evidence": true,
+    "peak_mouth_occlusion": 0.3,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 2,
+    "event_id": "f9c849f9-9996-5811-b963-dabbb0a15bc0"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 279,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 279,
+   "owned": 187,
+   "owned_hand": 132,
+   "object_frames": 75,
+   "unowned:crowd_4plus_poses": 14,
+   "unowned:no_body_for_face": 56,
+   "unowned:hand_owner_ambiguous_or_shoulders": 22
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "f9c849f9-9996-5811-b963-dabbb0a15bc0",
+    "decision": "uncertain",
+    "confidence": 0.82,
+    "frame_seq": 155,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 2.0
+     },
+     "event_style": "unknown"
+    }
+   }
+  ],
+  "seconds": 100.3,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_w2.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [
+   {
+    "t": 4.208,
+    "frame_seq": 64,
+    "reason": "closed_mouth_sequence_rejected",
+    "stage": "COMPLETE_CANDIDATE"
+   }
+  ],
+  "counters": {
+   "frames": 84,
+   "no_face": 1,
+   "crowd_4plus_faces": 0,
+   "verified": 83,
+   "owned": 71,
+   "owned_hand": 36,
+   "object_frames": 19,
+   "unowned:crowd_4plus_poses": 11,
+   "unowned:identity_failed": 1,
+   "unowned:hand_owner_ambiguous_or_shoulders": 1
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.1,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 30.5,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/f_w3.mp4",
+  "label": "not_taken",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [
+   {
+    "t": 7.872,
+    "frame_seq": 119,
+    "reason": "closed_mouth_sequence_rejected",
+    "stage": "COMPLETE_CANDIDATE"
+   }
+  ],
+  "counters": {
+   "frames": 120,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 120,
+   "owned": 66,
+   "owned_hand": 28,
+   "object_frames": 34,
+   "unowned:crowd_4plus_poses": 44,
+   "unowned:hand_owner_ambiguous_or_shoulders": 10
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.1,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 46.7,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_a1.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [
+   {
+    "t": 1.824,
+    "frame_seq": 28,
+    "reason": "closed_mouth_sequence_rejected",
+    "stage": "COMPLETE_CANDIDATE"
+   }
+  ],
+  "counters": {
+   "frames": 77,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 77,
+   "owned": 48,
+   "owned_hand": 12,
+   "object_frames": 4,
+   "unowned:crowd_4plus_poses": 29
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.1,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 29.4,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_a3.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "uncertain",
+  "events": [
+   {
+    "t": 2.608,
+    "frame_seq": 40,
+    "detector_decision": "uncertain",
+    "detector_reason": "completed_ambiguous_or_occluded_sequence",
+    "decision": "uncertain",
+    "policy_reason": "safety_contradiction_needs_confirmation",
+    "event_confidence": 0.48,
+    "event_style": "palm_cover",
+    "completion_reason": "visible_exit_after_contact",
+    "safety_contradiction": true,
+    "delivery_evidence": false,
+    "peak_mouth_occlusion": 1.0,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 0,
+    "event_id": "82ee2a57-aa5b-5cfb-a16c-5971e6e1ebe4"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 114,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 114,
+   "owned": 66,
+   "owned_hand": 11,
+   "object_frames": 33,
+   "unowned:crowd_4plus_poses": 42,
+   "unowned:hand_owner_ambiguous_or_shoulders": 2,
+   "unowned:no_body_for_face": 4
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.1,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "82ee2a57-aa5b-5cfb-a16c-5971e6e1ebe4",
+    "decision": "uncertain",
+    "confidence": 0.48,
+    "frame_seq": 40,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 0.0
+     },
+     "event_style": "palm_cover"
+    }
+   }
+  ],
+  "seconds": 46.8,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_a4.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "uncertain",
+  "events": [
+   {
+    "t": 4.08,
+    "frame_seq": 62,
+    "detector_decision": "uncertain",
+    "detector_reason": "completed_ambiguous_or_occluded_sequence",
+    "decision": "uncertain",
+    "policy_reason": "safety_contradiction_needs_confirmation",
+    "event_confidence": 0.48,
+    "event_style": "unknown",
+    "completion_reason": "visible_exit_after_contact",
+    "safety_contradiction": true,
+    "delivery_evidence": false,
+    "peak_mouth_occlusion": 0.55,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 3,
+    "event_id": "42e88e80-8902-5f83-9d37-937412206c93"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 107,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 107,
+   "owned": 96,
+   "owned_hand": 12,
+   "object_frames": 12,
+   "unowned:crowd_4plus_poses": 9,
+   "unowned:hand_owner_ambiguous_or_shoulders": 2
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "42e88e80-8902-5f83-9d37-937412206c93",
+    "decision": "uncertain",
+    "confidence": 0.48,
+    "frame_seq": 62,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 3.0
+     },
+     "event_style": "unknown"
+    }
+   }
+  ],
+  "seconds": 40.1,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_g1.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 103,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 103,
+   "owned": 81,
+   "owned_hand": 7,
+   "object_frames": 32,
+   "unowned:hand_owner_ambiguous_or_shoulders": 12,
+   "unowned:crowd_4plus_poses": 4,
+   "unowned:no_body_for_face": 6
+  },
+  "stages_seen": [
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 41.0,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_g2.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "uncertain",
+  "events": [
+   {
+    "t": 4.208,
+    "frame_seq": 64,
+    "detector_decision": "uncertain",
+    "detector_reason": "completed_ambiguous_or_occluded_sequence",
+    "decision": "uncertain",
+    "policy_reason": "safety_contradiction_needs_confirmation",
+    "event_confidence": 0.48,
+    "event_style": "unknown",
+    "completion_reason": "reacquired_outside_exit_zone",
+    "safety_contradiction": true,
+    "delivery_evidence": false,
+    "peak_mouth_occlusion": 0.75,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 1,
+    "event_id": "416ac1b1-313e-5a0b-a242-1f97877fe95a"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 139,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 139,
+   "owned": 91,
+   "owned_hand": 42,
+   "object_frames": 30,
+   "unowned:hand_owner_ambiguous_or_shoulders": 48
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "416ac1b1-313e-5a0b-a242-1f97877fe95a",
+    "decision": "uncertain",
+    "confidence": 0.48,
+    "frame_seq": 64,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 1.0
+     },
+     "event_style": "unknown"
+    }
+   }
+  ],
+  "seconds": 49.9,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_g3.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 86,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 86,
+   "owned": 37,
+   "owned_hand": 26,
+   "unowned:hand_owner_ambiguous_or_shoulders": 45,
+   "object_frames": 18,
+   "unowned:two_bodies_for_face": 4
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 31.5,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_g4.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "confirmed",
+  "detector_verdict": "confirmed",
+  "events": [
+   {
+    "t": 7.824,
+    "frame_seq": 118,
+    "detector_decision": "confirmed",
+    "detector_reason": "coherent_delivery_sequence",
+    "decision": "confirmed",
+    "policy_reason": "strong_evidence_auto_confirmed",
+    "event_confidence": 0.82,
+    "event_style": "unknown",
+    "completion_reason": "reacquired_outside_exit_zone",
+    "safety_contradiction": false,
+    "delivery_evidence": true,
+    "peak_mouth_occlusion": 0.15,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 1,
+    "event_id": "cb492e9f-9c92-547b-890b-2881bfd63053"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 219,
+   "no_face": 0,
+   "crowd_4plus_faces": 6,
+   "verified": 213,
+   "owned": 176,
+   "owned_hand": 39,
+   "unowned:no_body_for_face": 11,
+   "object_frames": 72,
+   "unowned:identity_failed": 6,
+   "unowned:hand_owner_ambiguous_or_shoulders": 26
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "cb492e9f-9c92-547b-890b-2881bfd63053",
+    "decision": "confirmed",
+    "confidence": 0.82,
+    "frame_seq": 118,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 1.0
+     },
+     "event_style": "unknown"
+    }
+   }
+  ],
+  "seconds": 89.1,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_w1.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 157,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 157,
+   "owned": 80,
+   "owned_hand": 46,
+   "unowned:no_body_for_face": 24,
+   "object_frames": 28,
+   "unowned:crowd_4plus_poses": 45,
+   "unowned:hand_owner_ambiguous_or_shoulders": 8
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 63.9,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_w2.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 208,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 208,
+   "owned": 143,
+   "owned_hand": 59,
+   "object_frames": 34,
+   "unowned:crowd_4plus_poses": 12,
+   "unowned:hand_owner_ambiguous_or_shoulders": 13,
+   "unowned:no_body_for_face": 40
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 73.7,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "real/t_w3.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "confirmed",
+  "events": [
+   {
+    "t": 6.96,
+    "frame_seq": 105,
+    "detector_decision": "confirmed",
+    "detector_reason": "coherent_delivery_sequence",
+    "decision": "uncertain",
+    "policy_reason": "ownership_gap_needs_confirmation",
+    "event_confidence": 0.82,
+    "event_style": "pinch_delivery",
+    "completion_reason": "reacquired_outside_exit_zone",
+    "safety_contradiction": false,
+    "delivery_evidence": true,
+    "peak_mouth_occlusion": 0.55,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 0,
+    "event_id": "ce10c09e-0d9b-58ce-aea4-580a5e5793a4"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 213,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 213,
+   "owned": 165,
+   "owned_hand": 44,
+   "object_frames": 32,
+   "unowned:hand_owner_ambiguous_or_shoulders": 30,
+   "unowned:no_body_for_face": 10,
+   "unowned:two_bodies_for_face": 2,
+   "unowned:crowd_4plus_poses": 6
+  },
+  "stages_seen": [
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "OCCLUDED",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 14.9,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "ce10c09e-0d9b-58ce-aea4-580a5e5793a4",
+    "decision": "uncertain",
+    "confidence": 0.82,
+    "frame_seq": 105,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 0.0
+     },
+     "event_style": "pinch_delivery"
+    }
+   }
+  ],
+  "seconds": 72.0,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva1.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 120,
+   "owned": 84,
+   "owned_hand": 25,
+   "object_frames": 28,
+   "unowned:two_bodies_for_face": 2,
+   "unowned:crowd_4plus_poses": 34
+  },
+  "stages_seen": [
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 30.4,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva2.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 103,
+   "crowd_4plus_faces": 0,
+   "verified": 17,
+   "owned": 0,
+   "owned_hand": 0,
+   "unowned:identity_failed": 103,
+   "unowned:no_body_for_face": 17,
+   "object_frames": 5
+  },
+  "stages_seen": [
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 25.0,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva3.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "confirmed",
+  "events": [
+   {
+    "t": 5.75,
+    "frame_seq": 87,
+    "detector_decision": "confirmed",
+    "detector_reason": "coherent_delivery_sequence",
+    "decision": "uncertain",
+    "policy_reason": "ownership_gap_needs_confirmation",
+    "event_confidence": 0.82,
+    "event_style": "pinch_delivery",
+    "completion_reason": "visible_exit_after_contact",
+    "safety_contradiction": false,
+    "delivery_evidence": true,
+    "peak_mouth_occlusion": 0.3,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 13,
+    "event_id": "db5f9aa9-04ab-5a63-89e0-f0fcd26c22ba"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 120,
+   "owned": 106,
+   "owned_hand": 47,
+   "unowned:crowd_4plus_poses": 10,
+   "object_frames": 21,
+   "unowned:hand_owner_ambiguous_or_shoulders": 4
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "db5f9aa9-04ab-5a63-89e0-f0fcd26c22ba",
+    "decision": "uncertain",
+    "confidence": 0.82,
+    "frame_seq": 87,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 13.0
+     },
+     "event_style": "pinch_delivery"
+    }
+   }
+  ],
+  "seconds": 29.8,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva4.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "confirmed",
+  "detector_verdict": "confirmed",
+  "events": [
+   {
+    "t": 3.75,
+    "frame_seq": 57,
+    "detector_decision": "confirmed",
+    "detector_reason": "coherent_delivery_sequence",
+    "decision": "confirmed",
+    "policy_reason": "strong_evidence_auto_confirmed",
+    "event_confidence": 0.82,
+    "event_style": "pinch_delivery",
+    "completion_reason": "visible_exit_after_contact",
+    "safety_contradiction": false,
+    "delivery_evidence": true,
+    "peak_mouth_occlusion": 0.15,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 2,
+    "event_id": "9dae36a1-37e0-5ea5-9618-c73a0d40bb81"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 120,
+   "owned": 108,
+   "owned_hand": 106,
+   "object_frames": 38,
+   "unowned:hand_owner_ambiguous_or_shoulders": 12
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "9dae36a1-37e0-5ea5-9618-c73a0d40bb81",
+    "decision": "confirmed",
+    "confidence": 0.82,
+    "frame_seq": 57,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 2.0
+     },
+     "event_style": "pinch_delivery"
+    }
+   }
+  ],
+  "seconds": 27.7,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva5.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 44,
+   "crowd_4plus_faces": 0,
+   "verified": 76,
+   "owned": 4,
+   "owned_hand": 4,
+   "unowned:identity_failed": 44,
+   "unowned:no_body_for_face": 72,
+   "object_frames": 8
+  },
+  "stages_seen": [
+   "CALIBRATING",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 27.4,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva6.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 120,
+   "owned": 0,
+   "owned_hand": 0,
+   "unowned:no_body_for_face": 114,
+   "object_frames": 20,
+   "unowned:crowd_4plus_poses": 6
+  },
+  "stages_seen": [
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 23.5,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva7.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 79,
+   "crowd_4plus_faces": 0,
+   "verified": 41,
+   "owned": 20,
+   "owned_hand": 7,
+   "unowned:identity_failed": 79,
+   "unowned:hand_owner_ambiguous_or_shoulders": 1,
+   "object_frames": 2,
+   "unowned:no_body_for_face": 20
+  },
+  "stages_seen": [
+   "CALIBRATING",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 23.9,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_canva8.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "uncertain",
+  "detector_verdict": "uncertain",
+  "events": [
+   {
+    "t": 5.292,
+    "frame_seq": 80,
+    "detector_decision": "uncertain",
+    "detector_reason": "completed_ambiguous_or_occluded_sequence",
+    "decision": "uncertain",
+    "policy_reason": "safety_contradiction_needs_confirmation",
+    "event_confidence": 0.48,
+    "event_style": "unknown",
+    "completion_reason": "visible_exit_after_contact",
+    "safety_contradiction": true,
+    "delivery_evidence": true,
+    "peak_mouth_occlusion": 0.55,
+    "tongue_support": false,
+    "depth_samples": 0,
+    "depth_front_median": null,
+    "depth_no_contact": false,
+    "object_in_hand": null,
+    "object_samples": 7,
+    "event_id": "d829623f-1323-5862-a34d-72227f6bbeeb"
+   }
+  ],
+  "resets": [],
+  "counters": {
+   "frames": 120,
+   "no_face": 0,
+   "crowd_4plus_faces": 0,
+   "verified": 120,
+   "owned": 84,
+   "owned_hand": 53,
+   "object_frames": 29,
+   "unowned:hand_owner_ambiguous_or_shoulders": 26,
+   "unowned:crowd_4plus_poses": 10
+  },
+  "stages_seen": [
+   "APPROACHING",
+   "AT_MOUTH",
+   "CALIBRATING",
+   "COMPLETE_CANDIDATE",
+   "COOLDOWN",
+   "READY",
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [
+   {
+    "event_id": "d829623f-1323-5862-a34d-72227f6bbeeb",
+    "decision": "uncertain",
+    "confidence": 0.48,
+    "frame_seq": 80,
+    "evidence": {
+     "depth": {
+      "depth_samples": 0.0,
+      "depth_no_contact": false
+     },
+     "objects": {
+      "object_samples": 7.0
+     },
+     "event_style": "unknown"
+    }
+   }
+  ],
+  "seconds": 19.6,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ },
+ {
+  "video": "t_google1.mp4",
+  "label": "took",
+  "fps": 15.0,
+  "width": 640,
+  "grace": 0.0,
+  "verdict": "none",
+  "detector_verdict": "none",
+  "events": [],
+  "resets": [],
+  "counters": {
+   "frames": 119,
+   "no_face": 58,
+   "crowd_4plus_faces": 0,
+   "verified": 61,
+   "owned": 0,
+   "owned_hand": 0,
+   "unowned:identity_failed": 58,
+   "unowned:hand_owner_ambiguous_or_shoulders": 1,
+   "unowned:no_body_for_face": 60,
+   "object_frames": 8
+  },
+  "stages_seen": [
+   "WAITING_FOR_PEARL"
+  ],
+  "landmark_fps": 15.0,
+  "degraded_at_end": false,
+  "extra_events": [],
+  "seconds": 14.9,
+  "depth": {
+   "model": null,
+   "size": null,
+   "every": null
+  },
+  "objects": {
+   "model": "/src/models/objects/yolox_tiny.onnx",
+   "every": "3",
+   "score": null,
+   "veto": "drop"
+  }
+ }
+]

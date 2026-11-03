@@ -103,6 +103,8 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                 "depth_samples": result.get("depth_samples"),
                 "depth_front_median": result.get("depth_front_median"),
                 "depth_no_contact": result.get("depth_no_contact"),
+                "object_in_hand": result.get("object_in_hand"),
+                "object_samples": result.get("object_samples"),
                 "event_id": pol.get("event_id"),
             })
         return out
@@ -169,6 +171,11 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                 counters["depth_frames"] = counters.get("depth_frames", 0) + 1
             owned_depth = ([depth_entries[i] if i < len(depth_entries) else None for i in owned["hand_indices"]]
                            if owned and depth_entries is not None else None)
+            object_entries = packet.get("hand_objects")
+            if object_entries is not None:
+                counters["object_frames"] = counters.get("object_frames", 0) + 1
+            owned_objects = ([object_entries[i] if i < len(object_entries) else None for i in owned["hand_indices"]]
+                             if owned and object_entries is not None else None)
             why = None
             if owned:
                 counters["owned"] += 1
@@ -196,7 +203,8 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                           "stage": det.get("stage"), "decision": det.get("decision"),
                           "conf": det.get("event_confidence"), "mouth_open": det.get("mouth_open"),
                           "hand_near_mouth": det.get("hand_near_mouth"),
-                          "depth": depth_entries is not None, "hd": owned_depth})
+                          "depth": depth_entries is not None, "hd": owned_depth,
+                          "objs": packet.get("objects"), "ho": owned_objects})
         container.close()
         return state, time.time() - started
 
@@ -225,6 +233,10 @@ def main():
     ap.add_argument("--depth", default="", help="depth model file (ONNX); off when empty")
     ap.add_argument("--depth-size", type=int, default=0, help="DEPTH_INPUT_SIZE override (long side, px)")
     ap.add_argument("--depth-every", type=int, default=0, help="DEPTH_EVERY override (every Nth frame)")
+    ap.add_argument("--objects", default="", help="object detector file (YOLOX ONNX); off when empty")
+    ap.add_argument("--objects-every", type=int, default=0, help="OBJECT_EVERY override (every Nth frame)")
+    ap.add_argument("--objects-score", type=float, default=0.0, help="OBJECT_SCORE override")
+    ap.add_argument("--object-veto", default="", choices=("", "prompt", "drop"), help="INTAKE_OBJECT_VETO")
     args = ap.parse_args()
     # Hand depth is off unless asked for: the server's default model path (/src/models/depth/...) is in the mount,
     # so the environment has to point elsewhere for a run without it. Set before the worker processes fork.
@@ -233,6 +245,13 @@ def main():
         os.environ["DEPTH_INPUT_SIZE"] = str(args.depth_size)
     if args.depth_every:
         os.environ["DEPTH_EVERY"] = str(args.depth_every)
+    os.environ["OBJECT_MODEL_PATH"] = args.objects or "/nonexistent/objects.onnx"
+    if args.objects_every:
+        os.environ["OBJECT_EVERY"] = str(args.objects_every)
+    if args.objects_score:
+        os.environ["OBJECT_SCORE"] = str(args.objects_score)
+    if args.object_veto:
+        os.environ["INTAKE_OBJECT_VETO"] = args.object_veto
 
     data, out = Path(args.data), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -259,7 +278,9 @@ def main():
                   + (f" ERROR {res['error']}" if "error" in res else ""), flush=True)
     depth = {"model": args.depth or None, "size": os.environ.get("DEPTH_INPUT_SIZE"),
              "every": os.environ.get("DEPTH_EVERY")}
-    summary = [{**{k: v for k, v in r.items() if k != "trace"}, "depth": depth}
+    objects = {"model": args.objects or None, "every": os.environ.get("OBJECT_EVERY"),
+               "score": os.environ.get("OBJECT_SCORE"), "veto": os.environ.get("INTAKE_OBJECT_VETO")}
+    summary = [{**{k: v for k, v in r.items() if k != "trace"}, "depth": depth, "objects": objects}
                for r in sorted(results, key=lambda r: r["video"])]
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
 
