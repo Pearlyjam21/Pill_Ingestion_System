@@ -208,6 +208,64 @@ Measured with the harness (`--objects`), live cadence (every 3rd near-face frame
 - The tiny model is not good enough for this at threshold 0.5; the small one costs 170 ms per checked frame, the same
   as the depth model, so the live path runs it every 3rd near-face frame.
 
+## Tying the hand to the person, made on branch `intake-ownership-memory` (3 Nov 2026): recall up, the detector's own precision exposed
+
+The request: the hand-to-body rule must tie the hand to the patient even in a crowd, instead of refusing the frame.
+Implemented in MedAiCarePlus on branch `intake-ownership-memory` (on top of the object branch; not merged, not
+deployed), after dumping the per-frame geometry of the four crowd-missed clips (`harness/ownership_frame.py`
+renders a frame, `results/frames/own_*.jpg`):
+
+- **What actually failed**, frame by frame: in `t_w2` the pose model loses the patient's body for 2.5 s exactly
+  while her hand is at the mouth (the hand over the face breaks the pose), and before that her wrists drop below
+  the visibility floor. In `t_w1` a neighbour's wrist lands a little nearer the hand than the patient's own, so
+  the hand is given to the neighbour for 0.5 s. In `t_g3` one far-off hand (the left neighbour's, equidistant
+  from two wrists) was ambiguous, and the old rule threw the whole frame away, including the patient's other hand
+  at the mouth. In `t_w1` a fourth, duplicate pose on the patient tripped the crowd cap. In `t_g1` the hands at
+  mouth height mostly are the neighbours' (the pose wrists are right), and the patient's own gesture is then lost
+  by the hand tracker at the mouth.
+- **The new rule** (`select_owned_observations`, `OwnershipMemory`): no crowd cap; two poses whose noses are
+  within 0.25 face widths are one person; an unclear hand is skipped on its own, not the frame; and a memory per
+  session carries a hand confirmed within the last 3 s while it moves on smoothly (0.06 + 0.4 × seconds since
+  last seen), and the patient's body by its shoulders for 2 s when no nose is in the face box. A hand carried
+  when a neighbour's wrist won it by little (at least 0.04 and half the patient's distance) stays the patient's; a
+  neighbour's wrist right on the hand's root does not. Every frame that rests on memory is `carried`, and an event
+  that uses one may prompt, never auto-log (the existing ownership-gap cap). 14 new tests (`tests/test_ownership.py`,
+  one in `test_candidate_rearm.py`); the old crowd test in `test_monitor_backend.py` rewritten to the new rule.
+
+Measured (no depth; `N` adds the object detector with the drop veto):
+
+| Run | Took: auto-logged / any alert | Not taken: auto-logged / any alert | Real recordings: any alert took / not taken |
+|---|---|---|---|
+| Grace branch (`F_branch`) | 2/20, 9/20 | 0/13, 2/13 | 6/11, 1/9 |
+| `M_ownership`: the new rule | 1/20, **13/20** | 0/13, **9/13** | **9/11**, **7/9** |
+| `N_ownership_objects_drop`: + phone veto | 1/20, 13/20 | 0/13, 8/13 | 9/11, 6/9 |
+
+- **Recovered:** `t_g3`, `t_w1`, `t_w2` (the three crowd misses) and `t_canva1` (the 4-bodies clip). `t_canva4` lost
+  its auto-log to a prompt because its event used carried frames (the cap, by design). `t_g1` and `t_a1` now reach
+  a completed event but are rejected as closed-mouth sequences; the 5 synthetic misses are faces not found.
+- **The cost:** 7 not-taken clips that made nothing before now make a prompt (`f_a2`, `f_a3`, `f_g1`, `f_g2`,
+  `f_g3`, `f_w2`, `f_canva4`), all rated `uncertain` by the detector (a palm over the mouth, an ambiguous
+  sequence). The old rule was refusing those frames for the same crowd reasons; with the refusals gone, the
+  detector gets to score every face-touching gesture, and it cannot tell most of them from a pill. This is the
+  detector's own precision, not a fault of the new rule.
+- Accuracy with an honest patient answering the prompts (only missed intakes count as errors): 67 % → **79 %**
+  (26 of 33), real recordings 75 % → **90 %** (18 of 20). Accuracy counting any false prompt as an error: 61 % →
+  52 % (`N`: 55 %).
+
+**What would separate the new false prompts** (`results/M_ownership`, every event's evidence):
+
+| Event | Holding grip seen (`delivery_evidence`) | Mouth open in the 1.5 s before the hand came |
+|---|---|---|
+| 13 real intakes | 8 yes, 5 no | the 5 without a grip: 0 to 29 % of the frames |
+| 9 false prompts | 1 yes (the phone, which the object veto drops) | 23 to 82 %; 7 of the 8 at 35 % or more |
+
+A pill-taker's mouth is closed until the hand arrives; the false prompts are people talking or with the mouth
+already open. The rule "no holding grip seen and the mouth open at least 35 % of the time before the approach →
+no event" would drop 6 of the 8 remaining false prompts (`f_a2`, `f_a3`, `f_g1`, `f_g2`, `f_w2`, `f_canva4`) and
+no real intake on this set, leaving the cough (`f_canva1`) and `f_g3`. With it and the phone veto: any-alert
+accuracy 73 %, honest-answer accuracy unchanged at 79 %. It is not implemented: the threshold was read off these
+33 clips with a thin margin (29 % against 35 %), so it needs new footage before it can be trusted.
+
 ## Caveats
 
 - **Identity is a stand-in.** The live system verifies the enrolled patient with OpenVINO face recognition (at most
@@ -230,6 +288,8 @@ Measured with the harness (`--objects`), live cadence (every 3rd near-face frame
 - `harness/depth_analysis.py`: the depth readings of every clip's contact frames, under four normalisations, and
   how many clips each threshold would flag. `harness/depth_frame.py`: one frame with its depth map and sample
   points. `harness/objects_frame.py`: one frame with the detected objects and which hand holds what.
+  `harness/ownership_frame.py`: one frame with every pose's nose, shoulders and wrists and every hand, to judge the
+  hand-to-body rule by eye (`results/ownership_dump.txt` is the per-frame geometry of the four crowd clips).
 - `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces (with
   the depth and object readings in those runs) are in the per-clip JSON files of `run15`, `D_grace055`,
   `F_branch`, `G_depth364`, `H_depth_live`, `I_depth364_t08`, `J_objects_live`, `K_objects_drop` and

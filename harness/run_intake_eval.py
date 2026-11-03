@@ -41,31 +41,6 @@ def label_of(name: str) -> str:
     return "unknown"
 
 
-def why_not_owned(ms, faces, poses, hands, target_box):
-    """Diagnostic label only: mirrors the early-exit checks of monitor_service.select_owned_observations."""
-    if target_box is None:
-        return "identity_failed"
-    if len(faces) >= 4:
-        return "crowd_4plus_faces"
-    if len(poses) >= 4:
-        return "crowd_4plus_poses"
-    if len(hands) >= 8:
-        return "crowd_8plus_hands"
-    fm = sorted(((ms.overlap(f["box"], target_box), i) for i, f in enumerate(faces)), reverse=True)
-    if not fm or fm[0][0] < .20 or (len(fm) > 1 and fm[0][0] - fm[1][0] < .12):
-        return "face_ambiguous"
-    face = faces[fm[0][1]]
-    x, y, w, h = face["box"]
-    center = (x + w / 2, y + h / 2)
-    pm = sorted((ms.point_distance(p["nose"], center), i) for i, p in enumerate(poses)
-                if p.get("nose") and x - .04 <= p["nose"][0] <= x + w + .04 and y - .04 <= p["nose"][1] <= y + h + .04)
-    if not pm:
-        return "no_body_for_face"
-    if len(pm) > 1 and pm[1][0] - pm[0][0] < .03:
-        return "two_bodies_for_face"
-    return "hand_owner_ambiguous_or_shoulders"
-
-
 def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -> dict:
     import av
     from PIL import Image
@@ -164,8 +139,8 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
             else:
                 state.target_box, state.identity_hits = None, 0
                 counters["no_face" if not faces else "crowd_4plus_faces"] += 1
-            owned = ms.select_owned_observations(faces, packet["poses"], packet["hands"], state.target_box) \
-                if state.target_box is not None else None
+            owned, why = ms.select_owned_observations(faces, packet["poses"], packet["hands"], state.target_box,
+                                                      memory=state.ownership, timestamp=1000.0 + rel_t, explain=True)
             depth_entries = packet.get("hand_depth")
             if depth_entries is not None:
                 counters["depth_frames"] = counters.get("depth_frames", 0) + 1
@@ -176,13 +151,15 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                 counters["object_frames"] = counters.get("object_frames", 0) + 1
             owned_objects = ([object_entries[i] if i < len(object_entries) else None for i in owned["hand_indices"]]
                              if owned and object_entries is not None else None)
-            why = None
             if owned:
                 counters["owned"] += 1
                 if owned["hands"]:
                     counters["owned_hand"] += 1
+                    if owned["carried"]:
+                        counters["owned_hand_carried"] = counters.get("owned_hand_carried", 0) + 1
+                elif why:
+                    counters["no_hand:" + why] = counters.get("no_hand:" + why, 0) + 1
             else:
-                why = why_not_owned(ms, faces, packet["poses"], packet["hands"], state.target_box)
                 counters["unowned:" + why] = counters.get("unowned:" + why, 0) + 1
             if grace > 0:
                 if owned:
@@ -200,6 +177,7 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
             trace.append({"t": round(rel_t, 3), "seq": seq, "faces": len(faces), "hands": len(packet["hands"]),
                           "poses": len(packet["poses"]), "owned": bool(owned), "why_not": why,
                           "owned_hands": len(owned["hands"]) if owned else 0,
+                          "carried": bool(owned and owned["carried"]),
                           "stage": det.get("stage"), "decision": det.get("decision"),
                           "conf": det.get("event_confidence"), "mouth_open": det.get("mouth_open"),
                           "hand_near_mouth": det.get("hand_near_mouth"),

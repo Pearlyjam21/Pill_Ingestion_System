@@ -1,111 +1,5 @@
 [
  {
-  "run": "run15",
-  "clips": 33,
-  "errors": [],
-  "all": {
-   "pos": 20,
-   "neg": 13,
-   "auto": {
-    "tp": 2,
-    "fn": 18,
-    "fp": 0,
-    "tn": 13,
-    "recall": 0.1,
-    "specificity": 1.0,
-    "accuracy": 0.455
-   },
-   "any": {
-    "tp": 3,
-    "fn": 17,
-    "fp": 1,
-    "tn": 12,
-    "recall": 0.15,
-    "specificity": 0.923,
-    "accuracy": 0.455
-   }
-  },
-  "real": {
-   "pos": 11,
-   "neg": 9,
-   "auto": {
-    "tp": 1,
-    "fn": 10,
-    "fp": 0,
-    "tn": 9,
-    "recall": 0.091,
-    "specificity": 1.0,
-    "accuracy": 0.5
-   },
-   "any": {
-    "tp": 2,
-    "fn": 9,
-    "fp": 0,
-    "tn": 9,
-    "recall": 0.182,
-    "specificity": 1.0,
-    "accuracy": 0.55
-   }
-  },
-  "synthetic": {
-   "pos": 9,
-   "neg": 4,
-   "auto": {
-    "tp": 1,
-    "fn": 8,
-    "fp": 0,
-    "tn": 4,
-    "recall": 0.111,
-    "specificity": 1.0,
-    "accuracy": 0.385
-   },
-   "any": {
-    "tp": 1,
-    "fn": 8,
-    "fp": 1,
-    "tn": 3,
-    "recall": 0.111,
-    "specificity": 0.75,
-    "accuracy": 0.308
-   }
-  },
-  "verdicts": {
-   "f_canva1.mp4": "uncertain",
-   "f_canva2.mp4": "none",
-   "f_canva3.mp4": "none",
-   "f_canva4.mp4": "none",
-   "real/1_a2.mp4": "none",
-   "real/f_a1.mp4": "none",
-   "real/f_a2.mp4": "none",
-   "real/f_a3.mp4": "none",
-   "real/f_g1.mp4": "none",
-   "real/f_g2.mp4": "none",
-   "real/f_g3.mp4": "none",
-   "real/f_w1.mp4": "none",
-   "real/f_w2.mp4": "none",
-   "real/f_w3.mp4": "none",
-   "real/t_a1.mp4": "none",
-   "real/t_a3.mp4": "none",
-   "real/t_a4.mp4": "uncertain",
-   "real/t_g1.mp4": "none",
-   "real/t_g2.mp4": "none",
-   "real/t_g3.mp4": "none",
-   "real/t_g4.mp4": "confirmed",
-   "real/t_w1.mp4": "none",
-   "real/t_w2.mp4": "none",
-   "real/t_w3.mp4": "none",
-   "t_canva1.mp4": "none",
-   "t_canva2.mp4": "none",
-   "t_canva3.mp4": "none",
-   "t_canva4.mp4": "confirmed",
-   "t_canva5.mp4": "none",
-   "t_canva6.mp4": "none",
-   "t_canva7.mp4": "none",
-   "t_canva8.mp4": "none",
-   "t_google1.mp4": "none"
-  }
- },
- {
   "run": "F_branch",
   "clips": 33,
   "errors": [],
@@ -212,29 +106,29 @@
   }
  },
  {
-  "run": "I_depth364_t08",
+  "run": "M_ownership",
   "clips": 33,
   "errors": [],
   "all": {
    "pos": 20,
    "neg": 13,
    "auto": {
-    "tp": 2,
-    "fn": 18,
+    "tp": 1,
+    "fn": 19,
     "fp": 0,
     "tn": 13,
-    "recall": 0.1,
+    "recall": 0.05,
     "specificity": 1.0,
-    "accuracy": 0.455
+    "accuracy": 0.424
    },
    "any": {
-    "tp": 9,
-    "fn": 11,
-    "fp": 2,
-    "tn": 11,
-    "recall": 0.45,
-    "specificity": 0.846,
-    "accuracy": 0.606
+    "tp": 13,
+    "fn": 7,
+    "fp": 9,
+    "tn": 4,
+    "recall": 0.65,
+    "specificity": 0.308,
+    "accuracy": 0.515
    }
   },
   "real": {
@@ -250,34 +144,34 @@
     "accuracy": 0.5
    },
    "any": {
-    "tp": 6,
-    "fn": 5,
-    "fp": 1,
-    "tn": 8,
-    "recall": 0.545,
-    "specificity": 0.889,
-    "accuracy": 0.7
+    "tp": 9,
+    "fn": 2,
+    "fp": 7,
+    "tn": 2,
+    "recall": 0.818,
+    "specificity": 0.222,
+    "accuracy": 0.55
    }
   },
   "synthetic": {
    "pos": 9,
    "neg": 4,
    "auto": {
-    "tp": 1,
-    "fn": 8,
+    "tp": 0,
+    "fn": 9,
     "fp": 0,
     "tn": 4,
-    "recall": 0.111,
+    "recall": 0.0,
     "specificity": 1.0,
-    "accuracy": 0.385
+    "accuracy": 0.308
    },
    "any": {
-    "tp": 3,
-    "fn": 6,
-    "fp": 1,
-    "tn": 3,
-    "recall": 0.333,
-    "specificity": 0.75,
+    "tp": 4,
+    "fn": 5,
+    "fp": 2,
+    "tn": 2,
+    "recall": 0.444,
+    "specificity": 0.5,
     "accuracy": 0.462
    }
   },
@@ -285,31 +179,31 @@
    "f_canva1.mp4": "uncertain",
    "f_canva2.mp4": "none",
    "f_canva3.mp4": "none",
-   "f_canva4.mp4": "none",
+   "f_canva4.mp4": "uncertain",
    "real/1_a2.mp4": "uncertain",
    "real/f_a1.mp4": "none",
-   "real/f_a2.mp4": "none",
-   "real/f_a3.mp4": "none",
-   "real/f_g1.mp4": "none",
-   "real/f_g2.mp4": "none",
-   "real/f_g3.mp4": "none",
+   "real/f_a2.mp4": "uncertain",
+   "real/f_a3.mp4": "uncertain",
+   "real/f_g1.mp4": "uncertain",
+   "real/f_g2.mp4": "uncertain",
+   "real/f_g3.mp4": "uncertain",
    "real/f_w1.mp4": "uncertain",
-   "real/f_w2.mp4": "none",
+   "real/f_w2.mp4": "uncertain",
    "real/f_w3.mp4": "none",
    "real/t_a1.mp4": "none",
    "real/t_a3.mp4": "uncertain",
    "real/t_a4.mp4": "uncertain",
    "real/t_g1.mp4": "none",
    "real/t_g2.mp4": "uncertain",
-   "real/t_g3.mp4": "none",
+   "real/t_g3.mp4": "uncertain",
    "real/t_g4.mp4": "confirmed",
-   "real/t_w1.mp4": "none",
-   "real/t_w2.mp4": "none",
+   "real/t_w1.mp4": "uncertain",
+   "real/t_w2.mp4": "uncertain",
    "real/t_w3.mp4": "uncertain",
-   "t_canva1.mp4": "none",
+   "t_canva1.mp4": "uncertain",
    "t_canva2.mp4": "none",
    "t_canva3.mp4": "uncertain",
-   "t_canva4.mp4": "confirmed",
+   "t_canva4.mp4": "uncertain",
    "t_canva5.mp4": "none",
    "t_canva6.mp4": "none",
    "t_canva7.mp4": "none",
@@ -318,72 +212,72 @@
   }
  },
  {
-  "run": "J_objects_live",
+  "run": "N_ownership_objects_drop",
   "clips": 33,
   "errors": [],
   "all": {
    "pos": 20,
    "neg": 13,
    "auto": {
-    "tp": 2,
-    "fn": 18,
+    "tp": 1,
+    "fn": 19,
     "fp": 0,
     "tn": 13,
-    "recall": 0.1,
+    "recall": 0.05,
     "specificity": 1.0,
-    "accuracy": 0.455
+    "accuracy": 0.424
+   },
+   "any": {
+    "tp": 13,
+    "fn": 7,
+    "fp": 8,
+    "tn": 5,
+    "recall": 0.65,
+    "specificity": 0.385,
+    "accuracy": 0.545
+   }
+  },
+  "real": {
+   "pos": 11,
+   "neg": 9,
+   "auto": {
+    "tp": 1,
+    "fn": 10,
+    "fp": 0,
+    "tn": 9,
+    "recall": 0.091,
+    "specificity": 1.0,
+    "accuracy": 0.5
    },
    "any": {
     "tp": 9,
-    "fn": 11,
+    "fn": 2,
+    "fp": 6,
+    "tn": 3,
+    "recall": 0.818,
+    "specificity": 0.333,
+    "accuracy": 0.6
+   }
+  },
+  "synthetic": {
+   "pos": 9,
+   "neg": 4,
+   "auto": {
+    "tp": 0,
+    "fn": 9,
+    "fp": 0,
+    "tn": 4,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "accuracy": 0.308
+   },
+   "any": {
+    "tp": 4,
+    "fn": 5,
     "fp": 2,
-    "tn": 11,
-    "recall": 0.45,
-    "specificity": 0.846,
-    "accuracy": 0.606
-   }
-  },
-  "real": {
-   "pos": 11,
-   "neg": 9,
-   "auto": {
-    "tp": 1,
-    "fn": 10,
-    "fp": 0,
-    "tn": 9,
-    "recall": 0.091,
-    "specificity": 1.0,
-    "accuracy": 0.5
-   },
-   "any": {
-    "tp": 6,
-    "fn": 5,
-    "fp": 1,
-    "tn": 8,
-    "recall": 0.545,
-    "specificity": 0.889,
-    "accuracy": 0.7
-   }
-  },
-  "synthetic": {
-   "pos": 9,
-   "neg": 4,
-   "auto": {
-    "tp": 1,
-    "fn": 8,
-    "fp": 0,
-    "tn": 4,
-    "recall": 0.111,
-    "specificity": 1.0,
-    "accuracy": 0.385
-   },
-   "any": {
-    "tp": 3,
-    "fn": 6,
-    "fp": 1,
-    "tn": 3,
-    "recall": 0.333,
-    "specificity": 0.75,
+    "tn": 2,
+    "recall": 0.444,
+    "specificity": 0.5,
     "accuracy": 0.462
    }
   },
@@ -391,243 +285,31 @@
    "f_canva1.mp4": "uncertain",
    "f_canva2.mp4": "none",
    "f_canva3.mp4": "none",
-   "f_canva4.mp4": "none",
+   "f_canva4.mp4": "uncertain",
    "real/1_a2.mp4": "uncertain",
    "real/f_a1.mp4": "none",
-   "real/f_a2.mp4": "none",
-   "real/f_a3.mp4": "none",
-   "real/f_g1.mp4": "none",
-   "real/f_g2.mp4": "none",
-   "real/f_g3.mp4": "none",
-   "real/f_w1.mp4": "uncertain",
-   "real/f_w2.mp4": "none",
-   "real/f_w3.mp4": "none",
-   "real/t_a1.mp4": "none",
-   "real/t_a3.mp4": "uncertain",
-   "real/t_a4.mp4": "uncertain",
-   "real/t_g1.mp4": "none",
-   "real/t_g2.mp4": "uncertain",
-   "real/t_g3.mp4": "none",
-   "real/t_g4.mp4": "confirmed",
-   "real/t_w1.mp4": "none",
-   "real/t_w2.mp4": "none",
-   "real/t_w3.mp4": "uncertain",
-   "t_canva1.mp4": "none",
-   "t_canva2.mp4": "none",
-   "t_canva3.mp4": "uncertain",
-   "t_canva4.mp4": "confirmed",
-   "t_canva5.mp4": "none",
-   "t_canva6.mp4": "none",
-   "t_canva7.mp4": "none",
-   "t_canva8.mp4": "uncertain",
-   "t_google1.mp4": "none"
-  }
- },
- {
-  "run": "K_objects_drop",
-  "clips": 33,
-  "errors": [],
-  "all": {
-   "pos": 20,
-   "neg": 13,
-   "auto": {
-    "tp": 2,
-    "fn": 18,
-    "fp": 0,
-    "tn": 13,
-    "recall": 0.1,
-    "specificity": 1.0,
-    "accuracy": 0.455
-   },
-   "any": {
-    "tp": 9,
-    "fn": 11,
-    "fp": 1,
-    "tn": 12,
-    "recall": 0.45,
-    "specificity": 0.923,
-    "accuracy": 0.636
-   }
-  },
-  "real": {
-   "pos": 11,
-   "neg": 9,
-   "auto": {
-    "tp": 1,
-    "fn": 10,
-    "fp": 0,
-    "tn": 9,
-    "recall": 0.091,
-    "specificity": 1.0,
-    "accuracy": 0.5
-   },
-   "any": {
-    "tp": 6,
-    "fn": 5,
-    "fp": 0,
-    "tn": 9,
-    "recall": 0.545,
-    "specificity": 1.0,
-    "accuracy": 0.75
-   }
-  },
-  "synthetic": {
-   "pos": 9,
-   "neg": 4,
-   "auto": {
-    "tp": 1,
-    "fn": 8,
-    "fp": 0,
-    "tn": 4,
-    "recall": 0.111,
-    "specificity": 1.0,
-    "accuracy": 0.385
-   },
-   "any": {
-    "tp": 3,
-    "fn": 6,
-    "fp": 1,
-    "tn": 3,
-    "recall": 0.333,
-    "specificity": 0.75,
-    "accuracy": 0.462
-   }
-  },
-  "verdicts": {
-   "f_canva1.mp4": "uncertain",
-   "f_canva2.mp4": "none",
-   "f_canva3.mp4": "none",
-   "f_canva4.mp4": "none",
-   "real/1_a2.mp4": "uncertain",
-   "real/f_a1.mp4": "none",
-   "real/f_a2.mp4": "none",
-   "real/f_a3.mp4": "none",
-   "real/f_g1.mp4": "none",
-   "real/f_g2.mp4": "none",
-   "real/f_g3.mp4": "none",
+   "real/f_a2.mp4": "uncertain",
+   "real/f_a3.mp4": "uncertain",
+   "real/f_g1.mp4": "uncertain",
+   "real/f_g2.mp4": "uncertain",
+   "real/f_g3.mp4": "uncertain",
    "real/f_w1.mp4": "none",
-   "real/f_w2.mp4": "none",
+   "real/f_w2.mp4": "uncertain",
    "real/f_w3.mp4": "none",
    "real/t_a1.mp4": "none",
    "real/t_a3.mp4": "uncertain",
    "real/t_a4.mp4": "uncertain",
    "real/t_g1.mp4": "none",
    "real/t_g2.mp4": "uncertain",
-   "real/t_g3.mp4": "none",
+   "real/t_g3.mp4": "uncertain",
    "real/t_g4.mp4": "confirmed",
-   "real/t_w1.mp4": "none",
-   "real/t_w2.mp4": "none",
+   "real/t_w1.mp4": "uncertain",
+   "real/t_w2.mp4": "uncertain",
    "real/t_w3.mp4": "uncertain",
-   "t_canva1.mp4": "none",
+   "t_canva1.mp4": "uncertain",
    "t_canva2.mp4": "none",
    "t_canva3.mp4": "uncertain",
-   "t_canva4.mp4": "confirmed",
-   "t_canva5.mp4": "none",
-   "t_canva6.mp4": "none",
-   "t_canva7.mp4": "none",
-   "t_canva8.mp4": "uncertain",
-   "t_google1.mp4": "none"
-  }
- },
- {
-  "run": "L_objects_tiny_drop",
-  "clips": 33,
-  "errors": [],
-  "all": {
-   "pos": 20,
-   "neg": 13,
-   "auto": {
-    "tp": 2,
-    "fn": 18,
-    "fp": 0,
-    "tn": 13,
-    "recall": 0.1,
-    "specificity": 1.0,
-    "accuracy": 0.455
-   },
-   "any": {
-    "tp": 9,
-    "fn": 11,
-    "fp": 2,
-    "tn": 11,
-    "recall": 0.45,
-    "specificity": 0.846,
-    "accuracy": 0.606
-   }
-  },
-  "real": {
-   "pos": 11,
-   "neg": 9,
-   "auto": {
-    "tp": 1,
-    "fn": 10,
-    "fp": 0,
-    "tn": 9,
-    "recall": 0.091,
-    "specificity": 1.0,
-    "accuracy": 0.5
-   },
-   "any": {
-    "tp": 6,
-    "fn": 5,
-    "fp": 1,
-    "tn": 8,
-    "recall": 0.545,
-    "specificity": 0.889,
-    "accuracy": 0.7
-   }
-  },
-  "synthetic": {
-   "pos": 9,
-   "neg": 4,
-   "auto": {
-    "tp": 1,
-    "fn": 8,
-    "fp": 0,
-    "tn": 4,
-    "recall": 0.111,
-    "specificity": 1.0,
-    "accuracy": 0.385
-   },
-   "any": {
-    "tp": 3,
-    "fn": 6,
-    "fp": 1,
-    "tn": 3,
-    "recall": 0.333,
-    "specificity": 0.75,
-    "accuracy": 0.462
-   }
-  },
-  "verdicts": {
-   "f_canva1.mp4": "uncertain",
-   "f_canva2.mp4": "none",
-   "f_canva3.mp4": "none",
-   "f_canva4.mp4": "none",
-   "real/1_a2.mp4": "uncertain",
-   "real/f_a1.mp4": "none",
-   "real/f_a2.mp4": "none",
-   "real/f_a3.mp4": "none",
-   "real/f_g1.mp4": "none",
-   "real/f_g2.mp4": "none",
-   "real/f_g3.mp4": "none",
-   "real/f_w1.mp4": "uncertain",
-   "real/f_w2.mp4": "none",
-   "real/f_w3.mp4": "none",
-   "real/t_a1.mp4": "none",
-   "real/t_a3.mp4": "uncertain",
-   "real/t_a4.mp4": "uncertain",
-   "real/t_g1.mp4": "none",
-   "real/t_g2.mp4": "uncertain",
-   "real/t_g3.mp4": "none",
-   "real/t_g4.mp4": "confirmed",
-   "real/t_w1.mp4": "none",
-   "real/t_w2.mp4": "none",
-   "real/t_w3.mp4": "uncertain",
-   "t_canva1.mp4": "none",
-   "t_canva2.mp4": "none",
-   "t_canva3.mp4": "uncertain",
-   "t_canva4.mp4": "confirmed",
+   "t_canva4.mp4": "uncertain",
    "t_canva5.mp4": "none",
    "t_canva6.mp4": "none",
    "t_canva7.mp4": "none",
