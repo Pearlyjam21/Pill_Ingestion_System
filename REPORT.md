@@ -307,9 +307,15 @@ accuracy 73 %, honest-answer accuracy unchanged at 79 %. It is not implemented: 
   the app container (port 8765; the engine's own cadence for depth and objects, every 4th near-face frame, and
   panels 3 and 4 show the latest result with its age); `harness/live_camera.py` runs on the host with Anaconda's
   Python, grabs the webcam, posts each frame and shows the six panels (q quits, s saves a still, r resets the
-  detector session). Measured on this laptop: a single person at the webcam runs at about 9 fps (median inference
-  25 ms, median round trip 50 ms; the frames that also run depth and objects take about 250 ms); the crowded test
-  clips at about 6 fps. The clip `t_g4` fed through it as a camera was auto-logged, as offline.
+  detector session). Measured on this laptop (4 Nov 2026): a single person at the webcam runs at 28 fps with the
+  panels drawn on every second frame (26 fps with every frame), median inference 11 ms, median round trip 29 ms,
+  with the depth and object models off; with them on, the frames that run them take about 250 ms, so the rate
+  falls to about 10 fps while a hand is near the face. The clip `t_g4` fed through it as a camera was
+  auto-logged, as offline. Getting there needed three fixes in the client: frames are posted from a thread while
+  the camera keeps grabbing; the upload is one send of under 16 KB (480 × 270 JPEG, quality lowered when busy),
+  because through Docker Desktop's port forwarding any request that needs more than one TCP window costs 44 ms
+  (the `requests` library always does, and so does a 33 KB body); and the frame pacing tolerates the camera's
+  jitter (a strict 1/30 s gate dropped every second frame).
 
   ```bash
   MSYS_NO_PATHCONV=1 docker run -d --name pill_live --no-healthcheck -p 8765:8765 -e DEPTH_INPUT_SIZE=266 \
@@ -317,8 +323,9 @@ accuracy 73 %, honest-answer accuracy unchanged at 79 %. It is not implemented: 
     --entrypoint python medcareai2-app -I -B /work/harness/live_server.py     # once; `docker rm -f pill_live` to stop
   python harness/live_camera.py                       # the webcam; --source clip.mp4 plays a file as the camera
   ```
-  Faster: `-e DEPTH_MODEL_PATH=/nonexistent` on the server drops the depth model (no accuracy loss on these clips),
-  `-e OBJECT_EVERY=6` runs the object detector less often. Identity is the harness stand-in (the largest face is the
+  Fast mode (how it runs now): add `-e DEPTH_EVERY=100000 -e OBJECT_EVERY=100000` to the server command, which
+  leaves the depth and object models loaded but never run (panels 3 and 4 say "waiting"); `-e OBJECT_EVERY=6`
+  runs the object detector less often instead. Identity is the harness stand-in (the largest face is the
   patient), not the OpenVINO recognition the real server uses.
 - `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces (with
   the depth and object readings in those runs) are in the per-clip JSON files of `run15`, `D_grace055`,

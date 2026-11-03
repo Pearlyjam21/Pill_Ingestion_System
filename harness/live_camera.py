@@ -1,19 +1,26 @@
 """Live camera client for live_server.py: grabs the webcam (or a video file), posts each frame, shows the six panels.
 
-Runs on the host with Anaconda's Python (cv2, requests). Keys in the window: q quits, s saves a still to
+Runs on the host with Anaconda's Python (cv2, requests). Frames are sent from a worker thread while the main
+loop keeps grabbing, so the camera rate is not held up by the round trip; a frame that arrives while two are
+already waiting is dropped, which keeps the delay bounded. The server renders the six panels only every
+--render-every frames (the rest get a 204 and are inference only), so the decision runs at the camera rate and
+the picture refreshes at half of it. Keys in the window: q quits, s saves a still to
 results/panels/live_<time>.jpg, r resets the detector session on the server.
 
-  python harness/live_camera.py                     # webcam 0, 15 fps
+  python harness/live_camera.py                     # webcam 0 at up to 30 fps, panels every 2nd frame
   python harness/live_camera.py --source 1          # another camera
   python harness/live_camera.py --source clip.mp4   # a file as the camera
   python harness/live_camera.py --headless --seconds 10 --save results/panels/live_test.jpg   # no window
 """
 import argparse
 import os
+import queue
 import sys
+import threading
 import time
 
 import cv2
+import numpy as np
 import requests
 
 W, H = 640, 360
@@ -22,8 +29,6 @@ W, H = 640, 360
 def fit_16_9(frame):
     """Scale to 640 wide keeping the aspect ratio, then centre-crop (a 4:3 webcam) or letterbox to 640 x 360.
     Squashing a 4:3 frame into 16:9 would shrink every vertical distance the detector measures by a quarter."""
-    import numpy as np
-
     height = max(1, round(frame.shape[0] * W / frame.shape[1]))
     scaled = cv2.resize(frame, (W, height), interpolation=cv2.INTER_AREA)
     if height >= H:
@@ -35,11 +40,94 @@ def fit_16_9(frame):
     return canvas
 
 
+SEND_W, SEND_H = 480, 270      # what goes to the server (the robot sends 480 wide too); the server scales it up
+MAX_BODY = 15000               # bytes: see OneSendHttp
+
+
+class OneSendHttp:
+    """A keep-alive HTTP POST that writes the headers and the body with one send on a persistent socket.
+
+    Through Docker Desktop's port forwarding on Windows a request costs 44 ms whenever it needs more than one TCP
+    window: the `requests` library always does (headers, then body), and any body over about 16 KB does too,
+    because the proxy acknowledges late. One send of under 16 KB costs 1 ms (measured 4 Nov 2026). So frames are
+    encoded to fit MAX_BODY and posted in one piece."""
+
+    def __init__(self, server):
+        import urllib.parse
+
+        parsed = urllib.parse.urlparse(server)
+        self.host, self.port = parsed.hostname, parsed.port or 80
+        self.sock = None
+
+    def _connect(self):
+        import socket
+
+        self.sock = socket.create_connection((self.host, self.port), timeout=10)
+        self.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+
+    def post(self, path, body=b"", content_type="application/octet-stream"):
+        import http.client
+
+        head = (f"POST {path} HTTP/1.1\r\nHost: {self.host}\r\nContent-Type: {content_type}\r\n"
+                f"Content-Length: {len(body)}\r\nConnection: keep-alive\r\n\r\n").encode()
+        for attempt in (1, 2):
+            if self.sock is None:
+                self._connect()
+            try:
+                self.sock.sendall(head + body)
+                response = http.client.HTTPResponse(self.sock)
+                response.begin()
+                content = response.read()
+                return response.status, {k.lower(): v for k, v in response.getheaders()}, content
+            except (OSError, http.client.HTTPException):
+                self.sock = None
+                if attempt == 2:
+                    raise
+
+
+def encode_for_server(frame):
+    """480 x 270 JPEG under MAX_BODY bytes: quality 75, lowered in steps when the scene is busy."""
+    small = cv2.resize(fit_16_9(frame), (SEND_W, SEND_H), interpolation=cv2.INTER_AREA)
+    for quality in (75, 65, 55, 45, 35):
+        ok, encoded = cv2.imencode(".jpg", small, [cv2.IMWRITE_JPEG_QUALITY, quality])
+        if len(encoded) <= MAX_BODY:
+            break
+    return encoded.tobytes()
+
+
+class Sender(threading.Thread):
+    """Posts frames in order; results (composite or None, headers, round trip) go to `results`."""
+
+    def __init__(self, server, pending, results):
+        super().__init__(daemon=True)
+        self.server, self.pending, self.results = server, pending, results
+        self.http = OneSendHttp(server)
+        self.error = None
+
+    def run(self):
+        while True:
+            item = self.pending.get()
+            if item is None:
+                return
+            encoded, capture_time, want_grid = item
+            started = time.monotonic()
+            try:
+                status, headers, content = self.http.post(
+                    f"/frame?t={capture_time:.3f}&grid={'1' if want_grid else '0'}", encoded, "image/jpeg")
+            except OSError as exc:
+                self.error = exc
+                self.results.put(None)
+                return
+            composite = cv2.imdecode(np.frombuffer(content, np.uint8), cv2.IMREAD_COLOR) if status == 200 else None
+            self.results.put((composite, headers, time.monotonic() - started))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default="0", help="camera index or a video file")
     parser.add_argument("--server", default="http://localhost:8765")
-    parser.add_argument("--fps", type=float, default=15.0)
+    parser.add_argument("--fps", type=float, default=30.0, help="at most this many frames a second to the server")
+    parser.add_argument("--render-every", type=int, default=2, help="the six panels on every Nth frame")
     parser.add_argument("--headless", action="store_true", help="no window (for tests)")
     parser.add_argument("--seconds", type=float, default=0.0, help="stop after this long (0 = until q)")
     parser.add_argument("--save", default="", help="headless: write the last composite here")
@@ -60,67 +148,88 @@ def main():
     except Exception as exc:
         sys.exit(f"live_server.py is not answering at {args.server}: {exc}")
     requests.post(f"{args.server}/reset", timeout=5)
+    window = "pill intake: live inference"
     if not args.headless:
-        cv2.namedWindow("pill intake: live inference", cv2.WINDOW_NORMAL)
-        cv2.resizeWindow("pill intake: live inference", int(3 * W * args.scale), int(2 * H * args.scale))
+        cv2.namedWindow(window, cv2.WINDOW_NORMAL)
+        cv2.resizeWindow(window, int(3 * W * args.scale), int(2 * H * args.scale))
 
+    pending, results = queue.Queue(maxsize=2), queue.Queue()
+    sender = Sender(args.server, pending, results)
+    sender.start()
     started = time.monotonic()
-    sent = shown = 0
+    sent = answered = dropped = 0
     last_capture = 0.0
     latencies, inferences = [], []
     composite = None
+    stage = verdict = "-"
     while True:
         ok, frame = capture.read()
         if not ok:
             break
         if is_file and file_fps > 0:
-            # Play a file at the camera rate: skip frames so the server sees args.fps frames a second of video time.
             capture_time = sent / args.fps
-            frame_time = capture.get(cv2.CAP_PROP_POS_FRAMES) / file_fps
-            if frame_time < capture_time:
+            if capture.get(cv2.CAP_PROP_POS_FRAMES) / file_fps < capture_time:
                 continue
         else:
             capture_time = time.time()
-            if capture_time - last_capture < 1.0 / args.fps:
-                continue
+            if capture_time - last_capture < 0.85 / args.fps:    # a tolerance: the camera's own jitter at
+                continue                                          # 30 fps would otherwise drop every 2nd frame
         last_capture = capture_time
-        resized = fit_16_9(frame)
-        ok, encoded = cv2.imencode(".jpg", resized, [cv2.IMWRITE_JPEG_QUALITY, 85])
-        t_send = time.monotonic()
+        encoded = encode_for_server(frame)
+        want_grid = sent % args.render_every == 0
         try:
-            reply = requests.post(f"{args.server}/frame", params={"t": f"{capture_time:.3f}"}, data=encoded.tobytes(),
-                                  headers={"Content-Type": "image/jpeg"}, timeout=10)
-        except requests.RequestException as exc:
-            print("server error:", exc)
-            break
-        latency = time.monotonic() - t_send
-        sent += 1
-        latencies.append(latency)
-        inferences.append(float(reply.headers.get("X-Inference-Ms", "0")))
-        if reply.status_code == 200:
-            import numpy as np
-            composite = cv2.imdecode(np.frombuffer(reply.content, np.uint8), cv2.IMREAD_COLOR)
-            shown += 1
-            if not args.headless:
-                cv2.imshow("pill intake: live inference", composite)
-                key = cv2.waitKey(1) & 0xFF
-                if key == ord("q"):
-                    break
-                if key == ord("s"):
-                    out = f"results/panels/live_{time.strftime('%H%M%S')}.jpg"
-                    os.makedirs("results/panels", exist_ok=True)
-                    cv2.imwrite(out, composite)
-                    print("saved", out)
-                if key == ord("r"):
-                    requests.post(f"{args.server}/reset", timeout=5)
-                    print("detector session reset")
-        if sent % 30 == 0:
+            pending.put_nowait((encoded, capture_time, want_grid))
+            sent += 1
+        except queue.Full:
+            dropped += 1
+            if is_file:
+                pending.put((encoded, capture_time, want_grid))   # a file waits instead of dropping
+                sent += 1
+        # Take every answer that has arrived.
+        while True:
+            try:
+                item = results.get_nowait()
+            except queue.Empty:
+                break
+            if item is None:
+                print("server error:", sender.error)
+                capture.release()
+                return
+            answered += 1
+            grid, headers, latency = item
+            latencies.append(latency)
+            inferences.append(float(headers.get("x-inference-ms", "0")))
+            stage, verdict = headers.get("x-stage", "-"), headers.get("x-verdict", "-")
+            if grid is not None:
+                composite = grid
+        if not args.headless and composite is not None:
+            cv2.imshow(window, composite)
+            key = cv2.waitKey(1) & 0xFF
+            if key == ord("q"):
+                break
+            if key == ord("s"):
+                out = f"results/panels/live_{time.strftime('%H%M%S')}.jpg"
+                os.makedirs("results/panels", exist_ok=True)
+                cv2.imwrite(out, composite)
+                print("saved", out)
+            if key == ord("r"):
+                requests.post(f"{args.server}/reset", timeout=5)
+                print("detector session reset")
+        if sent and sent % 60 == 0 and answered:
             elapsed = time.monotonic() - started
-            print(f"{sent} frames in {elapsed:.1f} s = {sent / elapsed:.1f} fps; round trip {1000 * sum(latencies[-30:]) / 30:.0f} ms, "
-                  f"inference {sum(inferences[-30:]) / 30:.0f} ms; stage {reply.headers.get('X-Stage')} verdict {reply.headers.get('X-Verdict')}",
-                  flush=True)
+            print(f"{sent} sent, {answered} answered, {dropped} dropped in {elapsed:.1f} s = {answered / elapsed:.1f} fps; "
+                  f"round trip {1000 * sum(latencies[-60:]) / len(latencies[-60:]):.0f} ms, inference "
+                  f"{sum(inferences[-60:]) / len(inferences[-60:]):.0f} ms; stage {stage} verdict {verdict}", flush=True)
         if args.seconds and time.monotonic() - started >= args.seconds:
             break
+    pending.put(None)
+    sender.join(timeout=5)
+    while not results.empty():
+        item = results.get_nowait()
+        if item:
+            answered += 1
+            if item[0] is not None:
+                composite = item[0]
     capture.release()
     if not args.headless:
         cv2.destroyAllWindows()
@@ -129,9 +238,10 @@ def main():
         cv2.imwrite(args.save, composite)
         print("saved", args.save)
     elapsed = time.monotonic() - started
-    if sent:
-        print(f"done: {sent} frames in {elapsed:.1f} s = {sent / elapsed:.1f} fps; median round trip "
-              f"{1000 * sorted(latencies)[len(latencies) // 2]:.0f} ms, median inference {sorted(inferences)[len(inferences) // 2]:.0f} ms")
+    if answered:
+        print(f"done: {answered} frames answered ({dropped} dropped) in {elapsed:.1f} s = {answered / elapsed:.1f} fps; "
+              f"median round trip {1000 * sorted(latencies)[len(latencies) // 2]:.0f} ms, median inference "
+              f"{sorted(inferences)[len(inferences) // 2]:.0f} ms")
 
 
 if __name__ == "__main__":

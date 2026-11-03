@@ -220,6 +220,13 @@ def health():
     return {"ready": live is not None, "frames": live.seq if live else 0}
 
 
+@app.post("/echo")
+async def echo(request: Request):
+    """Transport benchmark: how long a body of this size takes to arrive."""
+    data = await request.body()
+    return {"bytes": len(data)}
+
+
 @app.post("/reset")
 async def reset():
     async with live.lock:
@@ -230,21 +237,38 @@ async def reset():
 @app.post("/frame")
 async def frame(request: Request):
     """Body: a JPEG. Query: t = capture time (seconds, the client's clock), grid=0 to skip rendering."""
+    t0 = time.monotonic()
     data = await request.body()
     image = Image.open(io.BytesIO(data)).convert("RGB")
     if image.size != (W, H):
         image = image.resize((W, H), Image.Resampling.BILINEAR)
+    t1 = time.monotonic()
     capture_time = float(request.query_params.get("t", time.time()))
     want_grid = request.query_params.get("grid", "1") != "0"
     async with live.lock:
+        t2 = time.monotonic()
         grid, inference, rel_t = await live.step(image, capture_time, want_grid)
+        t3 = time.monotonic()
     headers = {"X-Inference-Ms": f"{inference * 1000:.0f}", "X-Rel-T": f"{rel_t:.3f}",
                "X-Stage": str((live.state.latest_detector or {}).get("stage")),
                "X-Verdict": live.latest["verdict"]}
     if grid is None:
+        encoded = None
+    else:
+        ok, encoded = cv2.imencode(".jpg", grid, [cv2.IMWRITE_JPEG_QUALITY, 80])
+    t4 = time.monotonic()
+    TIMING.append((t1 - t0, t2 - t1, inference, (t3 - t2) - inference, t4 - t3))
+    if len(TIMING) % 60 == 0:
+        last = TIMING[-60:]
+        mean = [1000 * sum(row[i] for row in last) / len(last) for i in range(5)]
+        print(f"server timing, mean of 60: decode {mean[0]:.0f} ms, waiting for the lock {mean[1]:.0f} ms, inference "
+              f"{mean[2]:.0f} ms, render {mean[3]:.0f} ms, encode {mean[4]:.0f} ms", flush=True)
+    if encoded is None:
         return Response(status_code=204, headers=headers)
-    ok, encoded = cv2.imencode(".jpg", grid, [cv2.IMWRITE_JPEG_QUALITY, 80])
     return Response(content=encoded.tobytes(), media_type="image/jpeg", headers=headers)
+
+
+TIMING = []
 
 
 if __name__ == "__main__":
