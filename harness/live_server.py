@@ -46,6 +46,7 @@ RANK = {"none": 0, "uncertain": 1, "confirmed": 2}
 # viewer has no candidate flow, so it re-arms itself this long after an event, to keep showing what the next
 # gesture would do. Viewer only: the server's behaviour is unchanged.
 REARM_SECONDS = 2.0
+EVENT_DIR = os.environ.get("LIVE_EVENT_DIR", "/work/results/panels/live_events")
 
 
 class Cached:
@@ -99,6 +100,7 @@ class Live:
         self.t0 = None
         self.events = 0
         self.cooldown_since = None
+        self.saved_event = None
 
     async def step(self, image, capture_time: float, want_grid: bool = True):
         """One frame through the pipeline; returns the six-panel grid (BGR) and the frame's timing."""
@@ -148,6 +150,21 @@ class Live:
                                               f"after each one)"]),
         ]
         grid = np.vstack([np.hstack(grid_panels[:3]), np.hstack(grid_panels[3:])])
+        event = self.latest["event"]
+        if event is not None and event is not self.saved_event:
+            # One frame per event, with its evidence, so a live session can be looked at afterwards.
+            self.saved_event = event
+            result, policy = event
+            os.makedirs(EVENT_DIR, exist_ok=True)
+            path = os.path.join(EVENT_DIR, f"event_{time.strftime('%H%M%S')}_{result.get('decision')}.jpg")
+            cv2.imwrite(path, grid, [cv2.IMWRITE_JPEG_QUALITY, 85])
+            print(f"event at t={rel_t:.2f}s: detector {result.get('decision')} {result.get('event_confidence')} "
+                  f"({result.get('decision_reason')}; style {result.get('event_style')}; {result.get('completion_reason')}; "
+                  f"grip seen {result.get('delivery_evidence')}; contradiction {result.get('safety_contradiction')}; "
+                  f"flat palm {result.get('flat_palm_ratio')}; mouth open before/during/after "
+                  f"{result.get('mouth_open_before')}/{result.get('mouth_open_during')}/{result.get('mouth_open_after')}) "
+                  f"-> policy {policy.get('decision')} ({policy.get('decision_reason')}); why not 0.82: "
+                  f"{panels.why_not_confirmed(result) or 'met'}; saved {path}", flush=True)
         return grid, inference, rel_t
 
 

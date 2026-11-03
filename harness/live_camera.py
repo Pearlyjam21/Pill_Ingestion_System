@@ -19,6 +19,22 @@ import requests
 W, H = 640, 360
 
 
+def fit_16_9(frame):
+    """Scale to 640 wide keeping the aspect ratio, then centre-crop (a 4:3 webcam) or letterbox to 640 x 360.
+    Squashing a 4:3 frame into 16:9 would shrink every vertical distance the detector measures by a quarter."""
+    import numpy as np
+
+    height = max(1, round(frame.shape[0] * W / frame.shape[1]))
+    scaled = cv2.resize(frame, (W, height), interpolation=cv2.INTER_AREA)
+    if height >= H:
+        top = (height - H) // 2
+        return scaled[top:top + H]
+    canvas = np.zeros((H, W, 3), dtype=scaled.dtype)
+    top = (H - height) // 2
+    canvas[top:top + height] = scaled
+    return canvas
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default="0", help="camera index or a video file")
@@ -68,7 +84,7 @@ def main():
             if capture_time - last_capture < 1.0 / args.fps:
                 continue
         last_capture = capture_time
-        resized = cv2.resize(frame, (W, H), interpolation=cv2.INTER_AREA)
+        resized = fit_16_9(frame)
         ok, encoded = cv2.imencode(".jpg", resized, [cv2.IMWRITE_JPEG_QUALITY, 85])
         t_send = time.monotonic()
         try:

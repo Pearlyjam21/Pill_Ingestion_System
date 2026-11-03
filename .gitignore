@@ -4,3 +4,4 @@ __pycache__/
 models/
 # six-panel videos (harness/panels.py), tens of MB each; the stills are committed
 results/panels/*.mp4
+results/panels/live_events/

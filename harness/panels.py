@@ -201,6 +201,20 @@ def panel_detector(frame, packet, owned, det, detector):
     return canvas
 
 
+def why_not_confirmed(result):
+    """The detector's own conditions for its top band (0.82, 'coherent delivery') that this event failed."""
+    reasons = []
+    if not result.get("delivery_evidence"):
+        reasons.append("no holding grip (pinch or loose grip) seen on the way in")
+    if result.get("safety_contradiction"):
+        reasons.append("a palm covered or touched the mouth")
+    if (result.get("completion_reason") or "") == "hand_lost_after_contact":
+        reasons.append("the hand was lost at the mouth, no withdrawal seen")
+    if (result.get("flat_palm_ratio") or 0) >= 0.75:
+        reasons.append("a flat palm most of the time")
+    return reasons
+
+
 def panel_decision(det, event, state, rel_t, verdict, clip="", extra_rows=None):
     canvas = np.full((H, W, 3), 25, dtype=np.uint8)
     rows = [f"t = {rel_t:.2f} s    stage {det.get('stage') or '-'}    confidence {det.get('event_confidence') or 0:.2f}", ""]
@@ -208,15 +222,17 @@ def panel_decision(det, event, state, rel_t, verdict, clip="", extra_rows=None):
         rows += ["no completed event yet"]
     else:
         result, policy = event
-        rows += [f"detector: {result.get('decision')} {result.get('event_confidence', 0):.2f}",
-                 f"  {result.get('decision_reason')}",
+        rows += [f"detector: {result.get('decision')} {result.get('event_confidence', 0):.2f}  {result.get('decision_reason')}",
                  f"  style {result.get('event_style')}, {result.get('completion_reason')}",
-                 f"policy:   {policy.get('decision')}",
-                 f"  {policy.get('decision_reason')}", "",
-                 f"flags  ownership gap / carried: {'yes' if policy.get('policy', {}).get('ownership_gap') else 'no'}",
-                 f"       depth no-contact: {'yes' if result.get('depth_no_contact') else 'no'}"
-                 + (f" (front median {result['depth_front_median']:+.2f})" if result.get('depth_front_median') is not None else " (no reading)"),
-                 f"       object in hand: {result.get('object_in_hand') or 'none'}"]
+                 f"policy:   {policy.get('decision')}  {policy.get('decision_reason')}"]
+        if result.get("decision") != "confirmed":
+            rows += ["why not 0.82:"] + [f"  - {reason}" for reason in why_not_confirmed(result)]
+        else:
+            rows += ["the detector's four conditions for 0.82 were all met"]
+        rows += [f"flags: gap/carried {'yes' if policy.get('policy', {}).get('ownership_gap') else 'no'} | depth no-contact "
+                 f"{'yes' if result.get('depth_no_contact') else 'no'}"
+                 + (f" ({result['depth_front_median']:+.2f})" if result.get('depth_front_median') is not None else "")
+                 + f" | object {result.get('object_in_hand') or 'none'}"]
     rows += [""] + list(extra_rows or []) + [f"clip verdict so far: {verdict.upper()}",
              f"(grace {ms.OWNERSHIP_GRACE_SECONDS} s, carry {ms.OWNERSHIP_CARRY_SECONDS} s, depth threshold 0.8, "
              f"object veto {os.environ.get('INTAKE_OBJECT_VETO', 'prompt')})"]
