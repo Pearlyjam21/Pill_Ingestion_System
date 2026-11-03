@@ -132,6 +132,7 @@ class Live:
         else:
             self.cooldown_since = None
         inference = time.monotonic() - started
+        self._log_hand_near_mouth(owned, det, rel_t)
         if not want_grid:
             return None, inference, rel_t
         frame = cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
@@ -166,6 +167,27 @@ class Live:
                   f"-> policy {policy.get('decision')} ({policy.get('decision_reason')}); why not 0.82: "
                   f"{panels.why_not_confirmed(result) or 'met'}; saved {path}", flush=True)
         return grid, inference, rel_t
+
+
+    def _log_hand_near_mouth(self, owned, det, rel_t):
+        """One line per frame with the patient's hand within 1.5 mouth widths of the mouth: the grip the detector
+        sees and the numbers behind it, so a live gesture can be read afterwards (docker logs pill_live)."""
+        if not owned or not owned["hands"]:
+            return
+        from app.services.landmarks.packets import FACE_INDICES, HAND_INDICES
+        from app.services.intake_detection import euclidean, FINGER_EXTENDED_THRESH, PINCH_RATIO_THRESH
+        mouth = self.detector.compute_mouth_geometry(ms.full_points(owned["face"], FACE_INDICES), W, H)
+        for hand in owned["hands"]:
+            f = self.detector.compute_hand_features(ms.full_points(hand, HAND_INDICES), mouth, W, H)
+            if f["fingertip_to_mouth_norm"] > 1.5:
+                continue
+            index_pip = (hand[3][0] * W, hand[3][1] * H)        # compact index 3 = hand landmark 6
+            index_ratio = euclidean(f["index_tip"], f["palm_center"]) / max(1e-6, euclidean(index_pip, f["palm_center"]))
+            grip = "pinch" if f["pinch"] else "loose grip" if f["loose_grip"] else "flat palm" if f["flat_palm"] else "fist" if f["fist"] else "open"
+            print(f"hand t={rel_t:.2f}s stage {det.get('stage')} tip->mouth {f['fingertip_to_mouth_norm']:.2f} grip {grip}: "
+                  f"thumb-index {euclidean(f['thumb_tip'], f['index_tip']) / f['palm_size']:.2f} of palm (pinch needs < {PINCH_RATIO_THRESH}), "
+                  f"index tip/knuckle {index_ratio:.2f} (extended needs > {FINGER_EXTENDED_THRESH}), fingers extended {f['extended_count']}, "
+                  f"covered {f['mouth_occlusion_score']:.2f}, knuckle in mouth box {f['palm_center_in_mouth_roi']}", flush=True)
 
 
 def _waiting(frame, text):
