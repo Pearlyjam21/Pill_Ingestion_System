@@ -303,6 +303,23 @@ accuracy 73 %, honest-answer accuracy unchanged at 79 %. It is not implemented: 
     --entrypoint python medcareai2-app -I -B /work/harness/panels.py --out /work/results/panels \
     still /data/real/f_w1.mp4 10.3 /data/real/t_g4.mp4 7.9      # or: video /data/real/t_w2.mp4 --every 2
   ```
+- **Live, from the webcam** (3 Nov 2026): `harness/live_server.py` runs the same pipeline and rendering inside
+  the app container (port 8765; the engine's own cadence for depth and objects, every 4th near-face frame, and
+  panels 3 and 4 show the latest result with its age); `harness/live_camera.py` runs on the host with Anaconda's
+  Python, grabs the webcam, posts each frame and shows the six panels (q quits, s saves a still, r resets the
+  detector session). Measured on this laptop: a single person at the webcam runs at about 9 fps (median inference
+  25 ms, median round trip 50 ms; the frames that also run depth and objects take about 250 ms); the crowded test
+  clips at about 6 fps. The clip `t_g4` fed through it as a camera was auto-logged, as offline.
+
+  ```bash
+  MSYS_NO_PATHCONV=1 docker run -d --name pill_live -p 8765:8765 -e DEPTH_INPUT_SIZE=266 \
+    -v "C:/medcareai/MedAiCarePlus:/src:ro" -v "C:/pilldetector:/work" -w /work/harness \
+    --entrypoint python medcareai2-app -I -B /work/harness/live_server.py     # once; `docker rm -f pill_live` to stop
+  python harness/live_camera.py                       # the webcam; --source clip.mp4 plays a file as the camera
+  ```
+  Faster: `-e DEPTH_MODEL_PATH=/nonexistent` on the server drops the depth model (no accuracy loss on these clips),
+  `-e OBJECT_EVERY=6` runs the object detector less often. Identity is the harness stand-in (the largest face is the
+  patient), not the OpenVINO recognition the real server uses.
 - `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces (with
   the depth and object readings in those runs) are in the per-clip JSON files of `run15`, `D_grace055`,
   `F_branch`, `G_depth364`, `H_depth_live`, `I_depth364_t08`, `J_objects_live`, `K_objects_drop` and

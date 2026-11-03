@@ -1,0 +1,187 @@
+"""Live inference server: a camera frame in, the six-panel view out, as fast as the models allow.
+
+Runs inside the medcareai2-app image (it has every model) and listens on port 8765. A client (live_camera.py on
+the host, which can reach the webcam) POSTs JPEG frames with their capture time; the server runs the real
+landmark engine, the hand-to-body rule with its memory, the intake detector and the policy, exactly as
+run_intake_eval.py does (identity stand-in: the largest face is the verified patient), and returns the six panels
+as one JPEG. The depth model and the object detector run on the engine's own cadence (every DEPTH_EVERY /
+OBJECT_EVERY frames while a hand is near a face); panels 3 and 4 show their latest result with its age, so the
+frame rate is the landmark engine's (about 30 ms a frame on this laptop), with a 200 ms hitch on the frames that
+also run the two heavy models.
+
+  docker run --rm -p 8765:8765 -v C:/medcareai/MedAiCarePlus:/src:ro -v C:/pilldetector:/work -w /work/harness \
+    --entrypoint python medcareai2-app -I -B /work/harness/live_server.py
+"""
+import asyncio
+import io
+import os
+import sys
+import time
+import uuid
+
+sys.path.insert(0, "/src")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("INTAKE_V1_COLLECT", "0")
+os.environ.setdefault("LANDMARK_MODEL_DIR", "/src/models/landmarks")
+os.environ.setdefault("DEPTH_MODEL_PATH", "/src/models/depth/depth_anything_v2_small.onnx")
+os.environ.setdefault("OBJECT_MODEL_PATH", "/src/models/objects/yolox_s.onnx")
+os.environ.setdefault("DEPTH_EVERY", "4")
+os.environ.setdefault("OBJECT_EVERY", "4")
+
+import cv2  # noqa: E402
+import numpy as np  # noqa: E402
+import uvicorn  # noqa: E402
+from fastapi import FastAPI, Request, Response  # noqa: E402
+from PIL import Image  # noqa: E402
+
+import panels  # noqa: E402
+from app.services import monitor_service as ms  # noqa: E402
+from app.services.intake_detection import PillIngestionDetector  # noqa: E402
+from app.services.landmark_service import LandmarkService  # noqa: E402
+
+W, H = panels.W, panels.H
+RANK = {"none": 0, "uncertain": 1, "confirmed": 2}
+
+
+class Cached:
+    """Wraps a model method so the last result (and when it was made) is kept for the panels."""
+
+    def __init__(self, method):
+        self.method, self.result, self.at = method, None, None
+
+    def __call__(self, image):
+        self.result = self.method(image)
+        self.at = time.monotonic()
+        return self.result
+
+    def age(self):
+        return None if self.at is None else time.monotonic() - self.at
+
+
+class Live:
+    def __init__(self):
+        self.service = LandmarkService.get_instance()
+        if self.service.depth is None or self.service.objects is None:
+            raise SystemExit(f"models unavailable: depth {self.service.depth_error}, objects {self.service.objects_error}")
+        self.depth = Cached(self.service.depth.disparity)
+        self.objects = Cached(self.service.objects.detect)
+        self.service.depth.disparity = self.depth           # the engine's own calls fill the caches
+        self.service.objects.detect = self.objects
+        self.detector = PillIngestionDetector()
+        self.lock = asyncio.Lock()      # frames go through one at a time, in order
+        self.latest = {"event": None, "verdict": "none"}
+        real_apply = ms.apply_policy
+
+        def observing(result, **kw):
+            out = real_apply(result, **kw)
+            if result.get("decision") in ("confirmed", "uncertain"):
+                self.latest["event"] = (result, out)
+                if RANK[out["decision"]] > RANK[self.latest["verdict"]]:
+                    self.latest["verdict"] = out["decision"]
+            return out
+
+        ms.apply_policy = observing
+        self.reset()
+
+    def reset(self):
+        self.engine = self.service.new_engine()
+        self.registry = ms.MonitorRegistry()
+        self.state = ms.MonitorSession(session_id=str(uuid.uuid4()), generation=str(uuid.uuid4()), u_id=1,
+                                       intk_id=None, face_label="patient", display_name="patient", mode="observe",
+                                       client_type="browser")
+        self.latest = {"event": None, "verdict": "none"}
+        self.seq = 0
+        self.t0 = None
+
+    async def step(self, image, capture_time: float, want_grid: bool = True):
+        """One frame through the pipeline; returns the six-panel grid (BGR) and the frame's timing."""
+        started = time.monotonic()
+        if self.t0 is None:
+            self.t0 = capture_time
+        rel_t = capture_time - self.t0
+        self.seq += 1
+        packet = self.engine.process(image, self.seq, (1000.0 + rel_t) * 1000.0)
+        faces = packet["faces"]
+        now = time.monotonic()
+        state = self.state
+        if faces and len(faces) < 4:
+            big = max(faces, key=lambda f: f["box"][2] * f["box"][3])
+            state.target_box, state.identity_hits, state.verified_at, state.identity_status = big["box"], 2, now, "verified"
+        else:
+            state.target_box, state.identity_hits = None, 0
+        owned, why = ms.select_owned_observations(faces, packet["poses"], packet["hands"], state.target_box,
+                                                  memory=state.ownership, timestamp=1000.0 + rel_t, explain=True)
+        pub = await self.registry.landmarks(state, packet)
+        det = pub.get("detector") or {}
+        inference = time.monotonic() - started
+        if not want_grid:
+            return None, inference, rel_t
+        frame = cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
+        depth_note = "(no reading yet)" if self.depth.result is None else f"({self.depth.age():.1f} s old)"
+        objects_note = "(no detection yet)" if self.objects.result is None else f"({self.objects.age():.1f} s old)"
+        grid_panels = [
+            panels.panel_landmarks(frame, packet),
+            panels.panel_ownership(frame, packet, owned, why, state),
+            panels.panel_depth(frame, packet, owned, self.service, disparity=self.depth.result, note=depth_note)
+            if self.depth.result is not None else _waiting(frame, "3  Depth: waiting for a hand near a face"),
+            panels.panel_objects(frame, packet, owned, self.service, found=self.objects.result or [], note=objects_note),
+            panels.panel_detector(frame, packet, owned, det, self.detector),
+            panels.panel_decision(det, self.latest["event"], state, rel_t, self.latest["verdict"], "live camera"),
+        ]
+        grid = np.vstack([np.hstack(grid_panels[:3]), np.hstack(grid_panels[3:])])
+        cv2.putText(grid, f"inference {inference * 1000:.0f} ms", (3 * W - 170, 2 * H - 10), panels.FONT, 0.5,
+                    panels.YELLOW, 1, cv2.LINE_AA)
+        return grid, inference, rel_t
+
+
+def _waiting(frame, text):
+    canvas = (frame * 0.3).astype(np.uint8)
+    panels.title(canvas, text)
+    return canvas
+
+
+app = FastAPI()
+live = None
+
+
+@app.on_event("startup")
+def start():
+    global live
+    live = Live()
+    print("live inference ready", flush=True)
+
+
+@app.get("/health")
+def health():
+    return {"ready": live is not None, "frames": live.seq if live else 0}
+
+
+@app.post("/reset")
+async def reset():
+    async with live.lock:
+        live.reset()
+    return {"ok": True}
+
+
+@app.post("/frame")
+async def frame(request: Request):
+    """Body: a JPEG. Query: t = capture time (seconds, the client's clock), grid=0 to skip rendering."""
+    data = await request.body()
+    image = Image.open(io.BytesIO(data)).convert("RGB")
+    if image.size != (W, H):
+        image = image.resize((W, H), Image.Resampling.BILINEAR)
+    capture_time = float(request.query_params.get("t", time.time()))
+    want_grid = request.query_params.get("grid", "1") != "0"
+    async with live.lock:
+        grid, inference, rel_t = await live.step(image, capture_time, want_grid)
+    headers = {"X-Inference-Ms": f"{inference * 1000:.0f}", "X-Rel-T": f"{rel_t:.3f}",
+               "X-Stage": str((live.state.latest_detector or {}).get("stage")),
+               "X-Verdict": live.latest["verdict"]}
+    if grid is None:
+        return Response(status_code=204, headers=headers)
+    ok, encoded = cv2.imencode(".jpg", grid, [cv2.IMWRITE_JPEG_QUALITY, 80])
+    return Response(content=encoded.tobytes(), media_type="image/jpeg", headers=headers)
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("LIVE_PORT", "8765")), log_level="warning")

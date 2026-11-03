@@ -116,8 +116,9 @@ def panel_ownership(frame, packet, owned, why, state):
     return canvas
 
 
-def panel_depth(frame, packet, owned, service):
-    disparity = service.depth.disparity(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
+def panel_depth(frame, packet, owned, service, disparity=None, note=""):
+    if disparity is None:
+        disparity = service.depth.disparity(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
     scaled = cv2.resize(disparity, (W, H))
     normalised = ((scaled - scaled.min()) / max(1e-6, scaled.max() - scaled.min()) * 255).astype(np.uint8)
     canvas = cv2.applyColorMap(normalised, cv2.COLORMAP_INFERNO)
@@ -144,13 +145,14 @@ def panel_depth(frame, packet, owned, service):
         cv2.rectangle(canvas, px((x, y)), px((x + w, y + h)), WHITE, 1)
     rows = rows or ["no owned hand to read"]
     lines(canvas, rows, origin=(8, H - 20 * len(rows)), colour=WHITE)
-    title(canvas, "3  Depth (Depth Anything V2): bright = near; the reading at the finger")
+    title(canvas, f"3  Depth (Depth Anything V2): bright = near; the reading at the finger {note}")
     return canvas
 
 
-def panel_objects(frame, packet, owned, service):
+def panel_objects(frame, packet, owned, service, found=None, note=""):
     canvas = frame.copy()
-    found = service.objects.detect(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
+    if found is None:
+        found = service.objects.detect(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
     held = objects_mod.held_objects(found, packet["hands"])
     for item in found:
         x, y, w, h = item["box"]
@@ -164,7 +166,7 @@ def panel_objects(frame, packet, owned, service):
             rows.append(f"patient's hand holds: {entry['label'] or 'nothing the detector knows'}")
     rows = rows or ["no owned hand"]
     lines(canvas, rows, origin=(8, H - 20 * len(rows)), colour=WHITE)
-    title(canvas, f"4  Objects (YOLOX-S, COCO): {', '.join(i['label'] for i in found) or 'none of the watched objects'}")
+    title(canvas, f"4  Objects (YOLOX-S, COCO): {', '.join(i['label'] for i in found) or 'none of the watched objects'} {note}")
     return canvas
 
 
