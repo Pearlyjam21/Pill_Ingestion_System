@@ -312,7 +312,7 @@ accuracy 73 %, honest-answer accuracy unchanged at 79 %. It is not implemented: 
   clips at about 6 fps. The clip `t_g4` fed through it as a camera was auto-logged, as offline.
 
   ```bash
-  MSYS_NO_PATHCONV=1 docker run -d --name pill_live -p 8765:8765 -e DEPTH_INPUT_SIZE=266 \
+  MSYS_NO_PATHCONV=1 docker run -d --name pill_live --no-healthcheck -p 8765:8765 -e DEPTH_INPUT_SIZE=266 \
     -v "C:/medcareai/MedAiCarePlus:/src:ro" -v "C:/pilldetector:/work" -w /work/harness \
     --entrypoint python medcareai2-app -I -B /work/harness/live_server.py     # once; `docker rm -f pill_live` to stop
   python harness/live_camera.py                       # the webcam; --source clip.mp4 plays a file as the camera
