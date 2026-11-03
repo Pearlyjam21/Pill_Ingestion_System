@@ -290,6 +290,19 @@ accuracy 73 %, honest-answer accuracy unchanged at 79 %. It is not implemented: 
   points. `harness/objects_frame.py`: one frame with the detected objects and which hand holds what.
   `harness/ownership_frame.py`: one frame with every pose's nose, shoulders and wrists and every hand, to judge the
   hand-to-body rule by eye (`results/ownership_dump.txt` is the per-frame geometry of the four crowd clips).
+- `harness/panels.py`: six panels of one frame, side by side: the landmarks, who owns the hand (green confirmed,
+  yellow carried by memory), the depth map with the finger reading, the object detector, the intake detector's
+  mouth zone and distances, and the decision with its three caps. The clip runs through the real monitor, so the
+  stages and decisions are the live ones. Stills in `results/panels/*.jpg` (the phone call, a real auto-logged
+  intake, a carried-ownership frame, the cough, a crowd intake); `results/panels/*.mp4` (not committed) are whole
+  clips at 7.5 fps:
+
+  ```bash
+  MSYS_NO_PATHCONV=1 docker run --rm -e DEPTH_INPUT_SIZE=364 -v "C:/medcareai/MedAiCarePlus:/src:ro" \
+    -v "C:/Users/Pearl/Downloads/pillintakeai:/data:ro" -v "C:/pilldetector:/work" -w /work/harness \
+    --entrypoint python medcareai2-app -I -B /work/harness/panels.py --out /work/results/panels \
+    still /data/real/f_w1.mp4 10.3 /data/real/t_g4.mp4 7.9      # or: video /data/real/t_w2.mp4 --every 2
+  ```
 - `results/<run>/summary.json`: per-clip verdicts, events, resets and ownership counters. Per-frame traces (with
   the depth and object readings in those runs) are in the per-clip JSON files of `run15`, `D_grace055`,
   `F_branch`, `G_depth364`, `H_depth_live`, `I_depth364_t08`, `J_objects_live`, `K_objects_drop` and

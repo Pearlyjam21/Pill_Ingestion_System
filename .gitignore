@@ -1,4 +1,6 @@
 __pycache__/
 *.pyc
-# downloaded depth model (99 MB fp32 + 50 MB fp16): see REPORT.md, Files and how to rerun
+# downloaded depth model (99 MB fp32 + 50 MB fp16) and YOLOX files: see REPORT.md, Files and how to rerun
 models/
+# six-panel videos (harness/panels.py), tens of MB each; the stills are committed
+results/panels/*.mp4
