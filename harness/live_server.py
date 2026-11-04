@@ -16,6 +16,7 @@ import asyncio
 import io
 import os
 import sys
+import threading
 import time
 import uuid
 
@@ -25,8 +26,11 @@ os.environ.setdefault("INTAKE_V1_COLLECT", "0")
 os.environ.setdefault("LANDMARK_MODEL_DIR", "/src/models/landmarks")
 os.environ.setdefault("DEPTH_MODEL_PATH", "/src/models/depth/depth_anything_v2_small.onnx")
 os.environ.setdefault("OBJECT_MODEL_PATH", "/src/models/objects/yolox_s.onnx")
-os.environ.setdefault("DEPTH_EVERY", "4")
-os.environ.setdefault("OBJECT_EVERY", "4")
+# The engine's own depth / object cadence is off here: this server runs both models in background threads
+# (Background, below) and attaches their latest result to the current frame, so the frame loop never waits for
+# them. 100000 means "never" while the models stay loaded.
+os.environ["DEPTH_EVERY"] = "100000"
+os.environ["OBJECT_EVERY"] = "100000"
 
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
@@ -36,6 +40,8 @@ from PIL import Image  # noqa: E402
 
 import panels  # noqa: E402
 from app.services import monitor_service as ms  # noqa: E402
+from app.services.landmarks import depth as depth_mod  # noqa: E402
+from app.services.landmarks import objects as objects_mod  # noqa: E402
 from app.services.intake_detection import PillIngestionDetector  # noqa: E402
 from app.services.landmark_service import LandmarkService  # noqa: E402
 
@@ -49,16 +55,35 @@ REARM_SECONDS = 2.0
 EVENT_DIR = os.environ.get("LIVE_EVENT_DIR", "/work/results/panels/live_events")
 
 
-class Cached:
-    """Wraps a model method so the last result (and when it was made) is kept for the panels."""
+class Background(threading.Thread):
+    """Runs a model on the newest frame handed to it, over and over, in its own thread (ONNX Runtime releases the
+    GIL, so this overlaps the frame loop). `result` is the latest output and `age()` how old it is; frames that
+    arrive while it is busy are skipped, so it never falls behind."""
 
-    def __init__(self, method):
-        self.method, self.result, self.at = method, None, None
+    def __init__(self, name, method):
+        super().__init__(daemon=True, name=name)
+        self.method = method
+        self.result, self.at = None, None
+        self._image, self._wake = None, threading.Event()
+        self.start()
 
-    def __call__(self, image):
-        self.result = self.method(image)
-        self.at = time.monotonic()
-        return self.result
+    def submit(self, image):
+        self._image = image
+        self._wake.set()
+
+    def run(self):
+        while True:
+            self._wake.wait()
+            self._wake.clear()
+            image = self._image
+            if image is None:
+                continue
+            try:
+                result = self.method(image)
+            except Exception as exc:        # a failed run must not kill the thread
+                print(f"{self.name} failed: {exc}", flush=True)
+                continue
+            self.result, self.at = result, time.monotonic()
 
     def age(self):
         return None if self.at is None else time.monotonic() - self.at
@@ -69,10 +94,8 @@ class Live:
         self.service = LandmarkService.get_instance()
         if self.service.depth is None or self.service.objects is None:
             raise SystemExit(f"models unavailable: depth {self.service.depth_error}, objects {self.service.objects_error}")
-        self.depth = Cached(self.service.depth.disparity)
-        self.objects = Cached(self.service.objects.detect)
-        self.service.depth.disparity = self.depth           # the engine's own calls fill the caches
-        self.service.objects.detect = self.objects
+        self.depth = Background("depth", self.service.depth.disparity)
+        self.objects = Background("objects", self.service.objects.detect)
         self.detector = PillIngestionDetector()
         self.lock = asyncio.Lock()      # frames go through one at a time, in order
         self.latest = {"event": None, "verdict": "none"}
@@ -112,6 +135,16 @@ class Live:
         self.seq += 1
         packet = self.engine.process(image, self.seq, (1000.0 + rel_t) * 1000.0)
         faces = packet["faces"]
+        # The two heavy models run in the background on the newest frame; their latest result is read against
+        # this frame's landmarks (at most a few hundred ms old), for the detector and the panels alike.
+        if faces and packet["hands"]:
+            self.depth.submit(image)
+            self.objects.submit(image)
+        if self.depth.result is not None and faces and packet["hands"]:
+            packet["hand_depth"] = depth_mod.hand_depth(self.depth.result, faces, packet["hands"])
+        if self.objects.result is not None and packet["hands"]:
+            packet["objects"] = self.objects.result
+            packet["hand_objects"] = objects_mod.held_objects(self.objects.result, packet["hands"])
         now = time.monotonic()
         state = self.state
         if faces and len(faces) < 4:
@@ -137,7 +170,7 @@ class Live:
         if not want_grid:
             return None, inference, rel_t
         frame = cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
-        depth_note = "(no reading yet)" if self.depth.result is None else f"({self.depth.age():.1f} s old)"
+        depth_note = "(no map yet)" if self.depth.result is None else f"(map {self.depth.age():.1f} s old)"
         objects_note = "(no detection yet)" if self.objects.result is None else f"({self.objects.age():.1f} s old)"
         grid_panels = [
             panels.panel_landmarks(frame, packet),
