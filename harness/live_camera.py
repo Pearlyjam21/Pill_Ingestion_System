@@ -211,10 +211,29 @@ def main():
     latencies, inferences = [], []
     composite = None
     stage = verdict = "-"
+    grabbed_at, answered_at = [], []      # for the fps indicator: a 2 s window of each
+
+    def rate(stamps):
+        now = time.monotonic()
+        while stamps and now - stamps[0] > 2.0:
+            stamps.pop(0)
+        return len(stamps) / 2.0
+
+    def overlay(grid, latency):
+        """The fps indicator, bottom right of panel 3: frames decided per second, the camera's own rate, and the
+        delay from grab to answer."""
+        text = f"{rate(answered_at):.1f} fps   camera {rate(grabbed_at):.1f}   delay {1000 * latency:.0f} ms"
+        (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_DUPLEX, 0.7, 2)
+        x, y = 3 * W - tw - 16, H - 16
+        cv2.rectangle(grid, (x - 8, y - th - 8), (3 * W - 6, y + 8), (0, 0, 0), -1)
+        cv2.putText(grid, text, (x, y), cv2.FONT_HERSHEY_DUPLEX, 0.7, (0, 255, 255), 2, cv2.LINE_AA)
+        return grid
+
     while True:
         ok, frame = capture.read()
         if not ok:
             break
+        grabbed_at.append(time.monotonic())
         if is_file and file_fps > 0:
             capture_time = sent / args.fps
             if capture.get(cv2.CAP_PROP_POS_FRAMES) / file_fps < capture_time:
@@ -245,12 +264,13 @@ def main():
                 capture.release()
                 return
             answered += 1
+            answered_at.append(time.monotonic())
             grid, headers, latency = item
             latencies.append(latency)
             inferences.append(float(headers.get("x-inference-ms", "0")))
             stage, verdict = headers.get("x-stage", "-"), headers.get("x-verdict", "-")
             if grid is not None:
-                composite = grid
+                composite = overlay(grid, latency)
         if not args.headless and composite is not None:
             cv2.imshow(window, composite)
             key = cv2.waitKey(1) & 0xFF
@@ -277,8 +297,9 @@ def main():
         item = results.get_nowait()
         if item:
             answered += 1
+            answered_at.append(time.monotonic())
             if item[0] is not None:
-                composite = item[0]
+                composite = overlay(item[0], item[2])
     capture.release()
     if not args.headless:
         cv2.destroyAllWindows()

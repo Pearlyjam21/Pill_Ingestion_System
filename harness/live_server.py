@@ -60,10 +60,10 @@ class Background(threading.Thread):
     GIL, so this overlaps the frame loop). `result` is the latest output and `age()` how old it is; frames that
     arrive while it is busy are skipped, so it never falls behind."""
 
-    def __init__(self, name, method):
+    def __init__(self, name, method, min_interval=0.4):
         super().__init__(daemon=True, name=name)
-        self.method = method
-        self.result, self.at = None, None
+        self.method, self.min_interval = method, min_interval   # at most one run per min_interval: the models
+        self.result, self.at = None, None                        # share the CPU with the landmark engine
         self._image, self._wake = None, threading.Event()
         self.start()
 
@@ -78,12 +78,14 @@ class Background(threading.Thread):
             image = self._image
             if image is None:
                 continue
+            started = time.monotonic()
             try:
                 result = self.method(image)
             except Exception as exc:        # a failed run must not kill the thread
                 print(f"{self.name} failed: {exc}", flush=True)
                 continue
             self.result, self.at = result, time.monotonic()
+            time.sleep(max(0.0, self.min_interval - (time.monotonic() - started)))
 
     def age(self):
         return None if self.at is None else time.monotonic() - self.at
@@ -94,8 +96,13 @@ class Live:
         self.service = LandmarkService.get_instance()
         if self.service.depth is None or self.service.objects is None:
             raise SystemExit(f"models unavailable: depth {self.service.depth_error}, objects {self.service.objects_error}")
-        self.depth = Background("depth", self.service.depth.disparity)
-        self.objects = Background("objects", self.service.objects.detect)
+        # Own instances on 2 threads each (the service's use 4): with the landmark engine's trackers on the same
+        # CPU, 4 + 4 + 6 threads oversubscribed this laptop and the engine's 12 ms became 100 ms.
+        from app.config import DEPTH_INPUT_SIZE, DEPTH_MODEL_PATH, OBJECT_MODEL_PATH, OBJECT_SCORE
+        from app.services.landmarks.depth import DepthModel
+        from app.services.landmarks.objects import ObjectDetector
+        self.depth = Background("depth", DepthModel(DEPTH_MODEL_PATH, long_side=DEPTH_INPUT_SIZE, threads=2).disparity)
+        self.objects = Background("objects", ObjectDetector(OBJECT_MODEL_PATH, threads=2, score=OBJECT_SCORE).detect)
         self.detector = PillIngestionDetector()
         self.lock = asyncio.Lock()      # frames go through one at a time, in order
         self.latest = {"event": None, "verdict": "none"}
