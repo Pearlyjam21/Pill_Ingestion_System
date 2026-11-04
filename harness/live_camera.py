@@ -122,6 +122,57 @@ class Sender(threading.Thread):
             self.results.put((composite, headers, time.monotonic() - started))
 
 
+DOCKER_DESKTOP = os.path.expandvars(r"%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe")
+CONTAINER = "pill_live"
+
+
+def _healthy(server):
+    try:
+        return requests.get(f"{server}/health", timeout=3).status_code == 200
+    except requests.RequestException:
+        return False
+
+
+def _wait(check, seconds, what):
+    started = time.monotonic()
+    while time.monotonic() - started < seconds:
+        if check():
+            return True
+        print(f"waiting for {what} ...", end="\r", flush=True)
+        time.sleep(1)
+    return False
+
+
+def ensure_server(server, repo):
+    """Start what is missing: Docker Desktop, then the live server container (fast mode: depth and objects off)."""
+    import subprocess
+
+    if _healthy(server):
+        return
+    work = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    docker_up = lambda: subprocess.run(["docker", "info"], capture_output=True).returncode == 0   # noqa: E731
+    if not docker_up():
+        if not os.path.exists(DOCKER_DESKTOP):
+            sys.exit(f"Docker is not running and Docker Desktop was not found at {DOCKER_DESKTOP}")
+        print("Docker is not running: starting Docker Desktop")
+        subprocess.Popen([DOCKER_DESKTOP], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if not _wait(docker_up, 180, "Docker"):
+            sys.exit("Docker Desktop did not come up in 3 minutes")
+    print("starting the live server container ...")
+    subprocess.run(["docker", "rm", "-f", CONTAINER], capture_output=True)
+    command = ["docker", "run", "-d", "--name", CONTAINER, "--no-healthcheck", "-p", "8765:8765",
+               "-e", "DEPTH_INPUT_SIZE=266", "-e", "DEPTH_EVERY=100000", "-e", "OBJECT_EVERY=100000",
+               "-v", f"{repo}:/src:ro", "-v", f"{work}:/work", "-w", "/work/harness",
+               "--entrypoint", "python", "medcareai2-app", "-I", "-B", "/work/harness/live_server.py"]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        sys.exit(f"could not start the server container:\n{result.stderr}")
+    if not _wait(lambda: _healthy(server), 120, "the live server (loading the models)"):
+        logs = subprocess.run(["docker", "logs", CONTAINER], capture_output=True, text=True)
+        sys.exit(f"the live server did not become ready:\n{logs.stdout[-2000:]}{logs.stderr[-2000:]}")
+    print("live server ready" + " " * 40)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default="0", help="camera index or a video file")
@@ -132,6 +183,7 @@ def main():
     parser.add_argument("--seconds", type=float, default=0.0, help="stop after this long (0 = until q)")
     parser.add_argument("--save", default="", help="headless: write the last composite here")
     parser.add_argument("--scale", type=float, default=0.8, help="window scale of the 1920x720 composite")
+    parser.add_argument("--repo", default="C:/medcareai/MedAiCarePlus", help="the server repo, for starting the container")
     args = parser.parse_args()
 
     source = int(args.source) if args.source.isdigit() else args.source
@@ -143,10 +195,7 @@ def main():
         capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
     is_file = not isinstance(source, int)
     file_fps = capture.get(cv2.CAP_PROP_FPS) if is_file else 0.0
-    try:
-        requests.get(f"{args.server}/health", timeout=5).raise_for_status()
-    except Exception as exc:
-        sys.exit(f"live_server.py is not answering at {args.server}: {exc}")
+    ensure_server(args.server, args.repo)
     requests.post(f"{args.server}/reset", timeout=5)
     window = "pill intake: live inference"
     if not args.headless:
