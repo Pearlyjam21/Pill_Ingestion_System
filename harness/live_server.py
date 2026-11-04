@@ -137,8 +137,9 @@ class Live:
         faces = packet["faces"]
         # The two heavy models run in the background on the newest frame; their latest result is read against
         # this frame's landmarks (at most a few hundred ms old), for the detector and the panels alike.
-        if faces and packet["hands"]:
-            self.depth.submit(image)
+        if faces:
+            self.depth.submit(image)          # the map is shown as soon as someone is in view
+        if packet["hands"]:
             self.objects.submit(image)
         if self.depth.result is not None and faces and packet["hands"]:
             packet["hand_depth"] = depth_mod.hand_depth(self.depth.result, faces, packet["hands"])
@@ -176,7 +177,7 @@ class Live:
             panels.panel_landmarks(frame, packet),
             panels.panel_ownership(frame, packet, owned, why, state),
             panels.panel_depth(frame, packet, owned, self.service, disparity=self.depth.result, note=depth_note)
-            if self.depth.result is not None else _waiting(frame, "3  Depth: waiting for a hand near a face"),
+            if self.depth.result is not None else _waiting(frame, "3  Depth: waiting for the first map (needs a face in view)"),
             panels.panel_objects(frame, packet, owned, self.service, found=self.objects.result or [], note=objects_note),
             panels.panel_detector(frame, packet, owned, det, self.detector),
             panels.panel_decision(det, self.latest["event"], state, rel_t, self.latest["verdict"],
