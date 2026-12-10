@@ -1,0 +1,10 @@
+# Core runtime dependencies for the pill-taking video analyzer
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.14
+ultralytics==8.4.48
+openpyxl==3.1.5
+Pillow==12.2.0
+
+# Optional: used only by train.py / ad-hoc model checks, not required for unit tests
+torch==2.11.0

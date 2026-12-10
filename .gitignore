@@ -1,3 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Local editor/system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated experiment outputs
+*.xlsx
+!examples/*.xlsx
+runs/
+_archive/
+
+# Local video dataset and model weights: too large / environment-specific for normal GitHub commits
+EatTrue/*.mp4
+EatFalse/*.mp4
+*.pt
+*.onnx
+*.engine
+
+# Roboflow/YOLO dataset export; keep local, do not push by default
+Pills-Detection-1/
+
+# Legacy / one-off exploratory scripts kept locally but excluded from the main repo
+final_pill.py
+final1.1.py
+final1.py
+handtomouth.py
+img.py
+interference.py
+notes_to_xlsx.py
+oldold.py
+pillnew.py
+sequence.py
+test.py
+train.py
+writetoXlsx.py
+run.txt
+
+# Logs/temp
+*.log
+.tmp/
+tmp_*.py
+
+# Pill detector harness
 __pycache__/
 *.pyc
 # downloaded depth model (99 MB fp32 + 50 MB fp16) and YOLOX files: see REPORT.md, Files and how to rerun
