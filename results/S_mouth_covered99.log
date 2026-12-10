@@ -1,0 +1,99 @@
+f_canva3.mp4           label=not_taken verdict=none      events=0 
+lighting/bright/f_canva3.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/f_canva2.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/f_canva1.mp4 label=not_taken verdict=none      events=0 
+f_canva2.mp4           label=not_taken verdict=none      events=0 
+f_canva1.mp4           label=not_taken verdict=none      events=0 
+lighting/bright/f_canva4.mp4 label=not_taken verdict=uncertain events=1 uncertain@5.167s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+f_canva4.mp4           label=not_taken verdict=none      events=0 
+lighting/bright/real/f_a2.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/real/1_a2.mp4 label=took      verdict=uncertain events=1 uncertain@2.88s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/real/f_a3.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/real/f_g3.mp4 label=not_taken verdict=uncertain events=1 uncertain@3.136s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/real/f_a1.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/real/f_g2.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/real/f_w2.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/real/t_a1.mp4 label=took      verdict=uncertain events=1 uncertain@1.872s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/real/f_w3.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/real/t_a4.mp4 label=took      verdict=none      events=0 
+lighting/bright/real/t_a3.mp4 label=took      verdict=uncertain events=1 uncertain@2.672s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/real/f_g1.mp4 label=not_taken verdict=none      events=0 
+lighting/bright/real/t_g3.mp4 label=took      verdict=uncertain events=1 uncertain@3.072s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/bright/real/t_g1.mp4 label=took      verdict=uncertain events=1 uncertain@2.032s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/real/f_w1.mp4 label=not_taken verdict=uncertain events=1 uncertain@10.944s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/real/t_g2.mp4 label=took      verdict=uncertain events=1 uncertain@4.08s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/t_canva1.mp4 label=took      verdict=uncertain events=1 uncertain@4.625s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/t_canva2.mp4 label=took      verdict=none      events=0 
+lighting/bright/t_canva3.mp4 label=took      verdict=confirmed events=1 confirmed@5.625s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/bright/t_canva4.mp4 label=took      verdict=uncertain events=1 uncertain@5.208s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/t_canva6.mp4 label=took      verdict=none      events=0 
+lighting/bright/real/t_w1.mp4 label=took      verdict=uncertain events=1 uncertain@4.832s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/t_canva5.mp4 label=took      verdict=none      events=0 
+lighting/bright/real/t_g4.mp4 label=took      verdict=confirmed events=1 confirmed@7.824s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/bright/t_canva7.mp4 label=took      verdict=none      events=0 
+lighting/bright/real/t_w2.mp4 label=took      verdict=uncertain events=1 uncertain@7.76s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/t_canva8.mp4 label=took      verdict=uncertain events=1 uncertain@5.292s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/bright/t_google1.mp4 label=took      verdict=none      events=0 
+lighting/bright/real/t_w3.mp4 label=took      verdict=uncertain events=1 uncertain@6.56s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/dark/f_canva2.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/f_canva1.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/f_canva3.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/f_canva4.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/real/1_a2.mp4 label=took      verdict=uncertain events=1 uncertain@2.944s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/f_a2.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/real/f_a3.mp4 label=not_taken verdict=uncertain events=1 uncertain@4.96s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/f_g3.mp4 label=not_taken verdict=uncertain events=1 uncertain@3.216s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/f_w2.mp4 label=not_taken verdict=uncertain events=1 uncertain@2.016s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/f_g2.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/real/f_a1.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/real/t_a1.mp4 label=took      verdict=uncertain events=1 uncertain@1.824s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/f_w3.mp4 label=not_taken verdict=uncertain events=1 uncertain@7.024s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/t_a4.mp4 label=took      verdict=uncertain events=1 uncertain@4.08s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/t_a3.mp4 label=took      verdict=uncertain events=1 uncertain@2.848s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/f_g1.mp4 label=not_taken verdict=none      events=0 
+lighting/dark/real/t_g1.mp4 label=took      verdict=uncertain events=1 uncertain@2.032s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/t_g3.mp4 label=took      verdict=uncertain events=1 uncertain@3.072s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/t_g2.mp4 label=took      verdict=none      events=0 
+lighting/dark/real/f_w1.mp4 label=not_taken verdict=uncertain events=1 uncertain@10.608s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/dark/t_canva2.mp4 label=took      verdict=none      events=0 
+lighting/dark/t_canva1.mp4 label=took      verdict=uncertain events=1 uncertain@4.625s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/t_canva3.mp4 label=took      verdict=uncertain events=1 uncertain@5.542s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/dark/real/t_w1.mp4 label=took      verdict=uncertain events=1 uncertain@2.944s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/t_canva6.mp4 label=took      verdict=none      events=0 
+lighting/dark/t_canva4.mp4 label=took      verdict=confirmed events=1 confirmed@5.875s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/dark/t_canva5.mp4 label=took      verdict=none      events=0 
+lighting/dark/real/t_g4.mp4 label=took      verdict=confirmed events=1 confirmed@7.824s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/dark/real/t_w2.mp4 label=took      verdict=uncertain events=1 uncertain@7.76s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+lighting/dark/real/t_w3.mp4 label=took      verdict=uncertain events=1 uncertain@6.56s c=0.82 (confirmed/coherent_delivery_sequence)
+lighting/dark/t_canva7.mp4 label=took      verdict=none      events=0 
+lighting/dark/t_google1.mp4 label=took      verdict=none      events=0 
+lighting/dark/t_canva8.mp4 label=took      verdict=uncertain events=1 uncertain@5.333s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/1_a2.mp4          label=took      verdict=uncertain events=1 uncertain@2.944s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/f_a2.mp4          label=not_taken verdict=none      events=0 
+real/f_a3.mp4          label=not_taken verdict=none      events=0 
+real/f_a1.mp4          label=not_taken verdict=none      events=0 
+real/f_g3.mp4          label=not_taken verdict=uncertain events=1 uncertain@4.624s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/f_w2.mp4          label=not_taken verdict=uncertain events=1 uncertain@4.208s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/f_g2.mp4          label=not_taken verdict=none      events=0 
+real/t_a1.mp4          label=took      verdict=uncertain events=1 uncertain@1.824s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/f_w3.mp4          label=not_taken verdict=none      events=0 
+real/t_a4.mp4          label=took      verdict=uncertain events=1 uncertain@4.08s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/f_g1.mp4          label=not_taken verdict=none      events=0 
+real/t_g1.mp4          label=took      verdict=uncertain events=1 uncertain@2.032s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/t_a3.mp4          label=took      verdict=uncertain events=1 uncertain@2.608s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/t_g3.mp4          label=took      verdict=uncertain events=1 uncertain@3.072s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/t_g2.mp4          label=took      verdict=uncertain events=1 uncertain@4.08s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/f_w1.mp4          label=not_taken verdict=uncertain events=1 uncertain@10.272s c=0.82 (confirmed/coherent_delivery_sequence)
+t_canva2.mp4           label=took      verdict=none      events=0 
+t_canva1.mp4           label=took      verdict=uncertain events=1 uncertain@4.625s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+t_canva3.mp4           label=took      verdict=uncertain events=1 uncertain@5.625s c=0.82 (confirmed/coherent_delivery_sequence)
+t_canva4.mp4           label=took      verdict=uncertain events=1 uncertain@3.625s c=0.82 (confirmed/coherent_delivery_sequence)
+t_canva6.mp4           label=took      verdict=none      events=0 
+t_canva5.mp4           label=took      verdict=none      events=0 
+real/t_w1.mp4          label=took      verdict=uncertain events=1 uncertain@4.832s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/t_g4.mp4          label=took      verdict=confirmed events=1 confirmed@7.824s c=0.82 (confirmed/coherent_delivery_sequence)
+t_canva7.mp4           label=took      verdict=none      events=0 
+t_canva8.mp4           label=took      verdict=uncertain events=1 uncertain@5.292s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+real/t_w2.mp4          label=took      verdict=uncertain events=1 uncertain@7.76s c=0.48 (uncertain/completed_ambiguous_or_occluded_sequence)
+t_google1.mp4          label=took      verdict=none      events=0 
+real/t_w3.mp4          label=took      verdict=uncertain events=1 uncertain@6.56s c=0.82 (confirmed/coherent_delivery_sequence)

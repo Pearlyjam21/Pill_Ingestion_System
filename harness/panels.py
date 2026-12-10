@@ -21,8 +21,8 @@ sys.path.insert(0, "/src")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("INTAKE_V1_COLLECT", "0")
 os.environ.setdefault("LANDMARK_MODEL_DIR", "/src/models/landmarks")
-os.environ.setdefault("DEPTH_MODEL_PATH", "/src/models/depth/depth_anything_v2_small.onnx")
-os.environ.setdefault("OBJECT_MODEL_PATH", "/src/models/objects/yolox_s.onnx")
+os.environ.setdefault("DEPTH_MODEL_PATH", "/work/models/depth/model.onnx")
+os.environ.setdefault("OBJECT_MODEL_PATH", "/work/models/objects/yolox_s.onnx")
 
 import av  # noqa: E402
 import cv2  # noqa: E402

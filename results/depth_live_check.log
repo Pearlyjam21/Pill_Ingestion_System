@@ -1,0 +1,25 @@
+1_a2.mp4: 199 frames, 26 at the mouth
+f_a1.mp4: 293 frames, 0 at the mouth
+f_a2.mp4: 168 frames, 25 at the mouth
+f_a3.mp4: 200 frames, 85 at the mouth
+f_g1.mp4: 471 frames, 17 at the mouth
+f_g2.mp4: 287 frames, 39 at the mouth
+f_g3.mp4: 227 frames, 7 at the mouth
+f_w1.mp4: 546 frames, 20 at the mouth
+f_w2.mp4: 166 frames, 68 at the mouth
+f_w3.mp4: 236 frames, 126 at the mouth
+t_a1.mp4: 148 frames, 6 at the mouth
+t_a3.mp4: 225 frames, 8 at the mouth
+t_a4.mp4: 208 frames, 23 at the mouth
+t_g1.mp4: 203 frames, 17 at the mouth
+t_g2.mp4: 272 frames, 18 at the mouth
+t_g3.mp4: 169 frames, 32 at the mouth
+t_g4.mp4: 421 frames, 8 at the mouth
+t_w1.mp4: 310 frames, 10 at the mouth
+t_w2.mp4: 406 frames, 121 at the mouth
+t_w3.mp4: 421 frames, 43 at the mouth
+225 readings of the patient's hand at the mouth, 19 clips (mean 1.1 faces, 4.1 hands in view)
+  old: whole frame, map 0.4 s old  no reading   0.9 %   behind the face (< -0.2)   0.4 %   at the face (-0.2..+0.3)  90.7 %   median +0.17
+  whole frame, same frame          no reading   0.9 %   behind the face (< -0.2)   0.0 %   at the face (-0.2..+0.3)  83.6 %   median +0.19
+  crop 196 px, same frame          no reading   0.9 %   behind the face (< -0.2)   0.4 %   at the face (-0.2..+0.3)  73.3 %   median +0.22
+per-reading table: /work/results/depth_live_check.csv

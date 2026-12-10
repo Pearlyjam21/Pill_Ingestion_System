@@ -58,8 +58,16 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
     current = {"t": None, "seq": None}
     real_apply_policy = ms.apply_policy
 
+    rejections = []
+
     def observing_apply_policy(result, **kw):
         out = real_apply_policy(result, **kw)
+        if str(result.get("decision_reason") or "").endswith("_rejected"):
+            rejections.append({k: result.get(k) for k in (
+                "decision_reason", "mouth_open_before", "mouth_open_during", "mouth_open_after",
+                "peak_mouth_open_ratio", "peak_mouth_open_delta", "delivery_evidence", "pre_approach_open_ratio",
+                "contact_distance", "peak_mouth_occlusion", "flat_palm_ratio", "safety_contradiction")}
+                              | {"t": current["t"]})
         if result.get("reset_reason"):
             resets.append({"t": current["t"], "frame_seq": current["seq"], "reason": result["reset_reason"],
                            "stage": result.get("stage")})
@@ -74,12 +82,16 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
                 "safety_contradiction": result.get("safety_contradiction"),
                 "delivery_evidence": result.get("delivery_evidence"),
                 "peak_mouth_occlusion": result.get("peak_mouth_occlusion"),
+                "peak_mouth_open_ratio": result.get("peak_mouth_open_ratio"),
+                "peak_mouth_open_delta": result.get("peak_mouth_open_delta"),
                 "tongue_support": result.get("tongue_support"),
                 "depth_samples": result.get("depth_samples"),
                 "depth_front_median": result.get("depth_front_median"),
                 "depth_no_contact": result.get("depth_no_contact"),
                 "object_in_hand": result.get("object_in_hand"),
                 "object_samples": result.get("object_samples"),
+                "pre_approach_open_ratio": result.get("pre_approach_open_ratio"),
+                "pre_approach_samples": result.get("pre_approach_samples"),
                 "event_id": pol.get("event_id"),
             })
         return out
@@ -193,7 +205,7 @@ def run_video(path: str, rel: str, fps: float, width: int, grace: float = 0.0) -
     return {
         "video": rel, "label": label_of(rel), "fps": fps, "width": width, "grace": grace,
         "verdict": best, "detector_verdict": best_detector,
-        "events": events, "resets": resets, "counters": counters, "stages_seen": stages,
+        "events": events, "rejections": rejections, "resets": resets, "counters": counters, "stages_seen": stages,
         "landmark_fps": state.landmark_fps, "degraded_at_end": state.degraded,
         "extra_events": state.extra_events, "seconds": round(elapsed, 1), "trace": trace,
     }

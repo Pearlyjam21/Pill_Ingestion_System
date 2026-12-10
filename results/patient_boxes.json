@@ -1,0 +1,1728 @@
+{
+ "f_canva1.mp4": {
+  "video": "f_canva1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 18,
+  "source": "face",
+  "face_width_px": 89.7,
+  "box": [
+   0.0803,
+   0.113,
+   0.9214,
+   0.9541
+  ],
+  "zoom": 1.19
+ },
+ "f_canva2.mp4": {
+  "video": "f_canva2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 260.7,
+  "box": [
+   0.2346,
+   0.2018,
+   0.7642,
+   0.7314
+  ],
+  "zoom": 1.89
+ },
+ "f_canva3.mp4": {
+  "video": "f_canva3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 335.9,
+  "box": [
+   0.1632,
+   0.1542,
+   0.8456,
+   0.8365
+  ],
+  "zoom": 1.47
+ },
+ "f_canva4.mp4": {
+  "video": "f_canva4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 19,
+  "source": "face",
+  "face_width_px": 107.4,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/bright/f_canva1.mp4": {
+  "video": "lighting/bright/f_canva1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 299.9,
+  "box": [
+   0.2026,
+   0.149,
+   0.8117,
+   0.7581
+  ],
+  "zoom": 1.64
+ },
+ "lighting/bright/f_canva2.mp4": {
+  "video": "lighting/bright/f_canva2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 1,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 272.2,
+  "box": [
+   0.2151,
+   0.2032,
+   0.7681,
+   0.7562
+  ],
+  "zoom": 1.81
+ },
+ "lighting/bright/f_canva3.mp4": {
+  "video": "lighting/bright/f_canva3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 1,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 333.3,
+  "box": [
+   0.1665,
+   0.1542,
+   0.8436,
+   0.8312
+  ],
+  "zoom": 1.48
+ },
+ "lighting/bright/f_canva4.mp4": {
+  "video": "lighting/bright/f_canva4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 18,
+  "source": "face",
+  "face_width_px": 107.2,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/bright/real/1_a2.mp4": {
+  "video": "lighting/bright/real/1_a2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 84.9,
+  "box": [
+   0.1229,
+   0.204,
+   0.9189,
+   1.0
+  ],
+  "zoom": 1.26
+ },
+ "lighting/bright/real/f_a1.mp4": {
+  "video": "lighting/bright/real/f_a1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 81.6,
+  "box": [
+   0.1398,
+   0.2352,
+   0.9046,
+   1.0
+  ],
+  "zoom": 1.31
+ },
+ "lighting/bright/real/f_a2.mp4": {
+  "video": "lighting/bright/real/f_a2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 19,
+  "source": "face",
+  "face_width_px": 90.1,
+  "box": [
+   0.1068,
+   0.1549,
+   0.9519,
+   1.0
+  ],
+  "zoom": 1.18
+ },
+ "lighting/bright/real/f_a3.mp4": {
+  "video": "lighting/bright/real/f_a3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 88.6,
+  "box": [
+   0.1097,
+   0.1693,
+   0.9403,
+   1.0
+  ],
+  "zoom": 1.2
+ },
+ "lighting/bright/real/f_g1.mp4": {
+  "video": "lighting/bright/real/f_g1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 17,
+  "source": "face",
+  "face_width_px": 86.6,
+  "box": [
+   0.0577,
+   0.1886,
+   0.8691,
+   1.0
+  ],
+  "zoom": 1.23
+ },
+ "lighting/bright/real/f_g2.mp4": {
+  "video": "lighting/bright/real/f_g2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 16,
+  "source": "face",
+  "face_width_px": 107.5,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/bright/real/f_g3.mp4": {
+  "video": "lighting/bright/real/f_g3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 85.5,
+  "box": [
+   0.054,
+   0.1987,
+   0.8553,
+   1.0
+  ],
+  "zoom": 1.25
+ },
+ "lighting/bright/real/f_w1.mp4": {
+  "video": "lighting/bright/real/f_w1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 83.7,
+  "box": [
+   0.131,
+   0.2153,
+   0.9158,
+   1.0
+  ],
+  "zoom": 1.27
+ },
+ "lighting/bright/real/f_w2.mp4": {
+  "video": "lighting/bright/real/f_w2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 18,
+  "source": "face",
+  "face_width_px": 91.2,
+  "box": [
+   0.0774,
+   0.1446,
+   0.9327,
+   1.0
+  ],
+  "zoom": 1.17
+ },
+ "lighting/bright/real/f_w3.mp4": {
+  "video": "lighting/bright/real/f_w3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 92.2,
+  "box": [
+   0.0689,
+   0.1355,
+   0.9334,
+   1.0
+  ],
+  "zoom": 1.16
+ },
+ "lighting/bright/real/t_a1.mp4": {
+  "video": "lighting/bright/real/t_a1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 19,
+  "source": "face",
+  "face_width_px": 86.9,
+  "box": [
+   0.1145,
+   0.1851,
+   0.9294,
+   1.0
+  ],
+  "zoom": 1.23
+ },
+ "lighting/bright/real/t_a3.mp4": {
+  "video": "lighting/bright/real/t_a3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 18,
+  "source": "face",
+  "face_width_px": 85.4,
+  "box": [
+   0.1232,
+   0.199,
+   0.9242,
+   1.0
+  ],
+  "zoom": 1.25
+ },
+ "lighting/bright/real/t_a4.mp4": {
+  "video": "lighting/bright/real/t_a4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 89.1,
+  "box": [
+   0.1239,
+   0.1651,
+   0.9588,
+   1.0
+  ],
+  "zoom": 1.2
+ },
+ "lighting/bright/real/t_g1.mp4": {
+  "video": "lighting/bright/real/t_g1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 95.9,
+  "box": [
+   0.0203,
+   0.1008,
+   0.9195,
+   1.0
+  ],
+  "zoom": 1.11
+ },
+ "lighting/bright/real/t_g2.mp4": {
+  "video": "lighting/bright/real/t_g2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 101.8,
+  "box": [
+   0.0,
+   0.0456,
+   0.9544,
+   1.0
+  ],
+  "zoom": 1.05
+ },
+ "lighting/bright/real/t_g3.mp4": {
+  "video": "lighting/bright/real/t_g3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 95.0,
+  "box": [
+   0.0155,
+   0.109,
+   0.9065,
+   1.0
+  ],
+  "zoom": 1.12
+ },
+ "lighting/bright/real/t_g4.mp4": {
+  "video": "lighting/bright/real/t_g4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 100.6,
+  "box": [
+   0.0091,
+   0.0571,
+   0.952,
+   1.0
+  ],
+  "zoom": 1.06
+ },
+ "lighting/bright/real/t_w1.mp4": {
+  "video": "lighting/bright/real/t_w1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 93.0,
+  "box": [
+   0.0761,
+   0.1279,
+   0.9482,
+   1.0
+  ],
+  "zoom": 1.15
+ },
+ "lighting/bright/real/t_w2.mp4": {
+  "video": "lighting/bright/real/t_w2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 93.1,
+  "box": [
+   0.0605,
+   0.1272,
+   0.9333,
+   1.0
+  ],
+  "zoom": 1.15
+ },
+ "lighting/bright/real/t_w3.mp4": {
+  "video": "lighting/bright/real/t_w3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 91.2,
+  "box": [
+   0.0867,
+   0.1447,
+   0.942,
+   1.0
+  ],
+  "zoom": 1.17
+ },
+ "lighting/bright/t_canva1.mp4": {
+  "video": "lighting/bright/t_canva1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 110.7,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/bright/t_canva2.mp4": {
+  "video": "lighting/bright/t_canva2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 400.2,
+  "box": [
+   0.1389,
+   0.0768,
+   0.9518,
+   0.8897
+  ],
+  "zoom": 1.23
+ },
+ "lighting/bright/t_canva3.mp4": {
+  "video": "lighting/bright/t_canva3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 136.6,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/bright/t_canva4.mp4": {
+  "video": "lighting/bright/t_canva4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 117.9,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/bright/t_canva5.mp4": {
+  "video": "lighting/bright/t_canva5.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 227.9,
+  "box": [
+   0.2676,
+   0.2295,
+   0.7306,
+   0.6925
+  ],
+  "zoom": 2.16
+ },
+ "lighting/bright/t_canva6.mp4": {
+  "video": "lighting/bright/t_canva6.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 100.5,
+  "box": [
+   0.041,
+   0.0578,
+   0.9832,
+   1.0
+  ],
+  "zoom": 1.06
+ },
+ "lighting/bright/t_canva7.mp4": {
+  "video": "lighting/bright/t_canva7.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 10,
+  "source": "face",
+  "face_width_px": 74.9,
+  "box": [
+   0.1715,
+   0.2308,
+   0.874,
+   0.9332
+  ],
+  "zoom": 1.42
+ },
+ "lighting/bright/t_canva8.mp4": {
+  "video": "lighting/bright/t_canva8.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 102.2,
+  "box": [
+   0.0417,
+   0.0421,
+   0.9996,
+   1.0
+  ],
+  "zoom": 1.04
+ },
+ "lighting/bright/t_google1.mp4": {
+  "video": "lighting/bright/t_google1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 333.5,
+  "box": [
+   0.1556,
+   0.1342,
+   0.833,
+   0.8116
+  ],
+  "zoom": 1.48
+ },
+ "lighting/dark/f_canva1.mp4": {
+  "video": "lighting/dark/f_canva1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 15,
+  "source": "face",
+  "face_width_px": 89.3,
+  "box": [
+   0.0824,
+   0.1139,
+   0.9196,
+   0.9511
+  ],
+  "zoom": 1.19
+ },
+ "lighting/dark/f_canva2.mp4": {
+  "video": "lighting/dark/f_canva2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 254.0,
+  "box": [
+   0.235,
+   0.2017,
+   0.751,
+   0.7177
+  ],
+  "zoom": 1.94
+ },
+ "lighting/dark/f_canva3.mp4": {
+  "video": "lighting/dark/f_canva3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 333.3,
+  "box": [
+   0.1671,
+   0.1513,
+   0.844,
+   0.8282
+  ],
+  "zoom": 1.48
+ },
+ "lighting/dark/f_canva4.mp4": {
+  "video": "lighting/dark/f_canva4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 19,
+  "source": "face",
+  "face_width_px": 106.4,
+  "box": [
+   0.0023,
+   0.0023,
+   1.0,
+   1.0
+  ],
+  "zoom": 1.0
+ },
+ "lighting/dark/real/1_a2.mp4": {
+  "video": "lighting/dark/real/1_a2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 85.0,
+  "box": [
+   0.1229,
+   0.2027,
+   0.9203,
+   1.0
+  ],
+  "zoom": 1.25
+ },
+ "lighting/dark/real/f_a1.mp4": {
+  "video": "lighting/dark/real/f_a1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 80.8,
+  "box": [
+   0.1439,
+   0.2426,
+   0.9013,
+   1.0
+  ],
+  "zoom": 1.32
+ },
+ "lighting/dark/real/f_a2.mp4": {
+  "video": "lighting/dark/real/f_a2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 19,
+  "source": "face",
+  "face_width_px": 88.8,
+  "box": [
+   0.112,
+   0.1673,
+   0.9447,
+   1.0
+  ],
+  "zoom": 1.2
+ },
+ "lighting/dark/real/f_a3.mp4": {
+  "video": "lighting/dark/real/f_a3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 87.9,
+  "box": [
+   0.1132,
+   0.1764,
+   0.9368,
+   1.0
+  ],
+  "zoom": 1.21
+ },
+ "lighting/dark/real/f_g1.mp4": {
+  "video": "lighting/dark/real/f_g1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 17,
+  "source": "face",
+  "face_width_px": 86.4,
+  "box": [
+   0.0576,
+   0.1898,
+   0.8678,
+   1.0
+  ],
+  "zoom": 1.23
+ },
+ "lighting/dark/real/f_g2.mp4": {
+  "video": "lighting/dark/real/f_g2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 16,
+  "source": "face",
+  "face_width_px": 107.2,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/dark/real/f_g3.mp4": {
+  "video": "lighting/dark/real/f_g3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 85.9,
+  "box": [
+   0.0514,
+   0.1948,
+   0.8566,
+   1.0
+  ],
+  "zoom": 1.24
+ },
+ "lighting/dark/real/f_w1.mp4": {
+  "video": "lighting/dark/real/f_w1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 83.4,
+  "box": [
+   0.132,
+   0.2177,
+   0.9144,
+   1.0
+  ],
+  "zoom": 1.28
+ },
+ "lighting/dark/real/f_w2.mp4": {
+  "video": "lighting/dark/real/f_w2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 18,
+  "source": "face",
+  "face_width_px": 91.1,
+  "box": [
+   0.0785,
+   0.1462,
+   0.9322,
+   1.0
+  ],
+  "zoom": 1.17
+ },
+ "lighting/dark/real/f_w3.mp4": {
+  "video": "lighting/dark/real/f_w3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 92.0,
+  "box": [
+   0.0696,
+   0.1375,
+   0.9321,
+   1.0
+  ],
+  "zoom": 1.16
+ },
+ "lighting/dark/real/t_a1.mp4": {
+  "video": "lighting/dark/real/t_a1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 86.6,
+  "box": [
+   0.1187,
+   0.1884,
+   0.9303,
+   1.0
+  ],
+  "zoom": 1.23
+ },
+ "lighting/dark/real/t_a3.mp4": {
+  "video": "lighting/dark/real/t_a3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 17,
+  "source": "face",
+  "face_width_px": 85.4,
+  "box": [
+   0.1235,
+   0.1995,
+   0.924,
+   1.0
+  ],
+  "zoom": 1.25
+ },
+ "lighting/dark/real/t_a4.mp4": {
+  "video": "lighting/dark/real/t_a4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 89.4,
+  "box": [
+   0.123,
+   0.1622,
+   0.9609,
+   1.0
+  ],
+  "zoom": 1.19
+ },
+ "lighting/dark/real/t_g1.mp4": {
+  "video": "lighting/dark/real/t_g1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 95.4,
+  "box": [
+   0.0238,
+   0.1055,
+   0.9182,
+   1.0
+  ],
+  "zoom": 1.12
+ },
+ "lighting/dark/real/t_g2.mp4": {
+  "video": "lighting/dark/real/t_g2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 101.8,
+  "box": [
+   0.0,
+   0.0452,
+   0.9548,
+   1.0
+  ],
+  "zoom": 1.05
+ },
+ "lighting/dark/real/t_g3.mp4": {
+  "video": "lighting/dark/real/t_g3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 94.3,
+  "box": [
+   0.018,
+   0.1155,
+   0.9024,
+   1.0
+  ],
+  "zoom": 1.13
+ },
+ "lighting/dark/real/t_g4.mp4": {
+  "video": "lighting/dark/real/t_g4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 100.2,
+  "box": [
+   0.0123,
+   0.0607,
+   0.9517,
+   1.0
+  ],
+  "zoom": 1.06
+ },
+ "lighting/dark/real/t_w1.mp4": {
+  "video": "lighting/dark/real/t_w1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 93.2,
+  "box": [
+   0.076,
+   0.1266,
+   0.9494,
+   1.0
+  ],
+  "zoom": 1.14
+ },
+ "lighting/dark/real/t_w2.mp4": {
+  "video": "lighting/dark/real/t_w2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 92.8,
+  "box": [
+   0.0617,
+   0.1296,
+   0.9321,
+   1.0
+  ],
+  "zoom": 1.15
+ },
+ "lighting/dark/real/t_w3.mp4": {
+  "video": "lighting/dark/real/t_w3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 91.7,
+  "box": [
+   0.0846,
+   0.1405,
+   0.9441,
+   1.0
+  ],
+  "zoom": 1.16
+ },
+ "lighting/dark/t_canva1.mp4": {
+  "video": "lighting/dark/t_canva1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 110.7,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/dark/t_canva2.mp4": {
+  "video": "lighting/dark/t_canva2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 376.6,
+  "box": [
+   0.1617,
+   0.0732,
+   0.9268,
+   0.8382
+  ],
+  "zoom": 1.31
+ },
+ "lighting/dark/t_canva3.mp4": {
+  "video": "lighting/dark/t_canva3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 136.9,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/dark/t_canva4.mp4": {
+  "video": "lighting/dark/t_canva4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 118.3,
+  "box": null,
+  "zoom": 1.0
+ },
+ "lighting/dark/t_canva5.mp4": {
+  "video": "lighting/dark/t_canva5.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 203.3,
+  "box": [
+   0.3072,
+   0.2309,
+   0.7201,
+   0.6439
+  ],
+  "zoom": 2.42
+ },
+ "lighting/dark/t_canva6.mp4": {
+  "video": "lighting/dark/t_canva6.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 14,
+  "source": "face",
+  "face_width_px": 95.8,
+  "box": [
+   0.0664,
+   0.0774,
+   0.9642,
+   0.9752
+  ],
+  "zoom": 1.11
+ },
+ "lighting/dark/t_canva7.mp4": {
+  "video": "lighting/dark/t_canva7.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 220.8,
+  "box": [
+   0.2856,
+   0.234,
+   0.7342,
+   0.6825
+  ],
+  "zoom": 2.23
+ },
+ "lighting/dark/t_canva8.mp4": {
+  "video": "lighting/dark/t_canva8.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 103.0,
+  "box": [
+   0.0344,
+   0.0344,
+   1.0,
+   1.0
+  ],
+  "zoom": 1.04
+ },
+ "lighting/dark/t_google1.mp4": {
+  "video": "lighting/dark/t_google1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 7,
+  "source": "face",
+  "face_width_px": 91.7,
+  "box": [
+   0.0791,
+   0.0844,
+   0.9389,
+   0.9442
+  ],
+  "zoom": 1.16
+ },
+ "real/1_a2.mp4": {
+  "video": "real/1_a2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 84.8,
+  "box": [
+   0.1236,
+   0.2051,
+   0.9186,
+   1.0
+  ],
+  "zoom": 1.26
+ },
+ "real/f_a1.mp4": {
+  "video": "real/f_a1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 81.7,
+  "box": [
+   0.1396,
+   0.234,
+   0.9056,
+   1.0
+  ],
+  "zoom": 1.31
+ },
+ "real/f_a2.mp4": {
+  "video": "real/f_a2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 19,
+  "source": "face",
+  "face_width_px": 90.3,
+  "box": [
+   0.1063,
+   0.1536,
+   0.9527,
+   1.0
+  ],
+  "zoom": 1.18
+ },
+ "real/f_a3.mp4": {
+  "video": "real/f_a3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 88.7,
+  "box": [
+   0.1094,
+   0.1684,
+   0.941,
+   1.0
+  ],
+  "zoom": 1.2
+ },
+ "real/f_g1.mp4": {
+  "video": "real/f_g1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 17,
+  "source": "face",
+  "face_width_px": 86.3,
+  "box": [
+   0.0588,
+   0.1914,
+   0.8674,
+   1.0
+  ],
+  "zoom": 1.24
+ },
+ "real/f_g2.mp4": {
+  "video": "real/f_g2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 16,
+  "source": "face",
+  "face_width_px": 106.7,
+  "box": null,
+  "zoom": 1.0
+ },
+ "real/f_g3.mp4": {
+  "video": "real/f_g3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 85.2,
+  "box": [
+   0.0549,
+   0.2011,
+   0.8539,
+   1.0
+  ],
+  "zoom": 1.25
+ },
+ "real/f_w1.mp4": {
+  "video": "real/f_w1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 83.7,
+  "box": [
+   0.1309,
+   0.2149,
+   0.9159,
+   1.0
+  ],
+  "zoom": 1.27
+ },
+ "real/f_w2.mp4": {
+  "video": "real/f_w2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 18,
+  "source": "face",
+  "face_width_px": 91.4,
+  "box": [
+   0.0769,
+   0.1433,
+   0.9335,
+   1.0
+  ],
+  "zoom": 1.17
+ },
+ "real/f_w3.mp4": {
+  "video": "real/f_w3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 92.3,
+  "box": [
+   0.0686,
+   0.1348,
+   0.9337,
+   1.0
+  ],
+  "zoom": 1.16
+ },
+ "real/t_a1.mp4": {
+  "video": "real/t_a1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 86.9,
+  "box": [
+   0.1168,
+   0.1854,
+   0.9314,
+   1.0
+  ],
+  "zoom": 1.23
+ },
+ "real/t_a3.mp4": {
+  "video": "real/t_a3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 18,
+  "source": "face",
+  "face_width_px": 85.4,
+  "box": [
+   0.1223,
+   0.1997,
+   0.9226,
+   1.0
+  ],
+  "zoom": 1.25
+ },
+ "real/t_a4.mp4": {
+  "video": "real/t_a4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 89.9,
+  "box": [
+   0.1204,
+   0.1576,
+   0.9628,
+   1.0
+  ],
+  "zoom": 1.19
+ },
+ "real/t_g1.mp4": {
+  "video": "real/t_g1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 96.2,
+  "box": [
+   0.0204,
+   0.0982,
+   0.9222,
+   1.0
+  ],
+  "zoom": 1.11
+ },
+ "real/t_g2.mp4": {
+  "video": "real/t_g2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 101.5,
+  "box": [
+   0.0,
+   0.0482,
+   0.9518,
+   1.0
+  ],
+  "zoom": 1.05
+ },
+ "real/t_g3.mp4": {
+  "video": "real/t_g3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 94.8,
+  "box": [
+   0.0167,
+   0.1117,
+   0.905,
+   1.0
+  ],
+  "zoom": 1.13
+ },
+ "real/t_g4.mp4": {
+  "video": "real/t_g4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 100.3,
+  "box": [
+   0.0107,
+   0.0593,
+   0.9513,
+   1.0
+  ],
+  "zoom": 1.06
+ },
+ "real/t_w1.mp4": {
+  "video": "real/t_w1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 93.3,
+  "box": [
+   0.0754,
+   0.1257,
+   0.9497,
+   1.0
+  ],
+  "zoom": 1.14
+ },
+ "real/t_w2.mp4": {
+  "video": "real/t_w2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 93.3,
+  "box": [
+   0.06,
+   0.1256,
+   0.9344,
+   1.0
+  ],
+  "zoom": 1.14
+ },
+ "real/t_w3.mp4": {
+  "video": "real/t_w3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 20,
+  "face_samples": 20,
+  "source": "face",
+  "face_width_px": 91.2,
+  "box": [
+   0.0865,
+   0.1446,
+   0.9419,
+   1.0
+  ],
+  "zoom": 1.17
+ },
+ "t_canva1.mp4": {
+  "video": "t_canva1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 110.5,
+  "box": null,
+  "zoom": 1.0
+ },
+ "t_canva2.mp4": {
+  "video": "t_canva2.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 8,
+  "source": "face",
+  "face_width_px": 90.8,
+  "box": [
+   0.0916,
+   0.0424,
+   0.9428,
+   0.8936
+  ],
+  "zoom": 1.17
+ },
+ "t_canva3.mp4": {
+  "video": "t_canva3.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 136.3,
+  "box": null,
+  "zoom": 1.0
+ },
+ "t_canva4.mp4": {
+  "video": "t_canva4.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 118.1,
+  "box": null,
+  "zoom": 1.0
+ },
+ "t_canva5.mp4": {
+  "video": "t_canva5.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 7,
+  "source": "face",
+  "face_width_px": 80.2,
+  "box": [
+   0.1294,
+   0.1838,
+   0.881,
+   0.9355
+  ],
+  "zoom": 1.33
+ },
+ "t_canva6.mp4": {
+  "video": "t_canva6.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 99.7,
+  "box": [
+   0.0443,
+   0.065,
+   0.9793,
+   1.0
+  ],
+  "zoom": 1.07
+ },
+ "t_canva7.mp4": {
+  "video": "t_canva7.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 0,
+  "person_samples": 21,
+  "source": "person",
+  "person_width_px": 219.8,
+  "box": [
+   0.2873,
+   0.233,
+   0.7339,
+   0.6795
+  ],
+  "zoom": 2.24
+ },
+ "t_canva8.mp4": {
+  "video": "t_canva8.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 21,
+  "source": "face",
+  "face_width_px": 102.6,
+  "box": [
+   0.0382,
+   0.0382,
+   1.0,
+   1.0
+  ],
+  "zoom": 1.04
+ },
+ "t_google1.mp4": {
+  "video": "t_google1.mp4",
+  "frame": [
+   640,
+   360
+  ],
+  "samples": 21,
+  "face_samples": 7,
+  "source": "face",
+  "face_width_px": 93.4,
+  "box": [
+   0.0711,
+   0.0855,
+   0.9464,
+   0.9608
+  ],
+  "zoom": 1.14
+ }
+}

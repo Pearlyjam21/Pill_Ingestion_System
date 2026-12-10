@@ -1,0 +1,3716 @@
+{
+ "video": "lighting/bright/f_canva4.mp4",
+ "label": "not_taken",
+ "fps": 15.0,
+ "width": 640,
+ "grace": 0.0,
+ "verdict": "uncertain",
+ "detector_verdict": "uncertain",
+ "events": [
+  {
+   "t": 5.167,
+   "frame_seq": 78,
+   "detector_decision": "uncertain",
+   "detector_reason": "completed_ambiguous_or_occluded_sequence",
+   "decision": "uncertain",
+   "policy_reason": "ownership_gap_needs_confirmation",
+   "event_confidence": 0.48,
+   "event_style": "unknown",
+   "completion_reason": "reacquired_outside_exit_zone",
+   "safety_contradiction": false,
+   "delivery_evidence": true,
+   "peak_mouth_occlusion": 0.3,
+   "peak_mouth_open_ratio": 0.3247,
+   "peak_mouth_open_delta": 0.2992,
+   "tongue_support": false,
+   "depth_samples": 0,
+   "depth_front_median": null,
+   "depth_no_contact": false,
+   "object_in_hand": null,
+   "object_samples": 14,
+   "pre_approach_open_ratio": 0.455,
+   "pre_approach_samples": 22,
+   "event_id": "12935d18-fec9-5bfc-bf09-412da66200f8"
+  }
+ ],
+ "rejections": [],
+ "resets": [],
+ "counters": {
+  "frames": 120,
+  "no_face": 0,
+  "crowd_4plus_faces": 0,
+  "verified": 120,
+  "owned": 120,
+  "owned_hand": 102,
+  "owned_hand_carried": 51,
+  "object_frames": 18
+ },
+ "stages_seen": [
+  "APPROACHING",
+  "AT_MOUTH",
+  "CALIBRATING",
+  "COMPLETE_CANDIDATE",
+  "COOLDOWN",
+  "OCCLUDED",
+  "READY"
+ ],
+ "landmark_fps": 15.0,
+ "degraded_at_end": false,
+ "extra_events": [
+  {
+   "event_id": "12935d18-fec9-5bfc-bf09-412da66200f8",
+   "decision": "uncertain",
+   "confidence": 0.48,
+   "frame_seq": 78,
+   "evidence": {
+    "depth": {
+     "depth_samples": 0.0,
+     "depth_no_contact": false
+    },
+    "objects": {
+     "object_samples": 14.0
+    },
+    "event_style": "unknown"
+   }
+  }
+ ],
+ "seconds": 60.4,
+ "trace": [
+  {
+   "t": 0.0,
+   "seq": 1,
+   "faces": 1,
+   "hands": 0,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "CALIBRATING",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.083,
+   "seq": 2,
+   "faces": 1,
+   "hands": 0,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "CALIBRATING",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.167,
+   "seq": 3,
+   "faces": 1,
+   "hands": 0,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "CALIBRATING",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.208,
+   "seq": 4,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "CALIBRATING",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.292,
+   "seq": 5,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "CALIBRATING",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.333,
+   "seq": 6,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "CALIBRATING",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.417,
+   "seq": 7,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.5,
+   "seq": 8,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.542,
+   "seq": 9,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.625,
+   "seq": 10,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.667,
+   "seq": 11,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.75,
+   "seq": 12,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.833,
+   "seq": 13,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.875,
+   "seq": 14,
+   "faces": 1,
+   "hands": 1,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 0.958,
+   "seq": 15,
+   "faces": 1,
+   "hands": 1,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.0,
+   "seq": 16,
+   "faces": 1,
+   "hands": 1,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.083,
+   "seq": 17,
+   "faces": 1,
+   "hands": 1,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.167,
+   "seq": 18,
+   "faces": 1,
+   "hands": 1,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.208,
+   "seq": 19,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.292,
+   "seq": 20,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.333,
+   "seq": 21,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.417,
+   "seq": 22,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.75,
+     "box": [
+      0.066,
+      0.0428,
+      0.0301,
+      0.1927
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.649,
+     "box": [
+      0.0929,
+      0.0729,
+      0.0294,
+      0.1774
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.644,
+     "box": [
+      0.0435,
+      0.0347,
+      0.0256,
+      0.1935
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.619,
+     "box": [
+      0.0217,
+      0.017,
+      0.0322,
+      0.1971
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.547,
+     "box": [
+      0.1157,
+      0.0703,
+      0.0296,
+      0.1809
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 1.5,
+   "seq": 23,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.542,
+   "seq": 24,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.625,
+   "seq": 25,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.667,
+   "seq": 26,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.75,
+   "seq": 27,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.833,
+   "seq": 28,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.785,
+     "box": [
+      0.3216,
+      0.5288,
+      0.0349,
+      0.1494
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.747,
+     "box": [
+      0.0661,
+      0.043,
+      0.03,
+      0.1926
+     ]
+    },
+    {
+     "label": "cup",
+     "score": 0.705,
+     "box": [
+      0.2173,
+      0.6463,
+      0.0845,
+      0.214
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.65,
+     "box": [
+      0.093,
+      0.0731,
+      0.0293,
+      0.1772
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.645,
+     "box": [
+      0.0434,
+      0.0348,
+      0.0258,
+      0.1933
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.619,
+     "box": [
+      0.0217,
+      0.0171,
+      0.0323,
+      0.197
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.551,
+     "box": [
+      0.1152,
+      0.0687,
+      0.0281,
+      0.1876
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": "cup",
+     "score": 0.705
+    },
+    {
+     "label": "bottle",
+     "score": 0.785
+    }
+   ]
+  },
+  {
+   "t": 1.875,
+   "seq": 29,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 1.958,
+   "seq": 30,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.0,
+   "seq": 31,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.803,
+     "box": [
+      0.3194,
+      0.521,
+      0.0366,
+      0.1647
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.747,
+     "box": [
+      0.0661,
+      0.0429,
+      0.03,
+      0.1926
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.65,
+     "box": [
+      0.0434,
+      0.0351,
+      0.0258,
+      0.1927
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.649,
+     "box": [
+      0.0929,
+      0.073,
+      0.0293,
+      0.1773
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.614,
+     "box": [
+      0.0217,
+      0.0171,
+      0.0323,
+      0.1973
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.552,
+     "box": [
+      0.1152,
+      0.0687,
+      0.0283,
+      0.1881
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 2.083,
+   "seq": 32,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.167,
+   "seq": 33,
+   "faces": 1,
+   "hands": 3,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.208,
+   "seq": 34,
+   "faces": 1,
+   "hands": 3,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "READY",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.791,
+     "box": [
+      0.3212,
+      0.5265,
+      0.0342,
+      0.1504
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.75,
+     "box": [
+      0.066,
+      0.0429,
+      0.0301,
+      0.1926
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.659,
+     "box": [
+      0.0929,
+      0.0731,
+      0.0293,
+      0.1772
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.654,
+     "box": [
+      0.0434,
+      0.0352,
+      0.0258,
+      0.1925
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.621,
+     "box": [
+      0.0217,
+      0.0169,
+      0.0323,
+      0.1973
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.579,
+     "box": [
+      0.1157,
+      0.0704,
+      0.0301,
+      0.1809
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 2.292,
+   "seq": 35,
+   "faces": 1,
+   "hands": 3,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "APPROACHING",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.333,
+   "seq": 36,
+   "faces": 1,
+   "hands": 3,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.417,
+   "seq": 37,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.769,
+     "box": [
+      0.3211,
+      0.5233,
+      0.0338,
+      0.1463
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.753,
+     "box": [
+      0.066,
+      0.0429,
+      0.0301,
+      0.1925
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.661,
+     "box": [
+      0.0929,
+      0.0728,
+      0.0293,
+      0.1774
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.656,
+     "box": [
+      0.0435,
+      0.0354,
+      0.0257,
+      0.1921
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.615,
+     "box": [
+      0.0217,
+      0.0168,
+      0.0322,
+      0.1972
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.567,
+     "box": [
+      0.1158,
+      0.0704,
+      0.0296,
+      0.181
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 2.5,
+   "seq": 38,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.542,
+   "seq": 39,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.625,
+   "seq": 40,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.777,
+     "box": [
+      0.3213,
+      0.5235,
+      0.0335,
+      0.146
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.762,
+     "box": [
+      0.066,
+      0.0429,
+      0.0302,
+      0.1928
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.667,
+     "box": [
+      0.093,
+      0.073,
+      0.0291,
+      0.1771
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.65,
+     "box": [
+      0.0435,
+      0.0354,
+      0.0257,
+      0.1922
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.621,
+     "box": [
+      0.0215,
+      0.0167,
+      0.0324,
+      0.1974
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.598,
+     "box": [
+      0.1157,
+      0.0702,
+      0.0296,
+      0.1812
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 2.667,
+   "seq": 41,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.75,
+   "seq": 42,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.833,
+   "seq": 43,
+   "faces": 1,
+   "hands": 3,
+   "poses": 4,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.753,
+     "box": [
+      0.0661,
+      0.0428,
+      0.0303,
+      0.1932
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.721,
+     "box": [
+      0.3227,
+      0.5265,
+      0.0307,
+      0.1405
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.665,
+     "box": [
+      0.093,
+      0.0728,
+      0.0291,
+      0.1771
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.638,
+     "box": [
+      0.0436,
+      0.0353,
+      0.0255,
+      0.1927
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.604,
+     "box": [
+      0.0215,
+      0.0168,
+      0.0325,
+      0.1974
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.579,
+     "box": [
+      0.1157,
+      0.0701,
+      0.0302,
+      0.181
+     ]
+    },
+    {
+     "label": "bowl",
+     "score": 0.504,
+     "box": [
+      0.2164,
+      0.6428,
+      0.0856,
+      0.0763
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 2.875,
+   "seq": 44,
+   "faces": 1,
+   "hands": 3,
+   "poses": 4,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 2.958,
+   "seq": 45,
+   "faces": 1,
+   "hands": 3,
+   "poses": 4,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.0,
+   "seq": 46,
+   "faces": 1,
+   "hands": 4,
+   "poses": 4,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.762,
+     "box": [
+      0.066,
+      0.0429,
+      0.0302,
+      0.1931
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.736,
+     "box": [
+      0.3216,
+      0.5236,
+      0.0323,
+      0.1463
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.673,
+     "box": [
+      0.0929,
+      0.0726,
+      0.0291,
+      0.1775
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.646,
+     "box": [
+      0.0436,
+      0.0353,
+      0.0254,
+      0.1926
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.621,
+     "box": [
+      0.0216,
+      0.017,
+      0.0325,
+      0.1974
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.583,
+     "box": [
+      0.1157,
+      0.0701,
+      0.0308,
+      0.181
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 3.083,
+   "seq": 47,
+   "faces": 1,
+   "hands": 3,
+   "poses": 4,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.167,
+   "seq": 48,
+   "faces": 1,
+   "hands": 3,
+   "poses": 4,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.208,
+   "seq": 49,
+   "faces": 1,
+   "hands": 5,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.748,
+     "box": [
+      0.0661,
+      0.0428,
+      0.0302,
+      0.1932
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.731,
+     "box": [
+      0.3208,
+      0.5237,
+      0.0333,
+      0.1482
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.654,
+     "box": [
+      0.0929,
+      0.0726,
+      0.0291,
+      0.1775
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.641,
+     "box": [
+      0.0437,
+      0.0351,
+      0.0253,
+      0.1926
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.618,
+     "box": [
+      0.0216,
+      0.0169,
+      0.0324,
+      0.1972
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.565,
+     "box": [
+      0.1157,
+      0.07,
+      0.0309,
+      0.181
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 3.292,
+   "seq": 50,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.333,
+   "seq": 51,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.417,
+   "seq": 52,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.743,
+     "box": [
+      0.0661,
+      0.0427,
+      0.0301,
+      0.193
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.726,
+     "box": [
+      0.3211,
+      0.5182,
+      0.0335,
+      0.1639
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.648,
+     "box": [
+      0.0437,
+      0.0351,
+      0.0254,
+      0.193
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.645,
+     "box": [
+      0.093,
+      0.0729,
+      0.029,
+      0.1775
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.615,
+     "box": [
+      0.0216,
+      0.0169,
+      0.0325,
+      0.1976
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.557,
+     "box": [
+      0.1156,
+      0.0702,
+      0.0297,
+      0.1811
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 3.5,
+   "seq": 53,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.542,
+   "seq": 54,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.625,
+   "seq": 55,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.756,
+     "box": [
+      0.321,
+      0.5182,
+      0.0343,
+      0.1694
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.751,
+     "box": [
+      0.066,
+      0.0427,
+      0.03,
+      0.193
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.659,
+     "box": [
+      0.0931,
+      0.0729,
+      0.029,
+      0.1777
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.65,
+     "box": [
+      0.0437,
+      0.035,
+      0.0254,
+      0.1929
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.621,
+     "box": [
+      0.0216,
+      0.0169,
+      0.0325,
+      0.1984
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.571,
+     "box": [
+      0.1156,
+      0.0701,
+      0.0296,
+      0.1818
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 3.667,
+   "seq": 56,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.75,
+   "seq": 57,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.833,
+   "seq": 58,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.745,
+     "box": [
+      0.066,
+      0.0424,
+      0.0301,
+      0.1932
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.685,
+     "box": [
+      0.3216,
+      0.5357,
+      0.0327,
+      0.1448
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.668,
+     "box": [
+      0.0922,
+      0.0602,
+      0.0291,
+      0.187
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.649,
+     "box": [
+      0.0437,
+      0.0351,
+      0.0253,
+      0.1925
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.618,
+     "box": [
+      0.0216,
+      0.017,
+      0.0324,
+      0.198
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.591,
+     "box": [
+      0.1157,
+      0.0703,
+      0.0302,
+      0.181
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 3.875,
+   "seq": 59,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 3.958,
+   "seq": 60,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.0,
+   "seq": 61,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.733,
+     "box": [
+      0.066,
+      0.0424,
+      0.0301,
+      0.1931
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.726,
+     "box": [
+      0.3207,
+      0.5364,
+      0.0336,
+      0.1369
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.661,
+     "box": [
+      0.0923,
+      0.0607,
+      0.029,
+      0.1865
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.642,
+     "box": [
+      0.0438,
+      0.0352,
+      0.0253,
+      0.1927
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.602,
+     "box": [
+      0.0215,
+      0.017,
+      0.0324,
+      0.1978
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.585,
+     "box": [
+      0.1157,
+      0.0702,
+      0.0306,
+      0.1811
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 4.083,
+   "seq": 62,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.167,
+   "seq": 63,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.208,
+   "seq": 64,
+   "faces": 1,
+   "hands": 4,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.731,
+     "box": [
+      0.0661,
+      0.0424,
+      0.0299,
+      0.1932
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.669,
+     "box": [
+      0.0922,
+      0.0612,
+      0.0291,
+      0.1861
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.655,
+     "box": [
+      0.3228,
+      0.5283,
+      0.032,
+      0.1386
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.641,
+     "box": [
+      0.0438,
+      0.0351,
+      0.0253,
+      0.1931
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.6,
+     "box": [
+      0.0216,
+      0.017,
+      0.0324,
+      0.1984
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.58,
+     "box": [
+      0.1157,
+      0.0702,
+      0.0307,
+      0.1813
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 4.292,
+   "seq": 65,
+   "faces": 1,
+   "hands": 3,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.333,
+   "seq": 66,
+   "faces": 1,
+   "hands": 3,
+   "poses": 1,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.417,
+   "seq": 67,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.744,
+     "box": [
+      0.0662,
+      0.0426,
+      0.0298,
+      0.1925
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.673,
+     "box": [
+      0.0923,
+      0.0621,
+      0.029,
+      0.1855
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.653,
+     "box": [
+      0.0437,
+      0.0355,
+      0.0254,
+      0.1923
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.613,
+     "box": [
+      0.0215,
+      0.0165,
+      0.0324,
+      0.1989
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.594,
+     "box": [
+      0.1156,
+      0.07,
+      0.0298,
+      0.1814
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.567,
+     "box": [
+      0.3231,
+      0.5248,
+      0.0328,
+      0.135
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 4.5,
+   "seq": 68,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": false,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.542,
+   "seq": 69,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.625,
+   "seq": 70,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.748,
+     "box": [
+      0.0661,
+      0.0426,
+      0.0299,
+      0.1924
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.662,
+     "box": [
+      0.0923,
+      0.062,
+      0.0291,
+      0.1854
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.66,
+     "box": [
+      0.0437,
+      0.0354,
+      0.0255,
+      0.1918
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.636,
+     "box": [
+      0.0214,
+      0.0164,
+      0.0325,
+      0.1986
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.595,
+     "box": [
+      0.1156,
+      0.0699,
+      0.0292,
+      0.1811
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 4.667,
+   "seq": 71,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.75,
+   "seq": 72,
+   "faces": 1,
+   "hands": 3,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.833,
+   "seq": 73,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.734,
+     "box": [
+      0.0662,
+      0.0424,
+      0.0298,
+      0.1927
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.655,
+     "box": [
+      0.0923,
+      0.0617,
+      0.029,
+      0.1858
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.649,
+     "box": [
+      0.0438,
+      0.0354,
+      0.0254,
+      0.1918
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.609,
+     "box": [
+      0.0215,
+      0.0165,
+      0.0325,
+      0.1984
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.574,
+     "box": [
+      0.1156,
+      0.07,
+      0.0285,
+      0.1809
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.562,
+     "box": [
+      0.3221,
+      0.5241,
+      0.0337,
+      0.1329
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 4.875,
+   "seq": 74,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 4.958,
+   "seq": 75,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.0,
+   "seq": 76,
+   "faces": 1,
+   "hands": 4,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "AT_MOUTH",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": true,
+   "depth": false,
+   "hd": null,
+   "objs": [
+    {
+     "label": "bottle",
+     "score": 0.734,
+     "box": [
+      0.0661,
+      0.0423,
+      0.0299,
+      0.1928
+     ]
+    },
+    {
+     "label": "cup",
+     "score": 0.665,
+     "box": [
+      0.2171,
+      0.6434,
+      0.0831,
+      0.1128
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.661,
+     "box": [
+      0.0923,
+      0.0619,
+      0.0291,
+      0.1857
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.645,
+     "box": [
+      0.0438,
+      0.0353,
+      0.0255,
+      0.1922
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.618,
+     "box": [
+      0.3212,
+      0.5239,
+      0.0361,
+      0.1333
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.603,
+     "box": [
+      0.0214,
+      0.0166,
+      0.0325,
+      0.1984
+     ]
+    },
+    {
+     "label": "bottle",
+     "score": 0.579,
+     "box": [
+      0.1156,
+      0.0699,
+      0.0289,
+      0.1814
+     ]
+    }
+   ],
+   "ho": [
+    {
+     "label": null
+    },
+    {
+     "label": null
+    }
+   ]
+  },
+  {
+   "t": 5.083,
+   "seq": 77,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "OCCLUDED",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.167,
+   "seq": 78,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "COMPLETE_CANDIDATE",
+   "decision": "uncertain",
+   "conf": 0.48,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.208,
+   "seq": 79,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.292,
+   "seq": 80,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.333,
+   "seq": 81,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.417,
+   "seq": 82,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.5,
+   "seq": 83,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.542,
+   "seq": 84,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.625,
+   "seq": 85,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.667,
+   "seq": 86,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.75,
+   "seq": 87,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.833,
+   "seq": 88,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.875,
+   "seq": 89,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 5.958,
+   "seq": 90,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.0,
+   "seq": 91,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.083,
+   "seq": 92,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.167,
+   "seq": 93,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.208,
+   "seq": 94,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.292,
+   "seq": 95,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.333,
+   "seq": 96,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.417,
+   "seq": 97,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.5,
+   "seq": 98,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.542,
+   "seq": 99,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.625,
+   "seq": 100,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.667,
+   "seq": 101,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.75,
+   "seq": 102,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.833,
+   "seq": 103,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.875,
+   "seq": 104,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 6.958,
+   "seq": 105,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.0,
+   "seq": 106,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.083,
+   "seq": 107,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.167,
+   "seq": 108,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 2,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.208,
+   "seq": 109,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.292,
+   "seq": 110,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.333,
+   "seq": 111,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.417,
+   "seq": 112,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": true,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.5,
+   "seq": 113,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": true,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.542,
+   "seq": 114,
+   "faces": 1,
+   "hands": 2,
+   "poses": 3,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 0,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.625,
+   "seq": 115,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.667,
+   "seq": 116,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.75,
+   "seq": 117,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.833,
+   "seq": 118,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.875,
+   "seq": 119,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  },
+  {
+   "t": 7.958,
+   "seq": 120,
+   "faces": 1,
+   "hands": 2,
+   "poses": 2,
+   "owned": true,
+   "why_not": "",
+   "owned_hands": 1,
+   "carried": false,
+   "stage": "COOLDOWN",
+   "decision": "none",
+   "conf": 0.0,
+   "mouth_open": false,
+   "hand_near_mouth": false,
+   "depth": false,
+   "hd": null,
+   "objs": null,
+   "ho": null
+  }
+ ]
+}

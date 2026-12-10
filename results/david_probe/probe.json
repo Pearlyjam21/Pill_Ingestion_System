@@ -1,0 +1,1854 @@
+{
+ "frames": [
+  {
+   "clip": "real/t_a3.mp4",
+   "t": 1.21,
+   "kind": "pill in open palm",
+   "faces": 1,
+   "hands": 5,
+   "focus_hand": 4,
+   "dav2_front": [
+    -0.7622,
+    -0.6469,
+    -0.8018,
+    -0.784,
+    0.5482
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 86,
+     "face_uncovered": 1.0,
+     "nose_vs_face": 0.195,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.36,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.899,
+       "finger_vs_face": -6.725,
+       "palm_vs_face": -5.597
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.32,
+       "matte_on_hand": 0.847,
+       "normal_coherence": 0.904,
+       "finger_vs_face": -7.304,
+       "palm_vs_face": -5.614
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.43,
+       "matte_on_hand": 0.984,
+       "normal_coherence": 0.833,
+       "finger_vs_face": -2.84,
+       "palm_vs_face": -3.283
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.11,
+       "matte_on_hand": 0.852,
+       "normal_coherence": 0.896,
+       "finger_vs_face": -7.781,
+       "palm_vs_face": -0.937
+      },
+      {
+       "index": 4,
+       "focus": true,
+       "mouth_dist_facewidths": 1.36,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.933,
+       "finger_vs_face": 2.579,
+       "palm_vs_face": 2.735
+      }
+     ],
+     "pill_px": [
+      27,
+      15
+     ],
+     "pill_matte_mean": 1.0,
+     "pill_matte_min": 1.0,
+     "pill_vs_palm_depth": -0.441,
+     "pill_normal_angle_deg": 45.7,
+     "hand_normal_angle_deg_elsewhere": [
+      14.4,
+      14.4,
+      14.4,
+      18.0,
+      16.3,
+      13.6
+     ],
+     "seconds": {
+      "matte": 1.57,
+      "depth": 2.303,
+      "normal": 2.212
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.806
+    },
+    "crop640": {
+     "face_px": 86,
+     "face_uncovered": 1.0,
+     "nose_vs_face": 0.224,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.36,
+       "matte_on_hand": 0.176,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.32,
+       "matte_on_hand": 0.141,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.43,
+       "matte_on_hand": 0.918,
+       "normal_coherence": 0.922,
+       "finger_vs_face": 1.241,
+       "palm_vs_face": 1.345
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.11,
+       "matte_on_hand": 0.856,
+       "normal_coherence": 0.861,
+       "finger_vs_face": 0.636,
+       "palm_vs_face": 0.222
+      },
+      {
+       "index": 4,
+       "focus": true,
+       "mouth_dist_facewidths": 1.36,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.944,
+       "finger_vs_face": 2.292,
+       "palm_vs_face": 2.279
+      }
+     ],
+     "pill_px": [
+      26,
+      15
+     ],
+     "pill_matte_mean": 1.0,
+     "pill_matte_min": 1.0,
+     "pill_vs_palm_depth": -0.147,
+     "pill_normal_angle_deg": 45.4,
+     "hand_normal_angle_deg_elsewhere": [
+      14.5,
+      14.2,
+      12.5,
+      14.5,
+      14.2,
+      12.5,
+      14.5,
+      14.2,
+      12.5,
+      16.3,
+      15.7,
+      13.1
+     ],
+     "seconds": {
+      "matte": 1.48,
+      "depth": 1.606,
+      "normal": 1.493
+     },
+     "input_px": [
+      252,
+      252
+     ]
+    },
+    "cropnat": {
+     "face_px": 256,
+     "face_uncovered": 1.0,
+     "nose_vs_face": 0.231,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.38,
+       "matte_on_hand": 0.492,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.34,
+       "matte_on_hand": 0.036,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.44,
+       "matte_on_hand": 0.927,
+       "normal_coherence": 0.919,
+       "finger_vs_face": 1.793,
+       "palm_vs_face": 1.851
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.12,
+       "matte_on_hand": 0.948,
+       "normal_coherence": 0.861,
+       "finger_vs_face": 0.944,
+       "palm_vs_face": 0.444
+      },
+      {
+       "index": 4,
+       "focus": true,
+       "mouth_dist_facewidths": 1.37,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.943,
+       "finger_vs_face": 2.74,
+       "palm_vs_face": 2.645
+      }
+     ],
+     "pill_px": [
+      80,
+      45
+     ],
+     "pill_matte_mean": 1.0,
+     "pill_matte_min": 1.0,
+     "pill_vs_palm_depth": -0.092,
+     "pill_normal_angle_deg": 46.1,
+     "hand_normal_angle_deg_elsewhere": [
+      15.5,
+      15.5,
+      16.1,
+      16.7
+     ],
+     "seconds": {
+      "matte": 1.03,
+      "depth": 0.967,
+      "normal": 1.018
+     },
+     "input_px": [
+      756,
+      757
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/t_w1.mp4",
+   "t": 2.14,
+   "kind": "pill in open palm",
+   "faces": 1,
+   "hands": 3,
+   "focus_hand": 0,
+   "dav2_front": [
+    0.4944,
+    -0.3421,
+    -0.6533
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 95,
+     "face_uncovered": 0.993,
+     "nose_vs_face": 0.284,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 1.12,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.815,
+       "finger_vs_face": 2.597,
+       "palm_vs_face": 2.527
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 0.9,
+       "matte_on_hand": 0.649,
+       "normal_coherence": 0.807,
+       "finger_vs_face": -0.941,
+       "palm_vs_face": -1.079
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.62,
+       "matte_on_hand": 0.011,
+       "normal_coherence": 0.0,
+       "finger_vs_face": -8.495,
+       "palm_vs_face": -8.086
+      }
+     ],
+     "pill_px": [
+      23,
+      13
+     ],
+     "pill_matte_mean": 1.0,
+     "pill_matte_min": 1.0,
+     "pill_vs_palm_depth": 0.129,
+     "pill_normal_angle_deg": 28.4,
+     "hand_normal_angle_deg_elsewhere": [
+      36.9,
+      31.5,
+      35.2,
+      30.8,
+      29.5,
+      29.4,
+      27.2,
+      33.6
+     ],
+     "seconds": {
+      "matte": 1.092,
+      "depth": 1.204,
+      "normal": 1.009
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.562
+    },
+    "crop640": {
+     "face_px": 95,
+     "face_uncovered": 0.993,
+     "nose_vs_face": 0.197,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 1.12,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.804,
+       "finger_vs_face": 2.018,
+       "palm_vs_face": 1.93
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 0.9,
+       "matte_on_hand": 0.556,
+       "normal_coherence": 0.777,
+       "finger_vs_face": -0.656,
+       "palm_vs_face": -0.804
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.62,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0
+      }
+     ],
+     "pill_px": [
+      22,
+      13
+     ],
+     "pill_matte_mean": 1.0,
+     "pill_matte_min": 1.0,
+     "pill_vs_palm_depth": -0.328,
+     "pill_normal_angle_deg": 32.0,
+     "hand_normal_angle_deg_elsewhere": [
+      42.6,
+      37.5,
+      37.9,
+      35.9,
+      28.0,
+      29.1
+     ],
+     "seconds": {
+      "matte": 0.93,
+      "depth": 0.952,
+      "normal": 0.959
+     },
+     "input_px": [
+      257,
+      257
+     ]
+    },
+    "cropnat": {
+     "face_px": 283,
+     "face_uncovered": 0.993,
+     "nose_vs_face": 0.197,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 1.12,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.813,
+       "finger_vs_face": 2.102,
+       "palm_vs_face": 2.008
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 0.91,
+       "matte_on_hand": 0.812,
+       "normal_coherence": 0.794,
+       "finger_vs_face": -0.587,
+       "palm_vs_face": -0.732
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.63,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0
+      }
+     ],
+     "pill_px": [
+      67,
+      39
+     ],
+     "pill_matte_mean": 1.0,
+     "pill_matte_min": 1.0,
+     "pill_vs_palm_depth": -0.261,
+     "pill_normal_angle_deg": 34.2,
+     "hand_normal_angle_deg_elsewhere": [
+      40.9,
+      37.8,
+      33.3,
+      33.5,
+      24.4,
+      27.9
+     ],
+     "seconds": {
+      "matte": 0.992,
+      "depth": 1.025,
+      "normal": 1.004
+     },
+     "input_px": [
+      771,
+      771
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/t_g4.mp4",
+   "t": 7.62,
+   "kind": "intake: pinch at lips",
+   "faces": 1,
+   "hands": 5,
+   "focus_hand": 4,
+   "dav2_front": [
+    -0.6903,
+    -0.7022,
+    -0.7237,
+    -0.724,
+    0.4112
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 100,
+     "face_uncovered": 0.889,
+     "nose_vs_face": 0.298,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.22,
+       "matte_on_hand": 0.995,
+       "normal_coherence": 0.822,
+       "finger_vs_face": -2.661,
+       "palm_vs_face": -2.802
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.4,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.84,
+       "finger_vs_face": -1.442,
+       "palm_vs_face": -1.628
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.3,
+       "matte_on_hand": 0.998,
+       "normal_coherence": 0.89,
+       "finger_vs_face": -4.361,
+       "palm_vs_face": -3.646
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.48,
+       "matte_on_hand": 0.999,
+       "normal_coherence": 0.868,
+       "finger_vs_face": -3.019,
+       "palm_vs_face": -3.092
+      },
+      {
+       "index": 4,
+       "focus": true,
+       "mouth_dist_facewidths": 0.12,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.883,
+       "finger_vs_face": 1.28,
+       "palm_vs_face": 1.801
+      }
+     ],
+     "seconds": {
+      "matte": 1.131,
+      "depth": 0.953,
+      "normal": 0.967
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.854
+    },
+    "crop640": {
+     "face_px": 100,
+     "face_uncovered": 0.892,
+     "nose_vs_face": 0.271,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.22,
+       "matte_on_hand": 0.196,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.4,
+       "matte_on_hand": 0.563,
+       "normal_coherence": 0.948
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.3,
+       "matte_on_hand": 0.6,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.48,
+       "matte_on_hand": 0.997,
+       "normal_coherence": 0.789,
+       "finger_vs_face": 1.617,
+       "palm_vs_face": 1.556
+      },
+      {
+       "index": 4,
+       "focus": true,
+       "mouth_dist_facewidths": 0.12,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.829,
+       "finger_vs_face": 2.13,
+       "palm_vs_face": 2.197
+      }
+     ],
+     "seconds": {
+      "matte": 0.961,
+      "depth": 0.954,
+      "normal": 0.999
+     },
+     "input_px": [
+      237,
+      238
+     ]
+    },
+    "cropnat": {
+     "face_px": 298,
+     "face_uncovered": 0.889,
+     "nose_vs_face": 0.267,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.23,
+       "matte_on_hand": 0.419,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.41,
+       "matte_on_hand": 0.528,
+       "normal_coherence": 0.922
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.32,
+       "matte_on_hand": 0.587,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.49,
+       "matte_on_hand": 0.994,
+       "normal_coherence": 0.813,
+       "finger_vs_face": 1.583,
+       "palm_vs_face": 1.551
+      },
+      {
+       "index": 4,
+       "focus": true,
+       "mouth_dist_facewidths": 0.12,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.832,
+       "finger_vs_face": 2.095,
+       "palm_vs_face": 2.128
+      }
+     ],
+     "seconds": {
+      "matte": 0.99,
+      "depth": 0.95,
+      "normal": 0.972
+     },
+     "input_px": [
+      711,
+      712
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/t_a3.mp4",
+   "t": 2.4,
+   "kind": "intake: palm to mouth",
+   "faces": 1,
+   "hands": 4,
+   "focus_hand": 3,
+   "dav2_front": [
+    -0.2779,
+    -0.3627,
+    -0.1895,
+    0.1609
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 71,
+     "face_uncovered": 0.459,
+     "nose_vs_face": 0.489,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 3.3,
+       "matte_on_hand": 0.009,
+       "normal_coherence": 0.0,
+       "finger_vs_face": -0.433,
+       "palm_vs_face": -0.298
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.68,
+       "matte_on_hand": 0.999,
+       "normal_coherence": 0.885,
+       "finger_vs_face": -0.929,
+       "palm_vs_face": -0.331
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.67,
+       "matte_on_hand": 0.042,
+       "normal_coherence": 0.0,
+       "finger_vs_face": -0.306,
+       "palm_vs_face": -0.241
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.37,
+       "matte_on_hand": 0.998,
+       "normal_coherence": 0.903,
+       "finger_vs_face": 0.519,
+       "palm_vs_face": 0.871
+      }
+     ],
+     "seconds": {
+      "matte": 0.915,
+      "depth": 0.982,
+      "normal": 1.174
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.792
+    },
+    "crop640": {
+     "face_px": 71,
+     "face_uncovered": 0.457,
+     "nose_vs_face": 0.148,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 3.3,
+       "matte_on_hand": 0.001,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.68,
+       "matte_on_hand": 0.157,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.67,
+       "matte_on_hand": 0.06,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.37,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.873,
+       "finger_vs_face": 0.669,
+       "palm_vs_face": 0.829
+      }
+     ],
+     "seconds": {
+      "matte": 0.916,
+      "depth": 0.941,
+      "normal": 0.923
+     },
+     "input_px": [
+      115,
+      115
+     ]
+    },
+    "cropnat": {
+     "face_px": 213,
+     "face_uncovered": 0.453,
+     "nose_vs_face": 0.178,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 3.3,
+       "matte_on_hand": 0.005,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.68,
+       "matte_on_hand": 0.541,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.67,
+       "matte_on_hand": 0.057,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.37,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.872,
+       "finger_vs_face": 0.699,
+       "palm_vs_face": 0.894
+      }
+     ],
+     "seconds": {
+      "matte": 0.958,
+      "depth": 0.951,
+      "normal": 1.127
+     },
+     "input_px": [
+      346,
+      346
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/t_w1.mp4",
+   "t": 2.94,
+   "kind": "intake: palm to mouth",
+   "faces": 1,
+   "hands": 5,
+   "focus_hand": 0,
+   "dav2_front": [
+    0.1509,
+    -0.0946,
+    -0.7954,
+    -0.7205,
+    -0.2355
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 98,
+     "face_uncovered": 0.77,
+     "nose_vs_face": 0.192,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.05,
+       "matte_on_hand": 0.998,
+       "normal_coherence": 0.838,
+       "finger_vs_face": 0.454,
+       "palm_vs_face": 0.629
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.01,
+       "matte_on_hand": 0.999,
+       "normal_coherence": 0.881,
+       "finger_vs_face": -1.118,
+       "palm_vs_face": -1.363
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.89,
+       "matte_on_hand": 0.252,
+       "normal_coherence": 0.908,
+       "finger_vs_face": -2.561,
+       "palm_vs_face": -2.475
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.09,
+       "matte_on_hand": 0.694,
+       "normal_coherence": 0.943,
+       "finger_vs_face": -2.16,
+       "palm_vs_face": -2.521
+      },
+      {
+       "index": 4,
+       "focus": false,
+       "mouth_dist_facewidths": 1.48,
+       "matte_on_hand": 0.996,
+       "normal_coherence": 0.874,
+       "finger_vs_face": -1.379,
+       "palm_vs_face": -1.194
+      }
+     ],
+     "seconds": {
+      "matte": 0.938,
+      "depth": 0.952,
+      "normal": 0.929
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.856
+    },
+    "crop640": {
+     "face_px": 99,
+     "face_uncovered": 0.772,
+     "nose_vs_face": 0.126,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.05,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.816,
+       "finger_vs_face": 0.641,
+       "palm_vs_face": 0.784
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.99,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.87,
+       "matte_on_hand": 0.398,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.08,
+       "matte_on_hand": 0.666,
+       "normal_coherence": 0.988
+      },
+      {
+       "index": 4,
+       "focus": false,
+       "mouth_dist_facewidths": 1.47,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0
+      }
+     ],
+     "seconds": {
+      "matte": 0.92,
+      "depth": 0.925,
+      "normal": 1.124
+     },
+     "input_px": [
+      153,
+      153
+     ]
+    },
+    "cropnat": {
+     "face_px": 294,
+     "face_uncovered": 0.766,
+     "nose_vs_face": 0.118,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.05,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.812,
+       "finger_vs_face": 0.627,
+       "palm_vs_face": 0.813
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.01,
+       "matte_on_hand": 0.003,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.89,
+       "matte_on_hand": 0.177,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 1.09,
+       "matte_on_hand": 0.404,
+       "normal_coherence": 0.976
+      },
+      {
+       "index": 4,
+       "focus": false,
+       "mouth_dist_facewidths": 1.48,
+       "matte_on_hand": 0.003,
+       "normal_coherence": 0.0
+      }
+     ],
+     "seconds": {
+      "matte": 0.955,
+      "depth": 0.954,
+      "normal": 0.575
+     },
+     "input_px": [
+      460,
+      459
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/t_g1.mp4",
+   "t": 1.952,
+   "kind": "intake: palm to mouth",
+   "faces": 1,
+   "hands": 4,
+   "focus_hand": 3,
+   "dav2_front": [
+    -0.6355,
+    -0.7187,
+    -0.7793,
+    0.1766
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 96,
+     "face_uncovered": 0.594,
+     "nose_vs_face": 0.2,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 1.74,
+       "matte_on_hand": 0.995,
+       "normal_coherence": 0.826,
+       "finger_vs_face": -2.09,
+       "palm_vs_face": -2.206
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.13,
+       "matte_on_hand": 0.96,
+       "normal_coherence": 0.814,
+       "finger_vs_face": -0.341,
+       "palm_vs_face": -0.78
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.53,
+       "matte_on_hand": 0.865,
+       "normal_coherence": 0.896,
+       "finger_vs_face": -3.648,
+       "palm_vs_face": -3.693
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.39,
+       "matte_on_hand": 0.992,
+       "normal_coherence": 0.876,
+       "finger_vs_face": 0.256,
+       "palm_vs_face": 0.789
+      }
+     ],
+     "seconds": {
+      "matte": 0.915,
+      "depth": 0.931,
+      "normal": 0.936
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.885
+    },
+    "crop640": {
+     "face_px": 97,
+     "face_uncovered": 0.598,
+     "nose_vs_face": 0.125,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 1.72,
+       "matte_on_hand": 0.923,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.12,
+       "matte_on_hand": 0.99,
+       "normal_coherence": 0.93
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.52,
+       "matte_on_hand": 0.196,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.38,
+       "matte_on_hand": 0.999,
+       "normal_coherence": 0.847,
+       "finger_vs_face": 0.807,
+       "palm_vs_face": 0.859
+      }
+     ],
+     "seconds": {
+      "matte": 0.975,
+      "depth": 1.048,
+      "normal": 0.934
+     },
+     "input_px": [
+      156,
+      156
+     ]
+    },
+    "cropnat": {
+     "face_px": 287,
+     "face_uncovered": 0.591,
+     "nose_vs_face": 0.123,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 1.75,
+       "matte_on_hand": 0.862,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.13,
+       "matte_on_hand": 0.957,
+       "normal_coherence": 0.899
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 1.54,
+       "matte_on_hand": 0.177,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.39,
+       "matte_on_hand": 0.998,
+       "normal_coherence": 0.853,
+       "finger_vs_face": 0.796,
+       "palm_vs_face": 0.839
+      }
+     ],
+     "seconds": {
+      "matte": 0.933,
+      "depth": 0.913,
+      "normal": 0.954
+     },
+     "input_px": [
+      467,
+      466
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/t_a1.mp4",
+   "t": 1.76,
+   "kind": "intake: palm to mouth",
+   "faces": 1,
+   "hands": 4,
+   "focus_hand": 3,
+   "dav2_front": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 75,
+     "face_uncovered": 0.433,
+     "nose_vs_face": 0.395,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.37,
+       "matte_on_hand": 0.943,
+       "normal_coherence": 0.937,
+       "finger_vs_face": -1.953,
+       "palm_vs_face": -1.957
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.49,
+       "matte_on_hand": 0.002,
+       "normal_coherence": 0.0,
+       "finger_vs_face": -1.865,
+       "palm_vs_face": -1.959
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 3.09,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0,
+       "finger_vs_face": -2.094,
+       "palm_vs_face": -1.988
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.48,
+       "matte_on_hand": 0.993,
+       "normal_coherence": 0.875,
+       "finger_vs_face": 0.336,
+       "palm_vs_face": 0.859
+      }
+     ],
+     "seconds": {
+      "matte": 0.958,
+      "depth": 0.937,
+      "normal": 0.952
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.725
+    },
+    "crop640": {
+     "face_px": 76,
+     "face_uncovered": 0.445,
+     "nose_vs_face": 0.188,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.33,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.47,
+       "matte_on_hand": 0.075,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 3.05,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.47,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.86,
+       "finger_vs_face": 0.607,
+       "palm_vs_face": 0.741
+      }
+     ],
+     "seconds": {
+      "matte": 0.94,
+      "depth": 1.114,
+      "normal": 0.941
+     },
+     "input_px": [
+      120,
+      121
+     ]
+    },
+    "cropnat": {
+     "face_px": 225,
+     "face_uncovered": 0.425,
+     "nose_vs_face": 0.181,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.37,
+       "matte_on_hand": 0.012,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.49,
+       "matte_on_hand": 0.085,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 3.09,
+       "matte_on_hand": 0.006,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.48,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.858,
+       "finger_vs_face": 0.673,
+       "palm_vs_face": 0.805
+      }
+     ],
+     "seconds": {
+      "matte": 0.94,
+      "depth": 0.975,
+      "normal": 0.999
+     },
+     "input_px": [
+      361,
+      361
+     ]
+    }
+   }
+  },
+  {
+   "clip": "f_canva1.mp4",
+   "t": 2.0,
+   "kind": "no intake: cough behind hand",
+   "faces": 1,
+   "hands": 2,
+   "focus_hand": 1,
+   "dav2_front": [
+    -0.5466,
+    0.0715
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 93,
+     "face_uncovered": 0.705,
+     "nose_vs_face": 1.105,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 1.83,
+       "matte_on_hand": 0.996,
+       "normal_coherence": 0.872,
+       "finger_vs_face": -7.869,
+       "palm_vs_face": -7.68
+      },
+      {
+       "index": 1,
+       "focus": true,
+       "mouth_dist_facewidths": 0.22,
+       "matte_on_hand": 0.923,
+       "normal_coherence": 0.887,
+       "finger_vs_face": 1.388,
+       "palm_vs_face": 1.676
+      }
+     ],
+     "seconds": {
+      "matte": 0.942,
+      "depth": 0.975,
+      "normal": 0.978
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.653
+    },
+    "crop640": {
+     "face_px": 93,
+     "face_uncovered": 0.707,
+     "nose_vs_face": 1.7,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 1.83,
+       "matte_on_hand": 0.232,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": true,
+       "mouth_dist_facewidths": 0.22,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.861,
+       "finger_vs_face": 1.874,
+       "palm_vs_face": 1.966
+      }
+     ],
+     "seconds": {
+      "matte": 1.089,
+      "depth": 0.631,
+      "normal": 0.943
+     },
+     "input_px": [
+      183,
+      183
+     ]
+    },
+    "cropnat": {
+     "face_px": 185,
+     "face_uncovered": 0.703,
+     "nose_vs_face": 1.692,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 1.84,
+       "matte_on_hand": 0.258,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": true,
+       "mouth_dist_facewidths": 0.22,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.866,
+       "finger_vs_face": 1.849,
+       "palm_vs_face": 1.974
+      }
+     ],
+     "seconds": {
+      "matte": 0.952,
+      "depth": 0.95,
+      "normal": 0.932
+     },
+     "input_px": [
+      366,
+      367
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/f_w1.mp4",
+   "t": 4.36,
+   "kind": "no intake: phone at cheek",
+   "faces": 1,
+   "hands": 2,
+   "focus_hand": 0,
+   "dav2_front": [
+    0.2213,
+    -0.2085
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 89,
+     "face_uncovered": 0.917,
+     "nose_vs_face": 0.294,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.6,
+       "matte_on_hand": 0.998,
+       "normal_coherence": 0.857,
+       "finger_vs_face": 1.827,
+       "palm_vs_face": 2.022
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.7,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.902,
+       "finger_vs_face": -9.563,
+       "palm_vs_face": -9.245
+      }
+     ],
+     "seconds": {
+      "matte": 0.966,
+      "depth": 0.983,
+      "normal": 0.962
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.751
+    },
+    "crop640": {
+     "face_px": 89,
+     "face_uncovered": 0.914,
+     "nose_vs_face": 0.267,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.6,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.808,
+       "finger_vs_face": 1.91,
+       "palm_vs_face": 2.017
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.7,
+       "matte_on_hand": 0.183,
+       "normal_coherence": 0.0
+      }
+     ],
+     "seconds": {
+      "matte": 0.927,
+      "depth": 0.962,
+      "normal": 0.959
+     },
+     "input_px": [
+      179,
+      179
+     ]
+    },
+    "cropnat": {
+     "face_px": 265,
+     "face_uncovered": 0.915,
+     "nose_vs_face": 0.292,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.6,
+       "matte_on_hand": 0.993,
+       "normal_coherence": 0.805,
+       "finger_vs_face": 2.071,
+       "palm_vs_face": 2.21
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 1.71,
+       "matte_on_hand": 0.103,
+       "normal_coherence": 0.0
+      }
+     ],
+     "seconds": {
+      "matte": 0.954,
+      "depth": 0.951,
+      "normal": 0.936
+     },
+     "input_px": [
+      536,
+      536
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/f_w2.mp4",
+   "t": 2.02,
+   "kind": "no intake: laugh, hand over mouth",
+   "faces": 1,
+   "hands": 4,
+   "focus_hand": 0,
+   "dav2_front": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 76,
+     "face_uncovered": 0.373,
+     "nose_vs_face": 0.07,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.27,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.95,
+       "finger_vs_face": 0.05,
+       "palm_vs_face": 0.622
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 3.35,
+       "matte_on_hand": 0.964,
+       "normal_coherence": 0.901,
+       "finger_vs_face": -17.46,
+       "palm_vs_face": -14.402
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.79,
+       "matte_on_hand": 0.993,
+       "normal_coherence": 0.947,
+       "finger_vs_face": -13.819,
+       "palm_vs_face": -13.219
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 2.12,
+       "matte_on_hand": 0.973,
+       "normal_coherence": 0.913,
+       "finger_vs_face": -13.302,
+       "palm_vs_face": -13.68
+      }
+     ],
+     "seconds": {
+      "matte": 0.929,
+      "depth": 0.94,
+      "normal": 0.919
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.639
+    },
+    "crop640": {
+     "face_px": 77,
+     "face_uncovered": 0.32,
+     "nose_vs_face": 0.338,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.26,
+       "matte_on_hand": 0.956,
+       "normal_coherence": 0.94,
+       "finger_vs_face": 0.335,
+       "palm_vs_face": 0.83
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 3.31,
+       "matte_on_hand": 0.027,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.75,
+       "matte_on_hand": 0.0,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 2.09,
+       "matte_on_hand": 0.065,
+       "normal_coherence": 0.0
+      }
+     ],
+     "seconds": {
+      "matte": 0.946,
+      "depth": 0.94,
+      "normal": 0.938
+     },
+     "input_px": [
+      110,
+      110
+     ]
+    },
+    "cropnat": {
+     "face_px": 229,
+     "face_uncovered": 0.369,
+     "nose_vs_face": 0.213,
+     "hands": [
+      {
+       "index": 0,
+       "focus": true,
+       "mouth_dist_facewidths": 0.27,
+       "matte_on_hand": 0.994,
+       "normal_coherence": 0.934,
+       "finger_vs_face": 0.173,
+       "palm_vs_face": 0.756
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 3.34,
+       "matte_on_hand": 0.001,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.78,
+       "matte_on_hand": 0.002,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": false,
+       "mouth_dist_facewidths": 2.11,
+       "matte_on_hand": 0.003,
+       "normal_coherence": 0.0
+      }
+     ],
+     "seconds": {
+      "matte": 0.948,
+      "depth": 0.921,
+      "normal": 0.932
+     },
+     "input_px": [
+      329,
+      330
+     ]
+    }
+   }
+  },
+  {
+   "clip": "real/f_g3.mp4",
+   "t": 3.27,
+   "kind": "no intake: yawn, hand by face",
+   "faces": 1,
+   "hands": 4,
+   "focus_hand": 3,
+   "dav2_front": [
+    -0.5941,
+    -0.4914,
+    -0.494,
+    -0.3808
+   ],
+   "variants": {
+    "full640": {
+     "face_px": 82,
+     "face_uncovered": 0.943,
+     "nose_vs_face": 0.213,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.08,
+       "matte_on_hand": 0.978,
+       "normal_coherence": 0.841,
+       "finger_vs_face": -7.688,
+       "palm_vs_face": -7.127
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.28,
+       "matte_on_hand": 0.796,
+       "normal_coherence": 0.859,
+       "finger_vs_face": 0.161,
+       "palm_vs_face": 0.256
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.22,
+       "matte_on_hand": 0.763,
+       "normal_coherence": 0.889,
+       "finger_vs_face": -0.019,
+       "palm_vs_face": -0.175
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.86,
+       "matte_on_hand": 1.0,
+       "normal_coherence": 0.881,
+       "finger_vs_face": 1.713,
+       "palm_vs_face": 2.038
+      }
+     ],
+     "seconds": {
+      "matte": 0.942,
+      "depth": 0.925,
+      "normal": 0.926
+     },
+     "input_px": [
+      360,
+      640
+     ],
+     "corr_dav2": 0.769
+    },
+    "crop640": {
+     "face_px": 82,
+     "face_uncovered": 0.95,
+     "nose_vs_face": 0.336,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.08,
+       "matte_on_hand": 0.002,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.28,
+       "matte_on_hand": 0.002,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.22,
+       "matte_on_hand": 0.018,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.86,
+       "matte_on_hand": 0.999,
+       "normal_coherence": 0.858,
+       "finger_vs_face": 1.725,
+       "palm_vs_face": 1.969
+      }
+     ],
+     "seconds": {
+      "matte": 0.931,
+      "depth": 0.94,
+      "normal": 0.936
+     },
+     "input_px": [
+      186,
+      186
+     ]
+    },
+    "cropnat": {
+     "face_px": 244,
+     "face_uncovered": 0.95,
+     "nose_vs_face": 0.341,
+     "hands": [
+      {
+       "index": 0,
+       "focus": false,
+       "mouth_dist_facewidths": 2.1,
+       "matte_on_hand": 0.018,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 1,
+       "focus": false,
+       "mouth_dist_facewidths": 2.3,
+       "matte_on_hand": 0.005,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 2,
+       "focus": false,
+       "mouth_dist_facewidths": 2.24,
+       "matte_on_hand": 0.015,
+       "normal_coherence": 0.0
+      },
+      {
+       "index": 3,
+       "focus": true,
+       "mouth_dist_facewidths": 0.87,
+       "matte_on_hand": 0.999,
+       "normal_coherence": 0.856,
+       "finger_vs_face": 1.988,
+       "palm_vs_face": 2.081
+      }
+     ],
+     "seconds": {
+      "matte": 0.921,
+      "depth": 0.918,
+      "normal": 0.919
+     },
+     "input_px": [
+      557,
+      557
+     ]
+    }
+   }
+  }
+ ],
+ "timing": {
+  "david_base_matte_4_threads_s": 1.823,
+  "david_base_depth_4_threads_s": 1.872,
+  "david_base_normal_4_threads_s": 1.758,
+  "david_base_matte_16_threads_s": 0.972,
+  "david_base_depth_16_threads_s": 0.938,
+  "david_base_normal_16_threads_s": 0.963,
+  "dav2_small_server_setting_s": 0.122
+ }
+}

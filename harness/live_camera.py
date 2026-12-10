@@ -10,7 +10,13 @@ results/panels/live_<time>.jpg, r resets the detector session on the server.
   python harness/live_camera.py                     # webcam 0 at up to 30 fps, panels every 2nd frame
   python harness/live_camera.py --source 1          # another camera
   python harness/live_camera.py --source clip.mp4   # a file as the camera
+  python harness/live_camera.py --reachy reachy-mini.local   # Reachy Mini's camera, streamed to this laptop
   python harness/live_camera.py --headless --seconds 10 --save results/panels/live_test.jpg   # no window
+
+--reachy reads the robot's MJPEG stream (medcare_reachy/live_view.py, served once "Stream the camera to the
+laptop's live viewer" is ticked on the robot's settings page); every model runs here. The robot's camera daemon
+gives apps 10 fps, so that is the rate on Reachy (15 after the robot repo's tools/deploy_to_robot.py
+--camera-ipc-fps 15 and a daemon restart).
 """
 import argparse
 import os
@@ -184,16 +190,23 @@ def main():
     parser.add_argument("--save", default="", help="headless: write the last composite here")
     parser.add_argument("--scale", type=float, default=0.8, help="window scale of the 1920x720 composite")
     parser.add_argument("--repo", default="C:/medcareai/MedAiCarePlus", help="the server repo, for starting the container")
+    parser.add_argument("--reachy", default="", help="Reachy Mini's host name or address: its camera instead of --source")
     args = parser.parse_args()
 
+    if args.reachy:
+        args.source = f"http://{args.reachy}:8042/api/live/stream.mjpg"
     source = int(args.source) if args.source.isdigit() else args.source
     capture = cv2.VideoCapture(source, cv2.CAP_DSHOW) if isinstance(source, int) and os.name == "nt" else cv2.VideoCapture(source)
     if not capture.isOpened():
+        if args.reachy:
+            sys.exit(f"cannot open Reachy's camera stream at {args.source}: is the robot on, the MedCare Reachy app "
+                     f"running, and 'Stream the camera to the laptop's live viewer' ticked on its settings page?")
         sys.exit(f"cannot open camera/source {args.source}")
     if isinstance(source, int):
         capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
         capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-    is_file = not isinstance(source, int)
+    # A network stream is a live camera (paced by the wall clock, dropping frames when busy), not a file.
+    is_file = not isinstance(source, int) and not source.startswith(("http://", "https://", "rtsp://"))
     file_fps = capture.get(cv2.CAP_PROP_FPS) if is_file else 0.0
     ensure_server(args.server, args.repo)
     requests.post(f"{args.server}/reset", timeout=5)

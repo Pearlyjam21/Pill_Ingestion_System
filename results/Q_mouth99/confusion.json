@@ -1,0 +1,249 @@
+{
+ "run": "Q_mouth99",
+ "errors": [],
+ "all": {
+  "clips": 99,
+  "tp": 37,
+  "fn": 23,
+  "fp": 11,
+  "tn": 28,
+  "accuracy": 0.657,
+  "recall": 0.617,
+  "specificity": 0.718,
+  "precision": 0.771,
+  "false_auto_logs": 0,
+  "three_way": {
+   "took": {
+    "confirmed": 5,
+    "uncertain": 32,
+    "none": 23
+   },
+   "not_taken": {
+    "confirmed": 0,
+    "uncertain": 11,
+    "none": 28
+   }
+  }
+ },
+ "normal": {
+  "clips": 33,
+  "tp": 13,
+  "fn": 7,
+  "fp": 3,
+  "tn": 10,
+  "accuracy": 0.697,
+  "recall": 0.65,
+  "specificity": 0.769,
+  "precision": 0.812,
+  "false_auto_logs": 0,
+  "three_way": {
+   "took": {
+    "confirmed": 1,
+    "uncertain": 12,
+    "none": 7
+   },
+   "not_taken": {
+    "confirmed": 0,
+    "uncertain": 3,
+    "none": 10
+   }
+  }
+ },
+ "dark": {
+  "clips": 33,
+  "tp": 12,
+  "fn": 8,
+  "fp": 5,
+  "tn": 8,
+  "accuracy": 0.606,
+  "recall": 0.6,
+  "specificity": 0.615,
+  "precision": 0.706,
+  "false_auto_logs": 0,
+  "three_way": {
+   "took": {
+    "confirmed": 2,
+    "uncertain": 10,
+    "none": 8
+   },
+   "not_taken": {
+    "confirmed": 0,
+    "uncertain": 5,
+    "none": 8
+   }
+  }
+ },
+ "bright": {
+  "clips": 33,
+  "tp": 12,
+  "fn": 8,
+  "fp": 3,
+  "tn": 10,
+  "accuracy": 0.667,
+  "recall": 0.6,
+  "specificity": 0.769,
+  "precision": 0.8,
+  "false_auto_logs": 0,
+  "three_way": {
+   "took": {
+    "confirmed": 2,
+    "uncertain": 10,
+    "none": 8
+   },
+   "not_taken": {
+    "confirmed": 0,
+    "uncertain": 3,
+    "none": 10
+   }
+  }
+ },
+ "real": {
+  "clips": 60,
+  "tp": 25,
+  "fn": 8,
+  "fp": 10,
+  "tn": 17,
+  "accuracy": 0.7,
+  "recall": 0.758,
+  "specificity": 0.63,
+  "precision": 0.714,
+  "false_auto_logs": 0,
+  "three_way": {
+   "took": {
+    "confirmed": 3,
+    "uncertain": 22,
+    "none": 8
+   },
+   "not_taken": {
+    "confirmed": 0,
+    "uncertain": 10,
+    "none": 17
+   }
+  }
+ },
+ "stock": {
+  "clips": 39,
+  "tp": 12,
+  "fn": 15,
+  "fp": 1,
+  "tn": 11,
+  "accuracy": 0.59,
+  "recall": 0.444,
+  "specificity": 0.917,
+  "precision": 0.923,
+  "false_auto_logs": 0,
+  "three_way": {
+   "took": {
+    "confirmed": 2,
+    "uncertain": 10,
+    "none": 15
+   },
+   "not_taken": {
+    "confirmed": 0,
+    "uncertain": 1,
+    "none": 11
+   }
+  }
+ },
+ "verdicts": {
+  "f_canva1.mp4": "none",
+  "f_canva2.mp4": "none",
+  "f_canva3.mp4": "none",
+  "f_canva4.mp4": "none",
+  "lighting/bright/f_canva1.mp4": "none",
+  "lighting/bright/f_canva2.mp4": "none",
+  "lighting/bright/f_canva3.mp4": "none",
+  "lighting/bright/f_canva4.mp4": "uncertain",
+  "lighting/bright/real/1_a2.mp4": "uncertain",
+  "lighting/bright/real/f_a1.mp4": "none",
+  "lighting/bright/real/f_a2.mp4": "none",
+  "lighting/bright/real/f_a3.mp4": "none",
+  "lighting/bright/real/f_g1.mp4": "none",
+  "lighting/bright/real/f_g2.mp4": "none",
+  "lighting/bright/real/f_g3.mp4": "uncertain",
+  "lighting/bright/real/f_w1.mp4": "uncertain",
+  "lighting/bright/real/f_w2.mp4": "none",
+  "lighting/bright/real/f_w3.mp4": "none",
+  "lighting/bright/real/t_a1.mp4": "none",
+  "lighting/bright/real/t_a3.mp4": "uncertain",
+  "lighting/bright/real/t_a4.mp4": "none",
+  "lighting/bright/real/t_g1.mp4": "none",
+  "lighting/bright/real/t_g2.mp4": "uncertain",
+  "lighting/bright/real/t_g3.mp4": "uncertain",
+  "lighting/bright/real/t_g4.mp4": "confirmed",
+  "lighting/bright/real/t_w1.mp4": "uncertain",
+  "lighting/bright/real/t_w2.mp4": "uncertain",
+  "lighting/bright/real/t_w3.mp4": "uncertain",
+  "lighting/bright/t_canva1.mp4": "uncertain",
+  "lighting/bright/t_canva2.mp4": "none",
+  "lighting/bright/t_canva3.mp4": "confirmed",
+  "lighting/bright/t_canva4.mp4": "uncertain",
+  "lighting/bright/t_canva5.mp4": "none",
+  "lighting/bright/t_canva6.mp4": "none",
+  "lighting/bright/t_canva7.mp4": "none",
+  "lighting/bright/t_canva8.mp4": "uncertain",
+  "lighting/bright/t_google1.mp4": "none",
+  "lighting/dark/f_canva1.mp4": "none",
+  "lighting/dark/f_canva2.mp4": "none",
+  "lighting/dark/f_canva3.mp4": "none",
+  "lighting/dark/f_canva4.mp4": "none",
+  "lighting/dark/real/1_a2.mp4": "uncertain",
+  "lighting/dark/real/f_a1.mp4": "none",
+  "lighting/dark/real/f_a2.mp4": "none",
+  "lighting/dark/real/f_a3.mp4": "uncertain",
+  "lighting/dark/real/f_g1.mp4": "none",
+  "lighting/dark/real/f_g2.mp4": "none",
+  "lighting/dark/real/f_g3.mp4": "uncertain",
+  "lighting/dark/real/f_w1.mp4": "uncertain",
+  "lighting/dark/real/f_w2.mp4": "uncertain",
+  "lighting/dark/real/f_w3.mp4": "uncertain",
+  "lighting/dark/real/t_a1.mp4": "none",
+  "lighting/dark/real/t_a3.mp4": "uncertain",
+  "lighting/dark/real/t_a4.mp4": "uncertain",
+  "lighting/dark/real/t_g1.mp4": "none",
+  "lighting/dark/real/t_g2.mp4": "none",
+  "lighting/dark/real/t_g3.mp4": "uncertain",
+  "lighting/dark/real/t_g4.mp4": "confirmed",
+  "lighting/dark/real/t_w1.mp4": "uncertain",
+  "lighting/dark/real/t_w2.mp4": "uncertain",
+  "lighting/dark/real/t_w3.mp4": "uncertain",
+  "lighting/dark/t_canva1.mp4": "uncertain",
+  "lighting/dark/t_canva2.mp4": "none",
+  "lighting/dark/t_canva3.mp4": "uncertain",
+  "lighting/dark/t_canva4.mp4": "confirmed",
+  "lighting/dark/t_canva5.mp4": "none",
+  "lighting/dark/t_canva6.mp4": "none",
+  "lighting/dark/t_canva7.mp4": "none",
+  "lighting/dark/t_canva8.mp4": "uncertain",
+  "lighting/dark/t_google1.mp4": "none",
+  "real/1_a2.mp4": "uncertain",
+  "real/f_a1.mp4": "none",
+  "real/f_a2.mp4": "none",
+  "real/f_a3.mp4": "none",
+  "real/f_g1.mp4": "none",
+  "real/f_g2.mp4": "none",
+  "real/f_g3.mp4": "uncertain",
+  "real/f_w1.mp4": "uncertain",
+  "real/f_w2.mp4": "uncertain",
+  "real/f_w3.mp4": "none",
+  "real/t_a1.mp4": "none",
+  "real/t_a3.mp4": "uncertain",
+  "real/t_a4.mp4": "uncertain",
+  "real/t_g1.mp4": "none",
+  "real/t_g2.mp4": "uncertain",
+  "real/t_g3.mp4": "uncertain",
+  "real/t_g4.mp4": "confirmed",
+  "real/t_w1.mp4": "uncertain",
+  "real/t_w2.mp4": "uncertain",
+  "real/t_w3.mp4": "uncertain",
+  "t_canva1.mp4": "uncertain",
+  "t_canva2.mp4": "none",
+  "t_canva3.mp4": "uncertain",
+  "t_canva4.mp4": "uncertain",
+  "t_canva5.mp4": "none",
+  "t_canva6.mp4": "none",
+  "t_canva7.mp4": "none",
+  "t_canva8.mp4": "uncertain",
+  "t_google1.mp4": "none"
+ }
+}

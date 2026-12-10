@@ -11,7 +11,7 @@ sys.path.insert(0, "/src")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # depth_frame, under python -I
 os.environ.setdefault("LANDMARK_MODEL_DIR", "/src/models/landmarks")
 os.environ.setdefault("DEPTH_MODEL_PATH", "/nonexistent/depth.onnx")
-os.environ.setdefault("OBJECT_MODEL_PATH", "/src/models/objects/yolox_s.onnx")
+os.environ.setdefault("OBJECT_MODEL_PATH", "/work/models/objects/yolox_s.onnx")
 os.environ.setdefault("OBJECT_EVERY", "1")
 
 import cv2  # noqa: E402

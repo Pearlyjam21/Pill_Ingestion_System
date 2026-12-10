@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, "/src")
 os.environ.setdefault("LANDMARK_MODEL_DIR", "/src/models/landmarks")
-os.environ.setdefault("DEPTH_MODEL_PATH", "/src/models/depth/depth_anything_v2_small.onnx")
+os.environ.setdefault("DEPTH_MODEL_PATH", "/work/models/depth/model.onnx")
 os.environ.setdefault("DEPTH_EVERY", "1")
 
 import av  # noqa: E402

@@ -1,31 +1,42 @@
 """Live inference server: a camera frame in, the six-panel view out, as fast as the models allow.
 
-Runs inside the medcareai2-app image (it has every model) and listens on port 8765. A client (live_camera.py on
+Runs inside the medcareai2-app image and listens on port 8765; the depth and object models are read from
+/work/models (C:\\pilldetector\\models), since the server repo now holds them out. A client (live_camera.py on
 the host, which can reach the webcam) POSTs JPEG frames with their capture time; the server runs the real
 landmark engine, the hand-to-body rule with its memory, the intake detector and the policy, exactly as
 run_intake_eval.py does (identity stand-in: the largest face is the verified patient), and returns the six panels
-as one JPEG. The depth model and the object detector run on the engine's own cadence (every DEPTH_EVERY /
-OBJECT_EVERY frames while a hand is near a face); panels 3 and 4 show their latest result with its age, so the
-frame rate is the landmark engine's (about 30 ms a frame on this laptop), with a 200 ms hitch on the frames that
-also run the two heavy models.
+as one JPEG.
+
+Four things keep it fast in a crowd. Each tracker's landmark runs for the faces / hands / bodies it follows go
+out together instead of one after another (the same landmarks, one run's wait instead of one per person). The
+people at the back are not followed (Focus: faces much smaller than the patient's, hands and bodies out of the
+patient's reach; LIVE_FOCUS=0 follows everyone). The depth model and the object detector run in background threads, only while the patient's hand is near the
+patient's face (depth also every IDLE_EVERY s with just a face in view, for panel 3). And depth sees a square crop
+around the patient's face, not the whole frame: the face and hand get three times the pixels for less work, and
+the people and clutter behind are left out. Each background result is read with the landmarks of the frame it
+was made from and handed once to the next frame's matching hand (one reading per run, as on the server), never
+an old map sampled where the hand is now.
 
   docker run --rm -p 8765:8765 -v C:/medcareai/MedAiCarePlus:/src:ro -v C:/pilldetector:/work -w /work/harness \
     --entrypoint python medcareai2-app -I -B /work/harness/live_server.py
 """
 import asyncio
 import io
+import math
 import os
 import sys
 import threading
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 
 sys.path.insert(0, "/src")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("INTAKE_V1_COLLECT", "0")
 os.environ.setdefault("LANDMARK_MODEL_DIR", "/src/models/landmarks")
-os.environ.setdefault("DEPTH_MODEL_PATH", "/src/models/depth/depth_anything_v2_small.onnx")
-os.environ.setdefault("OBJECT_MODEL_PATH", "/src/models/objects/yolox_s.onnx")
+os.environ.setdefault("DEPTH_MODEL_PATH", "/work/models/depth/model.onnx")
+os.environ.setdefault("OBJECT_MODEL_PATH", "/work/models/objects/yolox_s.onnx")
 # The engine's own depth / object cadence is off here: this server runs both models in background threads
 # (Background, below) and attaches their latest result to the current frame, so the frame loop never waits for
 # them. 100000 means "never" while the models stay loaded.
@@ -53,42 +64,173 @@ RANK = {"none": 0, "uncertain": 1, "confirmed": 2}
 # gesture would do. Viewer only: the server's behaviour is unchanged.
 REARM_SECONDS = 2.0
 EVENT_DIR = os.environ.get("LIVE_EVENT_DIR", "/work/results/panels/live_events")
+DEPTH_SIDE = int(os.environ.get("LIVE_DEPTH_SIDE", "196"))   # the depth crop's input side, a multiple of 14
+CROP_FACES = 2.6        # the depth crop's side in face sizes: the face, a hand at the mouth, and room around them
+NEAR_EVERY = 0.3        # seconds between depth / object runs while the patient's hand is near the face
+IDLE_EVERY = 2.0        # seconds between depth runs with only a face in view (panel 3 stays current)
+# People at the back (Focus): faces smaller than FACE_KEEP of the patient's are not followed, nor hands and bodies
+# farther than REACH_ZONE of the patient's shoulder widths from the patient's shoulders. LIVE_FOCUS=0 follows all.
+FOCUS = os.environ.get("LIVE_FOCUS", "1") != "0"
+FACE_KEEP = 0.7
+REACH_ZONE = 3.5
 
 
 class Background(threading.Thread):
-    """Runs a model on the newest frame handed to it, over and over, in its own thread (ONNX Runtime releases the
-    GIL, so this overlaps the frame loop). `result` is the latest output and `age()` how old it is; frames that
-    arrive while it is busy are skipped, so it never falls behind."""
+    """Runs a model job in its own thread (ONNX Runtime releases the GIL, so this overlaps the frame loop). The frame
+    loop hands it a job only when `due`: idle, and the last run started at least `interval` ago. `result` is the
+    latest output and `age()` how old it is; `take()` returns a new result once, to the first frame after it."""
 
-    def __init__(self, name, method, min_interval=0.4):
+    def __init__(self, name, method):
         super().__init__(daemon=True, name=name)
-        self.method, self.min_interval = method, min_interval   # at most one run per min_interval: the models
-        self.result, self.at = None, None                        # share the CPU with the landmark engine
-        self._image, self._wake = None, threading.Event()
+        self.method = method
+        self.result, self.at, self.started = None, None, -math.inf
+        self._job, self._busy, self._fresh = None, False, False
+        self._wake = threading.Event()
         self.start()
 
-    def submit(self, image):
-        self._image = image
+    def due(self, interval):
+        return not self._busy and time.monotonic() - self.started >= interval
+
+    def submit(self, *job):
+        self._busy, self._job, self.started = True, job, time.monotonic()
         self._wake.set()
+
+    def take(self):
+        if not self._fresh:
+            return None
+        self._fresh = False
+        return self.result
 
     def run(self):
         while True:
             self._wake.wait()
             self._wake.clear()
-            image = self._image
-            if image is None:
-                continue
-            started = time.monotonic()
             try:
-                result = self.method(image)
+                result = self.method(*self._job)
             except Exception as exc:        # a failed run must not kill the thread
                 print(f"{self.name} failed: {exc}", flush=True)
-                continue
-            self.result, self.at = result, time.monotonic()
-            time.sleep(max(0.0, self.min_interval - (time.monotonic() - started)))
+            else:
+                self.result, self.at, self._fresh = result, time.monotonic(), True
+            finally:
+                self._busy = False
 
     def age(self):
         return None if self.at is None else time.monotonic() - self.at
+
+
+class Focus:
+    """Where the patient was on the last frame, so the trackers can skip the people at the back. Only the patient's
+    face is used (size survey 9 Nov, 33 clips: other faces are a median 0.49 of the patient's, 96 % below 0.7), so
+    faces below FACE_KEEP of it are not followed. Only a hand within reach of the patient's wrist can be the
+    patient's, and only a body near such a hand can be its rival, so hands and bodies whose box lies farther than
+    REACH_ZONE shoulder widths from the patient's shoulders are not followed either. (Hand size does not tell the
+    patient's hands from others', and a body within reach must stay: it is the rival that keeps its hands from
+    being counted as the patient's.) Unknown (no patient face, or no body matched to it) skips nothing."""
+
+    def __init__(self):
+        self.face = self.centre = self.reach = None
+
+    def update(self, face_roi, owned, poses):
+        self.face = None if face_roi is None else max(face_roi.width, face_roi.height)
+        self.centre = self.reach = None
+        if owned is not None and owned.get("shoulders") is not None and owned.get("pose_index") is not None:
+            (ax, ay), (bx, by) = poses[owned["pose_index"]]["shoulders"]
+            self.centre = (owned["shoulders"][0] * W, owned["shoulders"][1] * H)
+            self.reach = REACH_ZONE * math.hypot((ax - bx) * W, (ay - by) * H)
+
+    def keep(self, name, roi):
+        if not FOCUS:
+            return True
+        if name == "face":
+            return self.face is None or max(roi.width, roi.height) >= FACE_KEEP * self.face
+        if self.centre is None:
+            return True
+        x0, y0, x1, y1 = roi.bounds()
+        dx = max(x0 - self.centre[0], 0.0, self.centre[0] - x1)
+        dy = max(y0 - self.centre[1], 0.0, self.centre[1] - y1)
+        return math.hypot(dx, dy) <= self.reach
+
+
+def parallel_trackers(engine, pool, focus):
+    """Each tracker runs its landmark model once per face / hand / body it follows, one after another. Here the runs
+    for the ones it already follows go out to `pool` together, so a crowd costs about one run's wait, not one per
+    person, and the ones `focus` says are at the back are not followed at all (neither kept nor newly detected).
+    The same model on the same crops gives the same landmarks; the engine's own step still decides everything else
+    (when to detect, presence, merging two crops that found the same person)."""
+    for name, tracker in engine.trackers.items():
+        keep = partial(focus.keep, name)
+        tracker.detect = partial(_kept, tracker.detect, keep)
+        tracker.step = partial(_parallel_step, tracker, tracker.step, tracker.landmarks, pool, keep)
+
+
+def _kept(detect, keep, image):
+    return [roi for roi in detect(image) if keep(roi)]
+
+
+def _parallel_step(tracker, step, landmarks, pool, keep, image):
+    if tracker.frames % tracker.run_every == 0:
+        tracker.rois = [roi for roi in tracker.rois if keep(roi)]
+    rois = list(tracker.rois)
+    if tracker.frames % tracker.run_every or not rois:
+        return step(image)
+    # All of them, the first too: they run while step() runs the detector, when one is due this frame.
+    pending = {id(roi): pool.submit(landmarks, image, roi) for roi in rois}
+    tracker.landmarks = lambda image_, roi: (pending.pop(id(roi)).result() if id(roi) in pending
+                                             else landmarks(image_, roi))
+    try:
+        return step(image)
+    finally:
+        del tracker.landmarks
+
+
+def crop_box(box):
+    """The square the depth model sees, in frame pixels, around a face box (normalised x, y, w, h): CROP_FACES face
+    sizes wide, centred a quarter face below the face's centre (where a hand at the mouth is), inside the frame."""
+    x, y, w, h = box
+    side = min(H, max(4 * depth_mod.PATCH, CROP_FACES * max(w * W, h * H)))
+    cx, cy = (x + w / 2) * W, (y + 0.75 * h) * H
+    x0, y0 = min(max(0.0, cx - side / 2), W - side), min(max(0.0, cy - side / 2), H - side)
+    return int(x0), int(y0), int(x0 + side), int(y0 + side)
+
+
+def _to_crop(points, box):
+    x0, y0, x1, y1 = box
+    return [[(p[0] * W - x0) / (x1 - x0), (p[1] * H - y0) / (y1 - y0)] + list(p[2:]) for p in points]
+
+
+def depth_reading(model, image, faces, hands, face, mine):
+    """Background job: the depth map of the crop around faces[face], and each hand's reading (depth.hand_depth)
+    from this same frame's landmarks, moved into the crop's coordinates."""
+    box = crop_box(faces[face]["box"])
+    disparity = model.disparity(image.crop(box))
+    x0, y0, x1, y1 = box
+    crop_faces = [{**f, "box": [(f["box"][0] * W - x0) / (x1 - x0), (f["box"][1] * H - y0) / (y1 - y0),
+                                f["box"][2] * W / (x1 - x0), f["box"][3] * H / (y1 - y0)],
+                   "points": _to_crop(f["points"], box)} for f in faces]
+    entries = depth_mod.hand_depth(disparity, crop_faces, [_to_crop(hand, box) for hand in hands])
+    return {"map": disparity, "box": box, "faces": faces, "hands": hands, "entries": entries, "mine": mine}
+
+
+def object_reading(detector, image, hands):
+    """Background job: the objects in the frame and what each of this frame's hands holds."""
+    found = detector.detect(image)
+    return {"found": found, "hands": hands, "entries": objects_mod.held_objects(found, hands)}
+
+
+def in_step(result, hands):
+    """A background result, made on an earlier frame, for this frame's hands: each hand takes the entry of the
+    earlier hand whose wrist was nearest, if it moved less than that hand's own size since; else None."""
+    out = []
+    for hand in hands:
+        best = None
+        for old, entry in zip(result["hands"], result["entries"]):
+            moved = math.hypot((hand[0][0] - old[0][0]) * W, (hand[0][1] - old[0][1]) * H)
+            size = max((max(p[0] for p in old) - min(p[0] for p in old)) * W,
+                       (max(p[1] for p in old) - min(p[1] for p in old)) * H)
+            if moved <= size and (best is None or moved < best[0]):
+                best = (moved, entry)
+        out.append(None if best is None else best[1])
+    return out
 
 
 class Live:
@@ -96,13 +238,23 @@ class Live:
         self.service = LandmarkService.get_instance()
         if self.service.depth is None or self.service.objects is None:
             raise SystemExit(f"models unavailable: depth {self.service.depth_error}, objects {self.service.objects_error}")
+        # The landmark models again on LIVE_MODEL_THREADS ONNX Runtime threads each, 1 by default (the service, which
+        # has just checked these files, loads them on 2): each person's run already goes out in parallel
+        # (parallel_trackers), so in a crowd a second thread inside a run mostly spin-waits. 9 Nov, 1 vs 2 threads:
+        # crowd t_g4 14.6 vs 14.8 fps at 288 vs 470 ms of CPU a frame; one face t_canva1 15.8 vs 17.7 fps at 290 vs
+        # 426 ms. LIVE_MODEL_THREADS=2 buys back that 11 % with one person for a half more CPU.
+        from app.config import LANDMARK_MODEL_DIR
+        from app.services.landmarks.engine import load_models
+        self.service.models = load_models(LANDMARK_MODEL_DIR, threads=int(os.environ.get("LIVE_MODEL_THREADS", "1")))
         # Own instances on 2 threads each (the service's use 4): with the landmark engine's trackers on the same
         # CPU, 4 + 4 + 6 threads oversubscribed this laptop and the engine's 12 ms became 100 ms.
-        from app.config import DEPTH_INPUT_SIZE, DEPTH_MODEL_PATH, OBJECT_MODEL_PATH, OBJECT_SCORE
+        from app.config import DEPTH_MODEL_PATH, OBJECT_MODEL_PATH, OBJECT_SCORE
         from app.services.landmarks.depth import DepthModel
         from app.services.landmarks.objects import ObjectDetector
-        self.depth = Background("depth", DepthModel(DEPTH_MODEL_PATH, long_side=DEPTH_INPUT_SIZE, threads=2).disparity)
-        self.objects = Background("objects", ObjectDetector(OBJECT_MODEL_PATH, threads=2, score=OBJECT_SCORE).detect)
+        self.depth = Background("depth", partial(depth_reading, DepthModel(DEPTH_MODEL_PATH, long_side=DEPTH_SIDE, threads=2)))
+        self.objects = Background("objects", partial(object_reading, ObjectDetector(OBJECT_MODEL_PATH, threads=2,
+                                                                                    score=OBJECT_SCORE)))
+        self.pool = ThreadPoolExecutor(max_workers=12, thread_name_prefix="instances")   # parallel_trackers
         self.detector = PillIngestionDetector()
         self.lock = asyncio.Lock()      # frames go through one at a time, in order
         self.latest = {"event": None, "verdict": "none"}
@@ -121,6 +273,8 @@ class Live:
 
     def reset(self):
         self.engine = self.service.new_engine()
+        self.focus = Focus()
+        parallel_trackers(self.engine, self.pool, self.focus)
         self.registry = ms.MonitorRegistry()
         self.state = ms.MonitorSession(session_id=str(uuid.uuid4()), generation=str(uuid.uuid4()), u_id=1,
                                        intk_id=None, face_label="patient", display_name="patient", mode="observe",
@@ -141,27 +295,36 @@ class Live:
         rel_t = capture_time - self.t0
         self.seq += 1
         packet = self.engine.process(image, self.seq, (1000.0 + rel_t) * 1000.0)
-        faces = packet["faces"]
-        # The two heavy models run in the background on the newest frame; their latest result is read against
-        # this frame's landmarks (at most a few hundred ms old), for the detector and the panels alike.
-        if faces:
-            self.depth.submit(image)          # the map is shown as soon as someone is in view
-        if packet["hands"]:
-            self.objects.submit(image)
-        if self.depth.result is not None and faces and packet["hands"]:
-            packet["hand_depth"] = depth_mod.hand_depth(self.depth.result, faces, packet["hands"])
-        if self.objects.result is not None and packet["hands"]:
-            packet["objects"] = self.objects.result
-            packet["hand_objects"] = objects_mod.held_objects(self.objects.result, packet["hands"])
+        faces, hands = packet["faces"], packet["hands"]
+        # A background result that came back since the last frame goes to this frame's hands, once: one reading
+        # per run, as on the server, where a run belongs to the frame it was made from.
+        depth, found = self.depth.take(), self.objects.take()
+        if depth is not None and hands:
+            packet["hand_depth"] = in_step(depth, hands)
+        if found is not None and hands:
+            packet["objects"] = found["found"]
+            packet["hand_objects"] = in_step(found, hands)
         now = time.monotonic()
         state = self.state
+        patient = None
         if faces and len(faces) < 4:
-            big = max(faces, key=lambda f: f["box"][2] * f["box"][3])
-            state.target_box, state.identity_hits, state.verified_at, state.identity_status = big["box"], 2, now, "verified"
+            patient = max(range(len(faces)), key=lambda i: faces[i]["box"][2] * faces[i]["box"][3])
+            state.target_box, state.identity_hits, state.verified_at, state.identity_status = faces[patient]["box"], 2, now, "verified"
         else:
             state.target_box, state.identity_hits = None, 0
-        owned, why = ms.select_owned_observations(faces, packet["poses"], packet["hands"], state.target_box,
+        owned, why = ms.select_owned_observations(faces, packet["poses"], hands, state.target_box,
                                                   memory=state.ownership, timestamp=1000.0 + rel_t, explain=True)
+        face_rois = self.engine.trackers["face"].rois          # in step with faces (the tracker's found order)
+        self.focus.update(face_rois[patient] if patient is not None and patient < len(face_rois) else None,
+                          owned, packet["poses"])
+        # The two heavy models run on this frame, in the background, while the patient's own hand is near the
+        # patient's face (where the detector uses them); depth also now and then with only a face, for panel 3.
+        near = bool(patient is not None and owned and owned["hands"]
+                    and depth_mod.near_face([faces[patient]], owned["hands"]))
+        if patient is not None and self.depth.due(NEAR_EVERY if near else IDLE_EVERY):
+            self.depth.submit(image, faces, hands, patient, owned["hand_indices"] if owned else [])
+        if near and self.objects.due(NEAR_EVERY):
+            self.objects.submit(image, hands)
         pub = await self.registry.landmarks(state, packet)
         det = pub.get("detector") or {}
         if det.get("stage") == "COOLDOWN":
@@ -178,14 +341,15 @@ class Live:
         if not want_grid:
             return None, inference, rel_t
         frame = cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
-        depth_note = "(no map yet)" if self.depth.result is None else f"(map {self.depth.age():.1f} s old)"
-        objects_note = "(no detection yet)" if self.objects.result is None else f"({self.objects.age():.1f} s old)"
+        objects_note = ("(runs with a hand at the face)" if self.objects.result is None
+                        else f"({self.objects.age():.1f} s old)")
         grid_panels = [
             panels.panel_landmarks(frame, packet),
             panels.panel_ownership(frame, packet, owned, why, state),
-            panels.panel_depth(frame, packet, owned, self.service, disparity=self.depth.result, note=depth_note)
+            panel_depth_crop(frame, self.depth.result, self.depth.age(), near)
             if self.depth.result is not None else _waiting(frame, "3  Depth: waiting for the first map (needs a face in view)"),
-            panels.panel_objects(frame, packet, owned, self.service, found=self.objects.result or [], note=objects_note),
+            panels.panel_objects(frame, packet, owned, self.service,
+                                 found=self.objects.result["found"] if self.objects.result else [], note=objects_note),
             panels.panel_detector(frame, packet, owned, det, self.detector),
             panels.panel_decision(det, self.latest["event"], state, rel_t, self.latest["verdict"],
                                   f"live, inference {inference * 1000:.0f} ms",
@@ -242,6 +406,39 @@ class Live:
 def _waiting(frame, text):
     canvas = (frame * 0.3).astype(np.uint8)
     panels.title(canvas, text)
+    return canvas
+
+
+def panel_depth_crop(frame, result, age, near):
+    """Panel 3: the latest depth map on the crop it was made from, each hand's reading where it was taken."""
+    canvas = (frame * 0.35).astype(np.uint8)
+    x0, y0, x1, y1 = result["box"]
+    disparity = result["map"]
+    normalised = ((disparity - disparity.min()) / max(1e-6, float(np.ptp(disparity))) * 255).astype(np.uint8)
+    canvas[y0:y1, x0:x1] = cv2.resize(cv2.applyColorMap(normalised, cv2.COLORMAP_INFERNO), (x1 - x0, y1 - y0))
+    cv2.rectangle(canvas, (x0, y0), (x1 - 1, y1 - 1), panels.WHITE, 1)
+    rows = []
+    for index, (hand, entry) in enumerate(zip(result["hands"], result["entries"])):
+        mine = index in result["mine"]
+        if entry is None:
+            if mine:
+                rows.append("patient's hand: no reading (face too small or covered)")
+            continue
+        points = result["faces"][entry["face"]]["points"]
+        mouth = ((points[5][0] + points[8][0]) / 2 * W, (points[2][1] + points[3][1]) / 2 * H)
+        tip = min(depth_mod.TIPS, key=lambda t: (hand[t][0] * W - mouth[0]) ** 2 + (hand[t][1] * H - mouth[1]) ** 2)
+        at = panels.px((hand[tip][0] + depth_mod.TIP_INSET * (hand[0][0] - hand[tip][0]),
+                        hand[tip][1] + depth_mod.TIP_INSET * (hand[0][1] - hand[tip][1])))
+        colour = panels.GREEN if mine else panels.GREY
+        cv2.circle(canvas, at, 5, colour, 2)
+        cv2.putText(canvas, f"{entry['front']:+.2f}", (at[0] + 8, at[1] - 8), panels.FONT, 0.5, colour, 1, cv2.LINE_AA)
+        if mine:
+            rows.append(f"patient's hand: front {entry['front']:+.2f}  (0 = at the face, + = in front)")
+    if not near:
+        rows.append(f"no hand at the face: map every {IDLE_EVERY:.0f} s")
+    rows = rows or ["no hand on the map"]
+    panels.lines(canvas, rows, origin=(8, H - 20 * len(rows)), colour=panels.WHITE)
+    panels.title(canvas, f"3  Depth, {DEPTH_SIDE} px crop on the patient's face: bright = near (map {age:.1f} s old)")
     return canvas
 
 
